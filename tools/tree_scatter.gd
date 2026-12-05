@@ -4,14 +4,11 @@ extends Node3D
 ##
 ## Деревья и кусты настраиваются отдельно: свои пресеты, количество, плотность,
 ## масштаб. Для деревьев можно включить коллизию (цилиндр по стволу).
-## Картинка рисуется через MultiMeshInstance3D (1-2 draw call на тип),
-## коллизии — одним StaticBody3D со множеством CylinderShape3D.
 ##
-## Порядок:
-## 1. Terrain Path должен указывать на Terrain3D.
-## 2. В Tree Presets / Bush Presets добавь пресеты из res://presets/.
-## 3. Задай Tree Count / Bush Count и нажми "Scatter" в инспекторе.
-## 4. "Clear" удаляет всё сгенерированное.
+## Картинка рисуется через MultiMeshInstance3D, разбитый по чанкам chunk_size
+## метров: Godot отсекает далёкие чанки по visibility_range_end, поэтому плотный
+## туман реально экономит GPU. Коллизии живут отдельно и от отрисовки не зависят —
+## монстр может ходить по всей карте, даже если игрок его не видит.
 
 const GENERATED_PREFIX := "Scatter_"
 const COLLISION_PREFIX := "Collision_"
@@ -23,10 +20,17 @@ const MAX_ATTEMPTS_PER_INSTANCE := 40
 @export var area_center: Vector2 = Vector2.ZERO
 @export var area_size: Vector2 = Vector2(1024.0, 1024.0)
 
+@export_group("Culling")
+## Размер чанка в метрах: чем меньше, тем точнее отсечение по дистанции.
+@export var chunk_size: float = 64.0
+## Дальность отрисовки в метрах (0 = без отсечения). Ставь чуть больше
+## дальности тумана: то, что полностью утонуло в тумане, рисовать незачем.
+@export var view_distance: float = 110.0
+
 @export_group("Trees")
 @export var tree_presets: Array[CosmoTreePreset] = []
-@export_range(0, 20000, 1) var tree_count: int = 500
-@export var tree_min_spacing: float = 7.0
+@export_range(0, 20000, 1) var tree_count: int = 5000
+@export var tree_min_spacing: float = 4.0
 @export var tree_scale_min: float = 0.9
 @export var tree_scale_max: float = 1.4
 @export var tree_sink: float = 0.15
@@ -40,8 +44,8 @@ const MAX_ATTEMPTS_PER_INSTANCE := 40
 
 @export_group("Bushes")
 @export var bush_presets: Array[CosmoTreePreset] = []
-@export_range(0, 20000, 1) var bush_count: int = 1200
-@export var bush_min_spacing: float = 3.0
+@export_range(0, 20000, 1) var bush_count: int = 12000
+@export var bush_min_spacing: float = 1.0
 @export var bush_scale_min: float = 0.6
 @export var bush_scale_max: float = 1.1
 @export var bush_sink: float = 0.1
@@ -140,19 +144,16 @@ func _scatter_group(data: Object, bounds: Dictionary, slope_cos: float, rng: Ran
 		push_warning("TreeScatter: для группы '%s' не нашлось точек." % prefix)
 		return
 
-	var buckets: Array = []
-	for i in kinds.size():
-		buckets.append([])
-	for i in transforms.size():
-		buckets[i % kinds.size()].append(transforms[i])
-
 	var collisions: Array = []
 	for i in kinds.size():
-		if buckets[i].is_empty():
+		var bucket: Array = []
+		for j in range(i, transforms.size(), kinds.size()):
+			bucket.append(transforms[j])
+		if bucket.is_empty():
 			continue
-		_spawn_mesh("%s%s_%s" % [GENERATED_PREFIX, prefix, kinds[i]["name"]], kinds[i]["mesh"], buckets[i], shadow)
+		_spawn_chunked("%s%s_%s" % [GENERATED_PREFIX, prefix, kinds[i]["name"]], kinds[i]["mesh"], bucket, shadow)
 		if collision:
-			collisions.append_array(buckets[i])
+			collisions.append_array(bucket)
 
 	if collision and not collisions.is_empty():
 		_spawn_collisions("%s%s" % [COLLISION_PREFIX, prefix], collisions,
@@ -228,48 +229,72 @@ func _build_mesh(preset: CosmoTreePreset) -> Mesh:
 	return mesh
 
 
-func _spawn_mesh(node_name: String, mesh: Mesh, transforms: Array, shadow: bool) -> void:
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = mesh
-	multimesh.instance_count = transforms.size()
-	for i in transforms.size():
-		multimesh.set_instance_transform(i, transforms[i])
-
-	var mmi := MultiMeshInstance3D.new()
-	mmi.name = node_name
-	mmi.multimesh = multimesh
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
-			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-
-	var box: AABB = (transforms[0] as Transform3D) * mesh.get_aabb()
+## Разбивает инстансы на чанки chunk_size и делает по MultiMeshInstance3D на чанк.
+## Такой узел целиком отсекается по дистанции (visibility_range_end) — это и есть
+## та самая экономия на маленькой дальности прорисовки.
+func _spawn_chunked(node_name: String, mesh: Mesh, transforms: Array, shadow: bool) -> void:
+	var chunks := {}
 	for t in transforms:
-		box = box.merge((t as Transform3D) * mesh.get_aabb())
-	mmi.custom_aabb = box
+		var xform := t as Transform3D
+		var key := Vector2i(floori(xform.origin.x / chunk_size), floori(xform.origin.z / chunk_size))
+		if not chunks.has(key):
+			chunks[key] = []
+		chunks[key].append(xform)
 
-	add_child(mmi)
-	if Engine.is_editor_hint():
-		mmi.owner = get_tree().edited_scene_root
+	for key in chunks:
+		var list: Array = chunks[key]
+		var multimesh := MultiMesh.new()
+		multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		multimesh.mesh = mesh
+		multimesh.instance_count = list.size()
+		for i in list.size():
+			multimesh.set_instance_transform(i, list[i])
+
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "%s_%d_%d" % [node_name, key.x, key.y]
+		mmi.multimesh = multimesh
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
+				else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if view_distance > 0.0:
+			mmi.visibility_range_end = view_distance
+			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+
+		var box: AABB = (list[0] as Transform3D) * mesh.get_aabb()
+		for t in list:
+			box = box.merge((t as Transform3D) * mesh.get_aabb())
+		mmi.custom_aabb = box
+
+		add_child(mmi)
+		if Engine.is_editor_hint():
+			mmi.owner = get_tree().edited_scene_root
 
 
 ## Один StaticBody3D на группу: по цилиндру на ствол каждого дерева.
+## Формы кэшируются по размеру, чтобы не плодить тысячи ресурсов в .tscn.
 func _spawn_collisions(node_name: String, transforms: Array, mesh_height: float,
 		radius: float, height_ratio: float) -> void:
 	var body := StaticBody3D.new()
 	body.name = node_name
 	add_child(body)
 
+	var shape_cache := {}
 	for t in transforms:
 		var xform := t as Transform3D
 		var s: float = xform.basis.get_scale().x
 		var h: float = maxf(mesh_height * height_ratio * s, radius * 2.0)
-		var shape := CylinderShape3D.new()
-		shape.radius = maxf(radius * s, 0.05)
-		shape.height = h
+		var r: float = maxf(radius * s, 0.05)
+
+		var cache_key := Vector2i(roundi(r * 20.0), roundi(h * 10.0))
+		var shape: CylinderShape3D = shape_cache.get(cache_key)
+		if shape == null:
+			shape = CylinderShape3D.new()
+			shape.radius = float(cache_key.x) / 20.0
+			shape.height = float(cache_key.y) / 10.0
+			shape_cache[cache_key] = shape
 
 		var cs := CollisionShape3D.new()
 		cs.shape = shape
-		cs.position = xform.origin + Vector3(0.0, h * 0.5, 0.0)
+		cs.position = xform.origin + Vector3(0.0, shape.height * 0.5, 0.0)
 		body.add_child(cs)
 		if Engine.is_editor_hint():
 			cs.owner = get_tree().edited_scene_root

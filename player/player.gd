@@ -4,6 +4,11 @@ extends CharacterBody3D
 ## - в воздухе горизонтальная скорость сохраняется, направление меняется
 ##   лишь слабым air-accel (нельзя развернуться на 180° мгновенно);
 ## - присед на CTRL.
+##
+## Камера обновляется каждый кадр (а не 60 раз в секунду): позиция глаз
+## интерполируется между двумя последними физшагами через
+## Engine.get_physics_interpolation_fraction(), а поворот от мыши применяется
+## сразу. Иначе на мониторе 120/165 Гц картинка «шагает» и выглядит как шлейф.
 
 # --- Скорость / ускорение ---
 @export var speed: float = 5.0                 # обычная скорость бега
@@ -36,6 +41,15 @@ var _crouching := false
 var _capsule: CapsuleShape3D
 var _base_gravity: float
 
+# --- Взгляд ---
+var _yaw := 0.0                                 # горизонтальный поворот (радианы)
+var _pitch := 0.0                               # вертикальный поворот (радианы)
+var _eye_height: float = stand_eye              # текущая высота глаз (присед)
+
+# --- Интерполяция позиции камеры между физшагами ---
+var _prev_body_pos := Vector3.ZERO
+var _curr_body_pos := Vector3.ZERO
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -46,17 +60,45 @@ func _ready() -> void:
 	cam_effects.head = head
 	cam_effects.camera = camera
 
+	_yaw = rotation.y
+	_eye_height = stand_eye
+	head.rotation = Vector3(_pitch, _yaw, 0.0)
+	_prev_body_pos = global_position
+	_curr_body_pos = global_position
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clampf(head.rotation.x, -deg_to_rad(89.0), deg_to_rad(89.0))
+		# Мышь запоминаем, а не крутим узлы: применяем в _apply_view() каждый кадр,
+		# чтобы обзор не квантовался по 60 Гц.
+		_yaw -= event.relative.x * mouse_sensitivity
+		_pitch = clampf(_pitch - event.relative.y * mouse_sensitivity,
+				-deg_to_rad(89.0), deg_to_rad(89.0))
 
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Каждый отрисованный кадр: интерполируем позицию глаз между физшагами
+## и применяем поворот от мыши + эффекты камеры.
+func _process(delta: float) -> void:
+	_apply_view(delta)
+
+
+func _apply_view(delta: float) -> void:
+	var frac := Engine.get_physics_interpolation_fraction()
+
+	# высота глаз сглаживается на частоте кадров — капсула остаётся в физике
+	var target_eye := crouch_eye if _crouching else stand_eye
+	_eye_height = lerpf(_eye_height, target_eye, 1.0 - exp(-crouch_transition_speed * delta))
+
+	head.global_position = _prev_body_pos.lerp(_curr_body_pos, frac) \
+			+ Vector3(0.0, _eye_height, 0.0)
+	head.rotation = Vector3(_pitch, _yaw, 0.0)
+
+	cam_effects.apply(delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -70,9 +112,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 
-	# Направление ввода относительно взгляда игрока
+	# Направление ввода относительно взгляда игрока (yaw берём из мыши,
+	# а не из поворота тела — тело больше не крутится)
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var look_basis := Basis(Vector3.UP, _yaw)
+	var direction := (look_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	# Целевая скорость
 	var target_speed := speed
@@ -94,8 +138,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# эффекты камеры — после физшага, чтобы использовать итоговые velocity/grounded
-	cam_effects.apply()
+	# запоминаем позицию тела для интерполяции на кадре
+	_prev_body_pos = _curr_body_pos
+	_curr_body_pos = global_position
 
 
 ## Quake-style friction: гасит горизонтальную скорость на земле
@@ -144,15 +189,13 @@ func _air_strafe(direction: Vector3, a: float, delta: float) -> void:
 	velocity.z = new_vel.z
 
 
-## Присед с плавной сменой высоты капсулы и глаз
+## Присед: плавная смена высоты капсулы и позиции коллизии (глаза — в _apply_view)
 func _update_crouch(delta: float) -> void:
 	_crouching = Input.is_action_pressed("crouch")
 
 	var t := clampf(crouch_transition_speed * delta, 0.0, 1.0)
 	var target_shape_h: float = crouch_height if _crouching else stand_height
-	var target_eye_y: float = crouch_eye if _crouching else stand_eye
 
 	# Высота capsule = радиус*2 + длина; Godot хранит total height в shape.height
 	_capsule.height = lerpf(_capsule.height, target_shape_h, t)
 	collision.position.y = lerpf(collision.position.y, _capsule.height * 0.5, t)
-	head.position.y = lerpf(head.position.y, target_eye_y, t)

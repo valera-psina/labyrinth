@@ -3,6 +3,8 @@ class_name CameraEffects
 ## Камера-эффекты в стиле мода Camera Overhaul (Minecraft) + покачивание при ходьбе.
 ## Вешается как дочерний узел Head, влияет на трансформ камеры через смещения
 ## (position_offset / rotation_offset), которые сам же и применяет каждый кадр.
+## Вызывается из player.gd::_process() (а не из физики) — на мониторах 120+ Гц
+## эффекты должны жить на частоте отрисовки, иначе камера «шагает».
 ##
 ## - Strafing/повороты -> наклон камеры вбок (roll)
 ## - Прыжок/падение/движение вперёд-назад -> влияние на тангаж (pitch)
@@ -55,19 +57,16 @@ var _fov_kick := 0.0
 func _ready() -> void:
 	if camera != null:
 		_base_fov = camera.fov
-	# расчёт ведёт player.gd через apply() (после move_and_slide) —
-	# собственный физ-процесс этого узла отключаем, чтобы не считать дважды
+	# расчёт ведёт player.gd через apply() каждый кадр — собственных
+	# процессов у узла нет, чтобы не считать дважды
+	set_process(false)
 	set_physics_process(false)
 
 
-func _physics_process(delta: float) -> void:
+## Вызывается из player.gd::_process() каждый отрисованный кадр.
+## delta — кадровая (не физическая): эффекты должны быть плавными на 120+ Гц.
+func apply(delta: float) -> void:
 	_step(delta)
-
-
-## Вызывается из player.gd сразу после move_and_slide() — чтобы эффекты
-## учитывали итоговый velocity/is_on_floor этого физкадра.
-func apply() -> void:
-	_step(get_physics_process_delta_time())
 
 
 func _step(delta: float) -> void:

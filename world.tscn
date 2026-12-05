@@ -86,10 +86,11 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=295748189 instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96162796, 0)
 
-[node name="Terrain3D" type="Terrain3D" parent="." unique_id=2014517280]
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=2014517280 node_paths=PackedStringArray("light_target")]
 data_directory = "res://terrain3d data directory"
 material = SubResource("Terrain3DMaterial_f3sb7")
 assets = SubResource("Terrain3DAssets_aqk2v")
+light_target = NodePath("../Sun")
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true

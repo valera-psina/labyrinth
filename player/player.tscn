@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xhbe0of3lqgx" path="res://player/player.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://player/camera_effects.gd" id="2_camfx"]
-[ext_resource type="Script" path="res://ui/hud.gd" id="3_hud"]
+[ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://ui/hud.gd" id="3_hud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -10,7 +10,8 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=825646197]
 script = ExtResource("1_script")
-sprint_multiplier = 2.0
+max_stamina = 10.0
+stamina_drain = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029882577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -26,5 +27,5 @@ fov = 90.0
 [node name="CameraEffects" type="Node" parent="Head" unique_id=1786367924]
 script = ExtResource("2_camfx")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_hud")

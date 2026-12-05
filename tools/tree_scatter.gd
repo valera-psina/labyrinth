@@ -27,6 +27,19 @@ const MAX_ATTEMPTS_PER_INSTANCE := 40
 ## дальности тумана: то, что полностью утонуло в тумане, рисовать незачем.
 @export var view_distance: float = 110.0
 
+@export_group("Paths")
+## Id текстур террейна, которые считаются тропами (вторая текстура = 1).
+## Id видно в Terrain3D Asset Dock, у Texture_8_Diffuse это 1.
+@export var path_texture_ids: Array[int] = [1]
+## С какого веса overlay-текстуры точка уже считается тропой (0..1).
+@export_range(0.0, 1.0, 0.05) var path_blend_threshold: float = 0.3
+## Не ставить деревья на тропы.
+@export var trees_avoid_paths: bool = true
+## Не ставить кусты на тропы.
+@export var bushes_avoid_paths: bool = true
+## Зазор от края тропы, м: куст не будет нависать над дорожкой.
+@export var path_margin: float = 0.6
+
 @export_group("Trees")
 @export var tree_presets: Array[CosmoTreePreset] = []
 @export_range(0, 20000, 1) var tree_count: int = 5000
@@ -81,10 +94,12 @@ func scatter() -> void:
 
 	_scatter_group(data, bounds, slope_cos, rng, "tree", tree_presets, tree_count,
 		tree_min_spacing, tree_scale_min, tree_scale_max, tree_sink,
-		tree_collision, tree_collision_radius, tree_collision_height_ratio, tree_cast_shadows)
+		tree_collision, tree_collision_radius, tree_collision_height_ratio, tree_cast_shadows,
+		trees_avoid_paths)
 	_scatter_group(data, bounds, slope_cos, rng, "bush", bush_presets, bush_count,
 		bush_min_spacing, bush_scale_min, bush_scale_max, bush_sink,
-		bush_collision, tree_collision_radius, tree_collision_height_ratio, bush_cast_shadows)
+		bush_collision, tree_collision_radius, tree_collision_height_ratio, bush_cast_shadows,
+		bushes_avoid_paths)
 
 
 ## Удалить всё, что создал Scatter.
@@ -124,7 +139,8 @@ func _terrain_bounds(terrain: Node, data: Object) -> Dictionary:
 func _scatter_group(data: Object, bounds: Dictionary, slope_cos: float, rng: RandomNumberGenerator,
 		prefix: String, presets: Array[CosmoTreePreset], count: int, spacing: float,
 		scale_min: float, scale_max: float, sink: float,
-		collision: bool, collision_radius: float, collision_height_ratio: float, shadow: bool) -> void:
+		collision: bool, collision_radius: float, collision_height_ratio: float, shadow: bool,
+		avoid_paths: bool) -> void:
 	if count <= 0 or presets.is_empty():
 		return
 
@@ -139,7 +155,7 @@ func _scatter_group(data: Object, bounds: Dictionary, slope_cos: float, rng: Ran
 		push_warning("TreeScatter: для группы '%s' не удалось построить меши." % prefix)
 		return
 
-	var transforms := _sample_transforms(data, bounds, slope_cos, count, spacing, scale_min, scale_max, sink, rng)
+	var transforms := _sample_transforms(data, bounds, slope_cos, count, spacing, scale_min, scale_max, sink, rng, avoid_paths)
 	if transforms.is_empty():
 		push_warning("TreeScatter: для группы '%s' не нашлось точек." % prefix)
 		return
@@ -160,10 +176,35 @@ func _scatter_group(data: Object, bounds: Dictionary, slope_cos: float, rng: Ran
 			kinds[0]["mesh"].get_aabb().size.y, collision_radius, collision_height_ratio)
 
 
+## Точка на тропе? Тропы — это текстуры из path_texture_ids в control-карте
+## Terrain3D (R = базовая текстура, G = overlay, B = вес overlay).
+func _is_path(data: Object, pos: Vector3) -> bool:
+	if path_texture_ids.is_empty():
+		return false
+	if _is_path_point(data, pos):
+		return true
+	if path_margin > 0.0:
+		for offset in [Vector3(path_margin, 0.0, 0.0), Vector3(-path_margin, 0.0, 0.0),
+				Vector3(0.0, 0.0, path_margin), Vector3(0.0, 0.0, -path_margin)]:
+			if _is_path_point(data, pos + offset):
+				return true
+	return false
+
+
+func _is_path_point(data: Object, pos: Vector3) -> bool:
+	var base_id: int = int(data.get_control_base_id(pos))
+	if path_texture_ids.has(base_id):
+		return true
+	var overlay_id: int = int(data.get_control_overlay_id(pos))
+	if path_texture_ids.has(overlay_id):
+		return float(data.get_control_blend(pos)) >= path_blend_threshold
+	return false
+
+
 ## Случайные точки на террейне с учётом границ, уклона и минимальной дистанции.
 func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, count: int,
 		spacing: float, scale_min: float, scale_max: float, sink: float,
-		rng: RandomNumberGenerator) -> Array:
+		rng: RandomNumberGenerator, avoid_paths: bool) -> Array:
 	var area_min: Vector2 = bounds["min"]
 	var area_max: Vector2 = bounds["max"]
 	if not use_terrain_bounds:
@@ -182,6 +223,10 @@ func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, coun
 		var z: float = rng.randf_range(area_min.y, area_max.y)
 		var normal: Vector3 = data.get_normal(Vector3(x, 0.0, z))
 		if normal.y < slope_cos:
+			continue
+
+		# Тропы нарисованы второй текстурой террейна — на них не сажаем.
+		if avoid_paths and _is_path(data, Vector3(x, 0.0, z)):
 			continue
 
 		var key := Vector2i(floori(x / cell), floori(z / cell))

@@ -62,6 +62,10 @@ sprint={
 ]
 }
 
+[layer_names]
+
+3d_render/layer_17="SimpleGrassTextured interactive layer"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

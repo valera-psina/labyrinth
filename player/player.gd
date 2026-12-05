@@ -35,6 +35,10 @@ signal stamina_changed(current: float, maximum: float)
 
 @export var mouse_sensitivity: float = 0.0025
 
+# --- Камера ---
+## Дальняя плоскость отсечения: всё дальше не рисуется (туман всё равно скрывает).
+@export var camera_far: float = 90.0
+
 # --- Выносливость (стамина) ---
 @export_group("Stamina")
 @export var max_stamina: float = 6.0           # секунд спринта с полной шкалой
@@ -81,6 +85,7 @@ func _ready() -> void:
 	cam_effects.camera = camera
 
 	_stamina = max_stamina
+	camera.far = camera_far
 	_yaw = rotation.y
 	_eye_height = stand_eye
 	head.rotation = Vector3(_pitch, _yaw, 0.0)

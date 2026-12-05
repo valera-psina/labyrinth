@@ -5,6 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://bt07db5avdtup" path="res://textures/terrain/Texture_15_Normal.png" id="3_036b0"]
 [ext_resource type="Texture2D" uid="uid://bs26758mwt7wy" path="res://textures/terrain/Texture_8_Diffuse.png" id="4_036b0"]
 [ext_resource type="Texture2D" uid="uid://cacp6hlevs0k5" path="res://textures/terrain/Texture_8_Normal.png" id="5_dwbse"]
+[ext_resource type="Script" uid="uid://thf11ljosiks" path="res://addons/cosmo_tree_gen/core/cosmo_tree_gen.gd" id="6_gbfbk"]
+[ext_resource type="Script" uid="uid://c0ggn4wsaa746" path="res://addons/cosmo_tree_gen/resources/trunk_params.gd" id="7_ioo17"]
+[ext_resource type="Script" uid="uid://ceh6ii6tlpph4" path="res://addons/cosmo_tree_gen/resources/branch_level.gd" id="8_k3n1d"]
+[ext_resource type="Script" uid="uid://1tt4by0vsl04" path="res://addons/cosmo_tree_gen/resources/foliage_params.gd" id="8_wse8f"]
+[ext_resource type="Material" uid="uid://b7l8vw0qq0s25" path="res://addons/cosmo_tree_gen/materials/bark.tres" id="10_ic0uy"]
+[ext_resource type="Material" uid="uid://dm5as0s5uoju2" path="res://addons/cosmo_tree_gen/materials/leaves_03.tres" id="11_k3n1d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -74,6 +80,25 @@ detiling_shift = 0.25
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_tlwt5")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_pkg7o"), SubResource("Terrain3DTextureAsset_gbfbk")])
 
+[sub_resource type="Resource" id="Resource_2u3nc"]
+script = ExtResource("7_ioo17")
+
+[sub_resource type="Resource" id="Resource_bn4v6"]
+script = ExtResource("8_k3n1d")
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_3wlw4"]
+script = ExtResource("8_k3n1d")
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_rkbax"]
+script = ExtResource("8_k3n1d")
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_udxuc"]
+script = ExtResource("8_wse8f")
+type = 2
+
 [node name="World" type="Node3D" unique_id=798295389]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1790311974]
@@ -94,3 +119,14 @@ light_target = NodePath("../Sun")
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
+
+[node name="CosmoTreeGen" type="Node3D" parent="." unique_id=1735534912]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -10)
+script = ExtResource("6_gbfbk")
+trunk_params = SubResource("Resource_2u3nc")
+branch_levels = Array[ExtResource("8_k3n1d")]([SubResource("Resource_bn4v6"), SubResource("Resource_3wlw4"), SubResource("Resource_rkbax")])
+foliage_params = SubResource("Resource_udxuc")
+collision_type = 1
+trunk_material = ExtResource("10_ic0uy")
+foliage_material = ExtResource("11_k3n1d")
+metadata/_custom_type_script = "uid://thf11ljosiks"

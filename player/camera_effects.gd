@@ -16,10 +16,10 @@ var camera: Camera3D               # сама камера
 
 # ---------- Roll: наклон при стрейфе и поворотах ----------
 @export_group("Roll (strafe / turn)")
-@export var strafe_roll_strength := 2.5        # градусы на 1 м/с боковой скорости
+@export var strafe_roll_strength := 1.0        # градусы на 1 м/с боковой скорости
 @export var turn_roll_strength := 0.6          # градусы на рад/с горизонтали мыши
-@export var max_roll_degrees := 8.0            # предел наклона
-@export var roll_speed := 8.0                  # резкость следования (valve-ish)
+@export var max_roll_degrees := 1.0            # предел наклона
+@export var roll_speed := 4.0                  # резкость следования (valve-ish)
 
 # ---------- Pitch: движение вперёд/назад, прыжок/падение ----------
 @export_group("Pitch (move / air)")
@@ -30,10 +30,10 @@ var camera: Camera3D               # сама камера
 
 # ---------- Bob: покачивание при ходьбе ----------
 @export_group("View bob")
-@export var bob_frequency_cycles_per_meter := 0.9  # циклов качания на метр пути
-@export var bob_vertical_amplitude := 0.045         # вверх-вниз, м
-@export var bob_horizontal_amplitude := 0.018       # влево-вправо, м
-@export var bob_roll_amplitude := 1.2               # наклон в нижней точке, градусы
+@export var bob_frequency_cycles_per_meter := 0.5  # циклов качания на метр пути
+@export var bob_vertical_amplitude := 0.025         # вверх-вниз, м
+@export var bob_horizontal_amplitude := 0.01        # влево-вправо, м
+@export var bob_roll_amplitude := 0.25              # наклон в нижней точке, градусы
 @export var bob_lerp_speed := 10.0                  # плавное затухание/наращивание
 
 # ---------- FOV kick (приятный довесок) ----------

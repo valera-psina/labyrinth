@@ -30,6 +30,7 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var collision: CollisionShape3D = $CollisionShape3D
+@onready var cam_effects: CameraEffects = $Head/CameraEffects
 
 var _crouching := false
 var _capsule: CapsuleShape3D
@@ -40,6 +41,10 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_capsule = collision.shape as CapsuleShape3D
 	_base_gravity = get_gravity().length()
+	# подключаем камеру-эффекты (Camera Overhaul-стиль) к этому игроку
+	cam_effects.body = self
+	cam_effects.head = head
+	cam_effects.camera = camera
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -88,6 +93,9 @@ func _physics_process(delta: float) -> void:
 			_air_strafe(direction, air_accel, delta)
 
 	move_and_slide()
+
+	# эффекты камеры — после физшага, чтобы использовать итоговые velocity/grounded
+	cam_effects.apply()
 
 
 ## Quake-style friction: гасит горизонтальную скорость на земле

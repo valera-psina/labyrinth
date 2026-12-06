@@ -14,10 +14,10 @@
 [ext_resource type="Material" uid="uid://dm5as0s5uoju2" path="res://addons/cosmo_tree_gen/materials/leaves_03.tres" id="13_vf30v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
-sky_top_color = Color(0.015, 0.02, 0.045, 1)
-sky_horizon_color = Color(0.035, 0.045, 0.07, 1)
-ground_bottom_color = Color(0.01, 0.012, 0.02, 1)
-ground_horizon_color = Color(0.03, 0.038, 0.06, 1)
+sky_top_color = Color(0.0, 0.001, 0.003, 1)
+sky_horizon_color = Color(0.002, 0.003, 0.006, 1)
+ground_bottom_color = Color(0.0, 0.0, 0.001, 1)
+ground_horizon_color = Color(0.001, 0.002, 0.004, 1)
 
 [sub_resource type="Sky" id="Sky_fj7yv"]
 sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
@@ -30,9 +30,9 @@ ambient_light_color = Color(0.1, 0.11, 0.14, 1)
 ambient_light_energy = 0.5
 glow_enabled = true
 fog_enabled = true
-fog_light_color = Color(0.029171461, 0.040822156, 0.046300866, 1)
+fog_light_color = Color(0.016, 0.018, 0.022, 1)
 fog_density = 0.15
-fog_sky_affect = 0.9
+fog_sky_affect = 0.0
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_f3sb7"]
 _shader_parameters = {
@@ -3394,7 +3394,7 @@ metadata/_edit_lock_ = true
 [node name="TreeScatter" type="Node3D" parent="." unique_id=338290530]
 script = ExtResource("7_cm3vr")
 chunk_size = 32.0
-view_distance = 72.0
+view_distance = 96.0
 tree_presets = Array[ExtResource("8_r2wmn")]([ExtResource("9_8f46t")])
 tree_collision_radius = 0.5
 bush_presets = Array[ExtResource("8_r2wmn")]([ExtResource("10_wfx3g")])
@@ -3402,1282 +3402,1794 @@ bush_count = 14000
 
 [node name="Scatter_tree_slender_tree_-3_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1920076680]
 custom_aabb = AABB(-101.88581, -0.53088707, -133.11061, 42.825672, 16.740921, 40.137207)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2o6r5")
 
 [node name="Scatter_tree_slender_tree_0_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1546531728]
 custom_aabb = AABB(-4.9579988, -1.500265, -263.0136, 42.46802, 15.688314, 42.04001)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_70uel")
 
 [node name="Scatter_tree_slender_tree_-7_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1941362777]
 custom_aabb = AABB(-228.49709, -1.5405177, 216.87369, 41.25096, 16.155998, 43.010986)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hiqwa")
 
 [node name="Scatter_tree_slender_tree_-7_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2130873792]
 custom_aabb = AABB(-228.72144, -1.3388467, 91.89773, 40.658905, 15.964916, 39.317772)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2u3nc")
 
 [node name="Scatter_tree_slender_tree_5_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1130026173]
 custom_aabb = AABB(155.28143, 1.514808, 92.718796, 41.839645, 16.816334, 36.67131)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_udxuc")
 
 [node name="Scatter_tree_slender_tree_5_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=714165013]
 custom_aabb = AABB(156.67386, -0.51441073, -2.0396738, 41.37346, 16.623175, 38.152924)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ikiii")
 
 [node name="Scatter_tree_slender_tree_4_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=778957053]
 custom_aabb = AABB(123.88217, 0.9450536, 26.40978, 36.575928, 18.549015, 42.264603)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_cbp6q")
 
 [node name="Scatter_tree_slender_tree_3_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1375455321]
 custom_aabb = AABB(91.76083, 0.5034225, -195.71286, 38.9274, 16.776573, 39.56134)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_26xuy")
 
 [node name="Scatter_tree_slender_tree_7_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=744399543]
 custom_aabb = AABB(219.34499, -1.5364654, -228.78, 36.81978, 16.108915, 38.38846)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bc84e")
 
 [node name="Scatter_tree_slender_tree_2_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1636251899]
 custom_aabb = AABB(59.496372, -1.5229093, 221.04184, 40.396183, 16.019491, 39.81421)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wukud")
 
 [node name="Scatter_tree_slender_tree_-3_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1400870436]
 custom_aabb = AABB(-100.79963, -0.26234233, -69.67144, 42.07393, 16.185059, 43.004597)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_il2jm")
 
 [node name="Scatter_tree_slender_tree_0_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1346886054]
 custom_aabb = AABB(-4.686527, -0.87138844, -197.2083, 39.962708, 16.24357, 41.45549)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wjb0r")
 
 [node name="Scatter_tree_slender_tree_4_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=432302318]
 custom_aabb = AABB(121.50641, 2.265945, 59.93246, 42.824554, 17.25182, 38.72314)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mc2jv")
 
 [node name="Scatter_tree_slender_tree_2_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1490891122]
 custom_aabb = AABB(58.69171, 1.0956075, -5.808165, 40.36859, 15.938433, 40.67519)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bo7i5")
 
 [node name="Scatter_tree_slender_tree_6_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1403868535]
 custom_aabb = AABB(188.72864, -0.7525258, -102.020615, 37.65674, 16.56217, 44.541473)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4h6ng")
 
 [node name="Scatter_tree_slender_tree_-5_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2059926499]
 custom_aabb = AABB(-162.91817, -0.29757857, 27.817429, 38.529114, 16.185268, 41.04563)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_o3ebs")
 
 [node name="Scatter_tree_slender_tree_-6_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=752644582]
 custom_aabb = AABB(-195.74883, -1.3818331, 188.57582, 40.598602, 16.029501, 38.847275)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k83mh")
 
 [node name="Scatter_tree_slender_tree_1_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=661401760]
 custom_aabb = AABB(26.660187, 2.2455735, 88.95748, 41.54966, 17.04914, 43.672127)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qktwf")
 
 [node name="Scatter_tree_slender_tree_-7_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=173044031]
 custom_aabb = AABB(-226.9531, -0.6856237, -5.7940817, 38.55873, 16.009073, 40.063026)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bh8nc")
 
 [node name="Scatter_tree_slender_tree_5_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1157801120]
 custom_aabb = AABB(156.77461, 1.0313789, -161.01483, 39.65695, 16.64174, 35.412506)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jjr1n")
 
 [node name="Scatter_tree_slender_tree_-1_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2109231066]
 custom_aabb = AABB(-35.006588, -0.41788876, 0.7941928, 39.268936, 15.743088, 34.269753)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gggvi")
 
 [node name="Scatter_tree_slender_tree_7_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1166205638]
 custom_aabb = AABB(220.19463, -1.4505415, -197.87817, 40.61302, 16.151554, 41.748642)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_w44yn")
 
 [node name="Scatter_tree_slender_tree_-5_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=613119618]
 custom_aabb = AABB(-163.3139, -0.84723413, 57.487457, 41.394333, 16.28339, 42.93345)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6ah6f")
 
 [node name="Scatter_tree_slender_tree_-4_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1442589011]
 custom_aabb = AABB(-133.31416, -0.6057433, -37.08112, 41.32312, 16.298193, 41.7745)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_g1i3r")
 
 [node name="Scatter_tree_slender_tree_3_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=709787702]
 custom_aabb = AABB(90.918045, 0.28409338, -4.0178986, 41.55661, 17.756899, 42.250145)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_my276")
 
 [node name="Scatter_tree_slender_tree_-8_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=136026896]
 custom_aabb = AABB(-258.8191, -1.4613451, 91.82616, 38.271057, 16.213234, 40.239212)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yx0jh")
 
 [node name="Scatter_tree_slender_tree_2_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1751863632]
 custom_aabb = AABB(60.700806, 0.8069942, -68.044846, 39.34156, 16.391909, 38.895008)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1ew0l")
 
 [node name="Scatter_tree_slender_tree_-3_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=442729616]
 custom_aabb = AABB(-99.55689, -0.23341835, -99.83631, 39.273678, 16.153486, 38.820766)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ryup7")
 
 [node name="Scatter_tree_slender_tree_1_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1177379141]
 custom_aabb = AABB(26.125242, -0.5435933, -197.53416, 42.115005, 16.029833, 43.520416)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ytpkv")
 
 [node name="Scatter_tree_slender_tree_0_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1482001857]
 custom_aabb = AABB(-2.8817153, 0.48693335, 91.84319, 37.69413, 17.6522, 39.50048)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jas3d")
 
 [node name="Scatter_tree_slender_tree_2_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1075732891]
 custom_aabb = AABB(59.30641, 3.5489235, 61.533794, 39.9009, 16.339832, 39.11896)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7htu6")
 
 [node name="Scatter_tree_slender_tree_1_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1545823764]
 custom_aabb = AABB(27.954878, -0.54688317, 188.05759, 38.93019, 16.080496, 42.34134)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7qk3m")
 
 [node name="Scatter_tree_slender_tree_0_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=879886399]
 custom_aabb = AABB(-3.9496965, -0.9081074, -227.11304, 40.77181, 16.124567, 39.775055)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xpnt2")
 
 [node name="Scatter_tree_slender_tree_5_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=132743432]
 custom_aabb = AABB(156.7448, -0.11045766, 26.712084, 40.876312, 17.810802, 39.631683)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ruyqm")
 
 [node name="Scatter_tree_slender_tree_4_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=803426528]
 custom_aabb = AABB(123.418236, -0.009248972, -36.56332, 40.68409, 16.595724, 41.763035)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fnoqa")
 
 [node name="Scatter_tree_slender_tree_3_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1362805936]
 custom_aabb = AABB(93.55498, 0.6300502, -70.09762, 39.17273, 16.153093, 36.01093)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nx736")
 
 [node name="Scatter_tree_slender_tree_2_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1734943004]
 custom_aabb = AABB(58.570843, -0.66866314, -227.24707, 41.269978, 16.86483, 40.0365)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_55kwu")
 
 [node name="Scatter_tree_slender_tree_4_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=213017928]
 custom_aabb = AABB(122.37111, 1.1482508, 153.91771, 41.156723, 16.617085, 39.35353)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f3o6s")
 
 [node name="Scatter_tree_slender_tree_-1_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=184977070]
 custom_aabb = AABB(-36.40782, -1.4094038, 219.35721, 43.133213, 16.179676, 40.501312)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_w4lh7")
 
 [node name="Scatter_tree_slender_tree_7_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=960127867]
 custom_aabb = AABB(220.44417, -1.5128894, -130.49115, 40.780624, 16.139832, 39.986412)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k3lar")
 
 [node name="Scatter_tree_slender_tree_7_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=725194073]
 custom_aabb = AABB(219.5006, -1.501433, -4.8034406, 41.86763, 15.70769, 40.707928)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_olr1q")
 
 [node name="Scatter_tree_slender_tree_-3_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1017674150]
 custom_aabb = AABB(-100.82819, -1.5209801, -261.12494, 39.90523, 15.981155, 40.196274)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_q42o5")
 
 [node name="Scatter_tree_slender_tree_-4_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=819251095]
 custom_aabb = AABB(-132.0981, -0.6086851, -68.236916, 41.44368, 16.755188, 40.361916)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_b7btk")
 
 [node name="Scatter_tree_slender_tree_6_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1615020688]
 custom_aabb = AABB(188.1082, -1.0002981, -195.76355, 41.18112, 17.14175, 38.645157)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kkgr2")
 
 [node name="Scatter_tree_slender_tree_0_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1404747406]
 custom_aabb = AABB(-2.0649014, -0.28376877, 6.521282, 31.578197, 16.100418, 29.513226)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_iett8")
 
 [node name="Scatter_tree_slender_tree_-4_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1818974958]
 custom_aabb = AABB(-133.20422, -1.3678397, -260.1503, 39.271812, 16.234438, 41.399063)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_r5m4j")
 
 [node name="Scatter_tree_slender_tree_4_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=52069217]
 custom_aabb = AABB(124.852554, 0.49681377, -69.44701, 37.127396, 16.71954, 43.100502)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e77ka")
 
 [node name="Scatter_tree_slender_tree_0_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2110140958]
 custom_aabb = AABB(-2.0908132, -0.7190977, -132.21301, 36.57986, 16.628757, 39.451508)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_c0wax")
 
 [node name="Scatter_tree_slender_tree_-4_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1725641212]
 custom_aabb = AABB(-132.56702, -1.3076919, 186.27737, 40.52926, 15.926152, 42.31346)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_sedwk")
 
 [node name="Scatter_tree_slender_tree_0_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2019454489]
 custom_aabb = AABB(-5.674473, -1.5135258, 218.91016, 40.45518, 15.842388, 41.818634)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_37ykd")
 
 [node name="Scatter_tree_slender_tree_3_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=565115520]
 custom_aabb = AABB(90.4612, 1.8369302, 27.88351, 42.44951, 17.813625, 36.46916)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1hvhf")
 
 [node name="Scatter_tree_slender_tree_-2_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1485681120]
 custom_aabb = AABB(-69.888664, -0.35181344, 91.309105, 41.00602, 16.100784, 41.381386)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_75cpn")
 
 [node name="Scatter_tree_slender_tree_1_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=501272576]
 custom_aabb = AABB(27.887, -1.2783526, -68.19366, 40.355835, 17.638014, 38.659058)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ct3wn")
 
 [node name="Scatter_tree_slender_tree_7_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=263690287]
 custom_aabb = AABB(219.84871, -1.4443789, -97.13351, 40.8994, 16.09232, 37.904922)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ynm8w")
 
 [node name="Scatter_tree_slender_tree_-4_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1509070538]
 custom_aabb = AABB(-132.60565, -1.4637177, 221.73282, 40.513435, 16.14878, 36.470673)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rakx2")
 
 [node name="Scatter_tree_slender_tree_-7_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=326384758]
 custom_aabb = AABB(-227.10445, -0.12610698, -101.2221, 38.13707, 16.219852, 43.0401)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3fh52")
 
 [node name="Scatter_tree_slender_tree_-8_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=682849364]
 custom_aabb = AABB(-260.17725, -1.4261822, 27.022314, 39.435226, 15.717367, 42.03283)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8f1f8")
 
 [node name="Scatter_tree_slender_tree_-6_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1899724119]
 custom_aabb = AABB(-191.94258, -1.5295321, -258.92532, 34.07695, 16.45572, 38.803604)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lxwtw")
 
 [node name="Scatter_tree_slender_tree_-8_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1639937826]
 custom_aabb = AABB(-261.26398, -1.5001721, 123.84273, 40.807465, 15.940487, 41.05565)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ir1d4")
 
 [node name="Scatter_tree_slender_tree_3_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=922605682]
 custom_aabb = AABB(92.310135, 2.4833534, 59.24592, 39.59752, 16.922634, 37.15249)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tj74d")
 
 [node name="Scatter_tree_slender_tree_-5_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1640508474]
 custom_aabb = AABB(-165.11292, -0.4082396, -160.30313, 39.077736, 14.86924, 35.50673)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yy5nj")
 
 [node name="Scatter_tree_slender_tree_-7_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=946759164]
 custom_aabb = AABB(-228.9193, -1.3293127, 60.55137, 40.937042, 15.7693815, 39.496506)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_p5g01")
 
 [node name="Scatter_tree_slender_tree_4_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=610897491]
 custom_aabb = AABB(121.68321, 0.65253973, -131.76778, 41.93286, 16.711372, 41.03193)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fl6gn")
 
 [node name="Scatter_tree_slender_tree_-8_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=354921825]
 custom_aabb = AABB(-261.41937, -1.5056373, -36.567356, 42.405533, 17.348267, 41.672005)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gjwlp")
 
 [node name="Scatter_tree_slender_tree_5_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=819352269]
 custom_aabb = AABB(155.43657, -0.8657924, 187.60017, 41.520767, 17.037678, 40.77202)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yfwfa")
 
 [node name="Scatter_tree_slender_tree_4_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=969975605]
 custom_aabb = AABB(124.80617, -0.44791865, -227.62036, 39.763382, 16.994205, 41.335693)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qm10a")
 
 [node name="Scatter_tree_slender_tree_1_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1654234894]
 custom_aabb = AABB(26.795305, -1.1344985, -36.907005, 41.363434, 16.880571, 37.386097)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7fs00")
 
 [node name="Scatter_tree_slender_tree_-3_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=456476963]
 custom_aabb = AABB(-100.13472, -0.53436124, -193.56587, 39.592003, 15.532375, 33.020004)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e0aah")
 
 [node name="Scatter_tree_slender_tree_3_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=557293961]
 custom_aabb = AABB(91.0623, 1.0548091, -131.64407, 40.10811, 16.779032, 40.578667)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_415my")
 
 [node name="Scatter_tree_slender_tree_-4_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1468054657]
 custom_aabb = AABB(-130.08086, -1.0806558, 60.957214, 37.06835, 15.805476, 36.8034)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_eewsi")
 
 [node name="Scatter_tree_slender_tree_-8_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1454746189]
 custom_aabb = AABB(-258.88834, -1.4889587, -195.15717, 39.544617, 16.389887, 38.43042)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_71tr8")
 
 [node name="Scatter_tree_slender_tree_4_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1878187022]
 custom_aabb = AABB(122.00978, 0.6726335, -197.15823, 42.53009, 15.891374, 38.59694)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ngeen")
 
 [node name="Scatter_tree_slender_tree_-6_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1923483674]
 custom_aabb = AABB(-196.16791, -0.17420888, -66.23024, 38.801346, 16.214565, 38.241104)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_t55hq")
 
 [node name="Scatter_tree_slender_tree_-7_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=529221360]
 custom_aabb = AABB(-225.4411, -0.8953589, -192.34853, 38.930084, 15.847854, 37.42363)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jtjyu")
 
 [node name="Scatter_tree_slender_tree_-1_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1316072187]
 custom_aabb = AABB(-36.14468, -1.0955567, 186.76833, 41.493813, 16.244133, 39.022552)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vv6ac")
 
 [node name="Scatter_tree_slender_tree_-5_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=260178027]
 custom_aabb = AABB(-165.14915, -1.4963971, 219.31755, 41.193626, 15.643375, 40.98204)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_v27xk")
 
 [node name="Scatter_tree_slender_tree_4_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1638993421]
 custom_aabb = AABB(123.6108, -1.493432, -260.1704, 39.58468, 16.815197, 42.309296)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vf1x1")
 
 [node name="Scatter_tree_slender_tree_7_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=803800029]
 custom_aabb = AABB(225.2542, -1.5370941, -65.37938, 35.24553, 16.116222, 35.85411)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vsnf8")
 
 [node name="Scatter_tree_slender_tree_-2_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1057423233]
 custom_aabb = AABB(-68.442795, -0.52670246, -97.410835, 41.26162, 15.964183, 37.84496)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_afx2c")
 
 [node name="Scatter_tree_slender_tree_-1_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=334815809]
 custom_aabb = AABB(-36.98877, -0.569564, 61.154373, 39.045433, 17.021198, 39.7762)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xkj61")
 
 [node name="Scatter_tree_slender_tree_3_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=914396473]
 custom_aabb = AABB(94.30223, -1.288679, -260.27664, 38.15239, 16.305214, 39.95842)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ednsc")
 
 [node name="Scatter_tree_slender_tree_6_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=976804386]
 custom_aabb = AABB(186.17587, -1.4653777, 193.84645, 42.317413, 16.282827, 33.89615)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_su0yx")
 
 [node name="Scatter_tree_slender_tree_5_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=68128596]
 custom_aabb = AABB(154.6016, 0.38564348, -134.02483, 42.817413, 16.9054, 39.910553)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3o3pd")
 
 [node name="Scatter_tree_slender_tree_-6_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2013915826]
 custom_aabb = AABB(-195.91158, -1.2323796, 92.061844, 39.470795, 16.093775, 40.383026)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1hr04")
 
 [node name="Scatter_tree_slender_tree_1_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=684316597]
 custom_aabb = AABB(28.959105, -1.3933275, -259.04675, 39.272186, 16.13092, 37.70688)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_remcq")
 
 [node name="Scatter_tree_slender_tree_-5_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1476756401]
 custom_aabb = AABB(-165.0235, -1.2759297, 188.85818, 41.043686, 16.041138, 39.066864)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kcilg")
 
 [node name="Scatter_tree_slender_tree_-1_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=580731104]
 custom_aabb = AABB(-34.573673, -0.933581, -229.64772, 36.295113, 15.84247, 41.099884)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1amq5")
 
 [node name="Scatter_tree_slender_tree_-3_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2020964952]
 custom_aabb = AABB(-99.41774, -1.0109421, 27.951935, 37.74619, 15.853155, 39.21238)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_oosws")
 
 [node name="Scatter_tree_slender_tree_-3_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=750152570]
 custom_aabb = AABB(-100.07107, -0.6590013, -165.87967, 39.431355, 16.456911, 42.894104)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l5hvu")
 
 [node name="Scatter_tree_slender_tree_-4_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=434632154]
 custom_aabb = AABB(-132.19646, 0.19223988, -129.58122, 39.604782, 16.899544, 39.19554)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lrosw")
 
 [node name="Scatter_tree_slender_tree_7_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=786943860]
 custom_aabb = AABB(219.22534, -1.5361347, -260.2488, 42.81201, 16.105074, 42.19838)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_eleh8")
 
 [node name="Scatter_tree_slender_tree_-3_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2042839699]
 custom_aabb = AABB(-99.88822, -1.057463, -4.9816504, 41.23856, 16.674814, 42.488693)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fxrfj")
 
 [node name="Scatter_tree_slender_tree_5_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1549473972]
 custom_aabb = AABB(155.67862, 0.0806272, -37.55982, 41.66327, 16.075525, 38.072983)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5gwrr")
 
 [node name="Scatter_tree_slender_tree_2_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=96039652]
 custom_aabb = AABB(59.879425, -0.6597364, 186.38211, 41.146103, 17.990955, 40.071823)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rxu81")
 
 [node name="Scatter_tree_slender_tree_-4_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=662667415]
 custom_aabb = AABB(-132.8059, -0.8322363, 25.910225, 39.830185, 16.073502, 41.07914)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tje1l")
 
 [node name="Scatter_tree_slender_tree_7_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2006179128]
 custom_aabb = AABB(218.65808, -1.5287523, 219.94356, 40.206512, 16.0193, 40.20775)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0mimp")
 
 [node name="Scatter_tree_slender_tree_-2_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1097878217]
 custom_aabb = AABB(-69.051216, -1.4841933, 218.96063, 41.124153, 15.578081, 41.10019)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_57k0h")
 
 [node name="Scatter_tree_slender_tree_6_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1595898689]
 custom_aabb = AABB(186.3739, -1.1795969, -5.1230288, 42.781433, 16.986555, 40.80225)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yykvs")
 
 [node name="Scatter_tree_slender_tree_1_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1345788686]
 custom_aabb = AABB(29.60492, -1.05348, -229.96022, 34.43624, 16.159174, 41.82109)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_aq2cj")
 
 [node name="Scatter_tree_slender_tree_0_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2084905300]
 custom_aabb = AABB(-5.6589184, -0.18283606, 26.54138, 41.966263, 16.069643, 40.51947)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4ll5h")
 
 [node name="Scatter_tree_slender_tree_-6_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=791391083]
 custom_aabb = AABB(-196.06346, -0.9406774, -197.76431, 39.42534, 16.470604, 42.82422)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_t63o8")
 
 [node name="Scatter_tree_slender_tree_-4_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1045794054]
 custom_aabb = AABB(-132.50339, -0.2745936, -1.951325, 37.698677, 15.713721, 36.995255)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_croyg")
 
 [node name="Scatter_tree_slender_tree_6_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1163801990]
 custom_aabb = AABB(187.8563, -0.9905232, -34.77589, 37.989365, 16.975368, 38.886036)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_w8bmm")
 
 [node name="Scatter_tree_slender_tree_-1_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=915285013]
 custom_aabb = AABB(-36.039463, -0.7082194, 27.51649, 41.592075, 15.430105, 40.108837)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8gfof")
 
 [node name="Scatter_tree_slender_tree_-2_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1668406939]
 custom_aabb = AABB(-66.82849, -1.3299061, 186.48361, 39.025574, 16.150082, 42.40129)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bnxrb")
 
 [node name="Scatter_tree_slender_tree_-7_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=442663834]
 custom_aabb = AABB(-230.36748, -0.08120525, -69.49173, 43.93196, 16.544432, 43.15465)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8arjy")
 
 [node name="Scatter_tree_slender_tree_1_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=402747291]
 custom_aabb = AABB(25.760088, 1.8580269, 123.57867, 43.72059, 17.351244, 39.616875)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_inanf")
 
 [node name="Scatter_tree_slender_tree_-8_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=816406293]
 custom_aabb = AABB(-261.7486, -1.5237589, -228.5627, 39.96779, 15.985696, 40.434097)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_itvcc")
 
 [node name="Scatter_tree_slender_tree_7_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=42485194]
 custom_aabb = AABB(217.8634, -1.5271025, -163.25372, 42.71988, 16.008492, 39.84095)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kb3vm")
 
 [node name="Scatter_tree_slender_tree_-8_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=925652462]
 custom_aabb = AABB(-262.23532, -1.3863782, -101.00691, 43.284454, 17.182177, 41.740036)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qxwm4")
 
 [node name="Scatter_tree_slender_tree_0_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1071297299]
 custom_aabb = AABB(-6.161911, 0.3253106, 121.023224, 42.872498, 17.238768, 39.98709)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xslfe")
 
 [node name="Scatter_tree_slender_tree_-7_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1130483211]
 custom_aabb = AABB(-228.33261, -0.5307933, -131.65047, 38.451736, 16.017878, 38.11255)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_j08qh")
 
 [node name="Scatter_tree_slender_tree_-2_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1008677911]
 custom_aabb = AABB(-68.98997, -0.60708433, 123.279205, 39.883186, 16.18989, 40.58487)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bt6bu")
 
 [node name="Scatter_tree_slender_tree_-8_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1289122590]
 custom_aabb = AABB(-259.89914, -1.4350098, -68.1667, 42.322464, 17.533068, 41.12642)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_85csc")
 
 [node name="Scatter_tree_slender_tree_-6_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1414701282]
 custom_aabb = AABB(-195.3816, -0.41597247, -36.66384, 37.57071, 15.987557, 40.912952)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e6jkr")
 
 [node name="Scatter_tree_slender_tree_0_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1762421859]
 custom_aabb = AABB(-4.171342, -1.1591712, -68.146904, 38.52764, 15.693891, 40.431515)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2vwdk")
 
 [node name="Scatter_tree_slender_tree_5_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=523646640]
 custom_aabb = AABB(157.59721, -1.5011699, -260.25778, 40.17491, 15.985678, 41.10826)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8wjcy")
 
 [node name="Scatter_tree_slender_tree_-3_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=140559687]
 custom_aabb = AABB(-100.99975, -0.1237725, -35.692356, 40.797432, 16.252394, 42.31239)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xh3xj")
 
 [node name="Scatter_tree_slender_tree_-4_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1399921515]
 custom_aabb = AABB(-133.61247, -1.2782257, 155.94499, 41.977722, 15.871305, 38.718246)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ofgfh")
 
 [node name="Scatter_tree_slender_tree_-6_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=985863750]
 custom_aabb = AABB(-197.35039, -0.6343509, 26.904106, 41.222855, 16.300892, 41.934776)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6d1iy")
 
 [node name="Scatter_tree_slender_tree_4_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=341305338]
 custom_aabb = AABB(123.71727, 0.80287313, -164.09036, 39.4879, 16.663137, 40.579063)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_awgtj")
 
 [node name="Scatter_tree_slender_tree_-8_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2126066734]
 custom_aabb = AABB(-261.23584, -1.4622744, 218.687, 41.771835, 15.246915, 43.48912)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mou3f")
 
 [node name="Scatter_tree_slender_tree_-1_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=994072996]
 custom_aabb = AABB(-38.057125, -1.5200305, -261.9563, 42.287872, 16.031021, 40.687378)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8343f")
 
 [node name="Scatter_tree_slender_tree_-6_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=318793563]
 custom_aabb = AABB(-194.73181, -1.0930797, 123.247505, 38.74463, 16.09674, 41.238045)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2lhbq")
 
 [node name="Scatter_tree_slender_tree_-8_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=190158065]
 custom_aabb = AABB(-259.92456, -1.4892074, -134.23792, 40.15576, 16.40236, 43.21817)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5wt1p")
 
 [node name="Scatter_tree_slender_tree_7_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1434818689]
 custom_aabb = AABB(223.56223, -1.5391233, 187.03961, 38.368866, 16.139797, 40.79431)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jtjv0")
 
 [node name="Scatter_tree_slender_tree_-3_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=236668625]
 custom_aabb = AABB(-98.99283, -0.67152035, -229.57858, 41.435047, 16.433123, 41.897736)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wiowo")
 
 [node name="Scatter_tree_slender_tree_-2_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1556791835]
 custom_aabb = AABB(-69.52617, -0.81077385, -194.2724, 39.536907, 15.305576, 36.567474)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1f132")
 
 [node name="Scatter_tree_slender_tree_-2_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=533111347]
 custom_aabb = AABB(-67.911125, -0.69521886, -128.05724, 37.049225, 16.030502, 34.418663)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_why7d")
 
 [node name="Scatter_tree_slender_tree_-6_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1517191803]
 custom_aabb = AABB(-194.30743, -1.1996812, 154.05746, 39.465973, 16.072662, 42.977753)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_p12th")
 
 [node name="Scatter_tree_slender_tree_-8_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=782164600]
 custom_aabb = AABB(-260.96628, -1.5312282, 185.8699, 40.02896, 16.072292, 43.767456)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ttq3l")
 
 [node name="Scatter_tree_slender_tree_4_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1486744622]
 custom_aabb = AABB(122.82576, 1.5053711, 124.79328, 41.0009, 16.779728, 39.669777)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kkvrv")
 
 [node name="Scatter_tree_slender_tree_2_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2078629669]
 custom_aabb = AABB(60.537045, 1.8180548, 27.141043, 39.60507, 16.70065, 29.662855)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4f1xi")
 
 [node name="Scatter_tree_slender_tree_-2_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1611954909]
 custom_aabb = AABB(-68.35611, -0.97779024, -226.40572, 42.38883, 16.03259, 37.819977)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ngogq")
 
 [node name="Scatter_tree_slender_tree_-1_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=551696826]
 custom_aabb = AABB(-36.992023, -1.0802968, -67.16554, 44.087505, 16.048092, 35.86509)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_r5ugs")
 
 [node name="Scatter_tree_slender_tree_1_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1435575460]
 custom_aabb = AABB(28.992746, -0.34339762, 154.87831, 40.546005, 17.793947, 41.45938)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_312do")
 
 [node name="Scatter_tree_slender_tree_7_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=368102857]
 custom_aabb = AABB(218.21988, -1.4768726, 154.47446, 41.507813, 16.488165, 41.67041)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hfaud")
 
 [node name="Scatter_tree_slender_tree_2_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1197314296]
 custom_aabb = AABB(59.01316, 0.44166946, -198.64015, 42.410103, 16.864876, 43.328247)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8gw3t")
 
 [node name="Scatter_tree_slender_tree_3_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=784931361]
 custom_aabb = AABB(90.2999, 1.2660863, -96.13143, 39.32187, 16.650677, 36.66667)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_iyplw")
 
 [node name="Scatter_tree_slender_tree_-6_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=569358067]
 custom_aabb = AABB(-196.0495, -0.85956776, -225.38272, 41.81125, 15.983793, 38.58499)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_iad0i")
 
 [node name="Scatter_tree_slender_tree_-1_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1633312007]
 custom_aabb = AABB(-37.695236, -1.0925778, -196.35188, 39.308914, 16.22991, 39.858276)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fl4at")
 
 [node name="Scatter_tree_slender_tree_-8_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1470713263]
 custom_aabb = AABB(-262.19495, -1.5324191, 57.267185, 43.434647, 16.190004, 43.800686)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_76eeb")
 
 [node name="Scatter_tree_slender_tree_-5_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=243845496]
 custom_aabb = AABB(-161.80234, -1.060004, -196.612, 37.305878, 16.191294, 40.8864)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_d7cwp")
 
 [node name="Scatter_tree_slender_tree_-5_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=311552678]
 custom_aabb = AABB(-152.49625, -0.34763813, -4.11442, 28.82531, 16.430244, 41.18303)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_svgmy")
 
 [node name="Scatter_tree_slender_tree_-1_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1084885190]
 custom_aabb = AABB(-37.005558, -0.46351045, 126.498886, 40.148895, 16.07065, 36.224426)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_obhsp")
 
 [node name="Scatter_tree_slender_tree_2_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1198975347]
 custom_aabb = AABB(61.02082, 0.9272429, -100.96047, 38.56006, 16.526407, 43.124157)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3p52x")
 
 [node name="Scatter_tree_slender_tree_1_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=579282996]
 custom_aabb = AABB(32.244972, -0.33057594, -161.993, 34.712845, 17.382547, 35.171005)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7fg3d")
 
 [node name="Scatter_tree_slender_tree_-8_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1504653949]
 custom_aabb = AABB(-262.41592, -1.5250082, -257.85675, 42.5477, 15.975799, 36.061844)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6irl1")
 
 [node name="Scatter_tree_slender_tree_5_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=644020419]
 custom_aabb = AABB(157.36014, 0.5999161, -195.44765, 39.353806, 16.197044, 40.538742)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ogahp")
 
 [node name="Scatter_tree_slender_tree_-7_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=322241048]
 custom_aabb = AABB(-229.85669, -0.3344977, -36.78104, 43.17508, 16.159042, 42.87915)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_y3npd")
 
 [node name="Scatter_tree_slender_tree_-1_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1297999894]
 custom_aabb = AABB(-34.68432, -1.0200601, -134.86842, 34.417664, 15.331799, 42.4607)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_p83nj")
 
 [node name="Scatter_tree_slender_tree_-4_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1478346092]
 custom_aabb = AABB(-134.11266, -0.6776802, -163.62793, 41.839188, 16.400272, 38.844086)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8vx13")
 
 [node name="Scatter_tree_slender_tree_2_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2057435314]
 custom_aabb = AABB(58.793644, 1.025071, 155.47322, 39.40949, 16.279621, 39.330185)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2dpke")
 
 [node name="Scatter_tree_slender_tree_-1_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1886430592]
 custom_aabb = AABB(-31.463543, -0.8723558, 156.03514, 36.53346, 15.532396, 39.624847)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k3a48")
 
 [node name="Scatter_tree_slender_tree_7_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1878225071]
 custom_aabb = AABB(220.27686, -1.5198803, -37.112686, 42.110596, 16.1295, 41.33044)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ewxxd")
 
 [node name="Scatter_tree_slender_tree_4_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=197679671]
 custom_aabb = AABB(123.25419, 1.7182995, 91.33689, 42.811913, 16.5806, 41.25733)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_o5w76")
 
 [node name="Scatter_tree_slender_tree_-5_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=507683173]
 custom_aabb = AABB(-163.8887, -1.252035, 122.98377, 39.968735, 16.233301, 42.288902)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1ro08")
 
 [node name="Scatter_tree_slender_tree_3_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1373766609]
 custom_aabb = AABB(92.44631, -0.5519731, -228.22473, 37.85639, 17.483986, 42.261795)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5igco")
 
 [node name="Scatter_tree_slender_tree_2_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=660275089]
 custom_aabb = AABB(62.35186, 1.1688665, -133.47418, 37.695625, 16.139547, 40.82734)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_p5d6e")
 
 [node name="Scatter_tree_slender_tree_1_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1101479783]
 custom_aabb = AABB(27.671509, -1.4748557, 222.68591, 37.846542, 16.190649, 39.16269)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e4j14")
 
 [node name="Scatter_tree_slender_tree_-4_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1468962353]
 custom_aabb = AABB(-133.5494, 0.5817019, -101.830185, 42.71261, 16.82962, 42.243427)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_g8u6m")
 
 [node name="Scatter_tree_slender_tree_-3_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=624052264]
 custom_aabb = AABB(-100.7501, -1.1066015, 91.22513, 38.41061, 16.152273, 39.43605)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_x070g")
 
 [node name="Scatter_tree_slender_tree_3_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1038022950]
 custom_aabb = AABB(89.97766, 2.316448, 90.38765, 40.88968, 16.128372, 41.633102)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_280wn")
 
 [node name="Scatter_tree_slender_tree_3_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=557925246]
 custom_aabb = AABB(93.426765, 0.48314762, -32.38082, 37.1784, 16.878338, 34.829903)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pc4mp")
 
 [node name="Scatter_tree_slender_tree_1_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1615674466]
 custom_aabb = AABB(26.311314, 1.4248873, 59.559288, 41.888355, 17.28586, 41.449715)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k1m7y")
 
 [node name="Scatter_tree_slender_tree_2_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=375522462]
 custom_aabb = AABB(59.31834, 3.1067882, 92.917, 40.112606, 16.096878, 40.366142)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ewy8o")
 
 [node name="Scatter_tree_slender_tree_-7_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2093544379]
 custom_aabb = AABB(-229.76205, -1.4830446, 187.62012, 42.9843, 16.048347, 38.440613)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nq2gl")
 
 [node name="Scatter_tree_slender_tree_6_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=469430765]
 custom_aabb = AABB(189.8575, -1.4899924, 218.49937, 35.438354, 15.599934, 42.73445)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8lu0a")
 
 [node name="Scatter_tree_slender_tree_-2_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1471675020]
 custom_aabb = AABB(-66.639046, -0.8617773, 154.71529, 40.068443, 16.153263, 42.445587)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_stldt")
 
 [node name="Scatter_tree_slender_tree_-7_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1098323305]
 custom_aabb = AABB(-227.84358, -1.0204879, -229.59903, 39.790756, 16.00699, 43.71991)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l7ljw")
 
 [node name="Scatter_tree_slender_tree_-4_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2113942449]
 custom_aabb = AABB(-130.98546, -1.204616, 124.97694, 38.372215, 15.173362, 39.399193)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ypf4k")
 
 [node name="Scatter_tree_slender_tree_-2_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=522602361]
 custom_aabb = AABB(-60.05538, -0.94977593, 24.85276, 32.45517, 16.210052, 41.31546)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_snffj")
 
 [node name="Scatter_tree_slender_tree_-3_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=111208363]
 custom_aabb = AABB(-98.26977, -1.0404966, 124.72152, 37.933952, 15.496335, 41.483055)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_i3h0w")
 
 [node name="Scatter_tree_slender_tree_-7_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1154280346]
 custom_aabb = AABB(-229.5961, -1.5299637, -261.2487, 43.31952, 16.033375, 41.532272)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0iono")
 
 [node name="Scatter_tree_slender_tree_-2_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=56503203]
 custom_aabb = AABB(-68.901085, -0.9585223, -37.70456, 40.306282, 16.099955, 39.146713)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f21vt")
 
 [node name="Scatter_tree_slender_tree_6_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=995923375]
 custom_aabb = AABB(186.5965, -0.91265607, 28.521534, 40.894897, 16.685143, 39.740566)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_p4psn")
 
 [node name="Scatter_tree_slender_tree_-2_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1421801031]
 custom_aabb = AABB(-68.56621, -1.4962052, -260.88083, 40.7165, 15.641146, 42.441833)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ei5xn")
 
 [node name="Scatter_tree_slender_tree_6_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1715013633]
 custom_aabb = AABB(186.66576, -1.2696996, -68.464165, 42.59462, 16.736574, 40.450897)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ems4d")
 
 [node name="Scatter_tree_slender_tree_-4_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1166395064]
 custom_aabb = AABB(-132.01595, -0.57629204, -230.09558, 41.257126, 16.338354, 42.622543)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_j8wha")
 
 [node name="Scatter_tree_slender_tree_7_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1625567213]
 custom_aabb = AABB(219.9444, -1.4898461, 25.68136, 41.36801, 16.240417, 42.825127)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pyim2")
 
 [node name="Scatter_tree_slender_tree_-1_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=675601145]
 custom_aabb = AABB(-33.784946, -0.5002005, -33.872543, 35.260582, 15.342052, 36.6932)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_euhs6")
 
 [node name="Scatter_tree_slender_tree_-8_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1580313321]
 custom_aabb = AABB(-260.77274, -1.491694, -166.94313, 41.54509, 16.69479, 39.60473)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1lvjw")
 
 [node name="Scatter_tree_slender_tree_-5_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1402545189]
 custom_aabb = AABB(-151.26825, -0.2777716, -68.70548, 25.658676, 14.87449, 40.84233)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_sc57l")
 
 [node name="Scatter_tree_slender_tree_-1_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=462493762]
 custom_aabb = AABB(-35.586605, -1.3027614, -163.90761, 41.36006, 16.284029, 40.252914)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wbgnw")
 
 [node name="Scatter_tree_slender_tree_1_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=826150031]
 custom_aabb = AABB(25.998144, 0.1155771, 2.1940658, 44.061966, 18.025316, 33.205658)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rvouu")
 
 [node name="Scatter_tree_slender_tree_-7_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=999901266]
 custom_aabb = AABB(-227.84642, -1.2350831, 123.03951, 40.677094, 16.233978, 39.544746)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rsghe")
 
 [node name="Scatter_tree_slender_tree_-5_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1074839381]
 custom_aabb = AABB(-162.3094, -1.2677523, 158.06613, 39.478867, 15.916753, 39.679565)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_d2e5e")
 
 [node name="Scatter_tree_slender_tree_0_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2004519754]
 custom_aabb = AABB(-3.3772583, -0.6870277, 188.50175, 40.06384, 16.003546, 40.304398)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tfvtp")
 
 [node name="Scatter_tree_slender_tree_-8_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2121251156]
 custom_aabb = AABB(-260.49075, -1.4403474, 156.42976, 40.800888, 15.719356, 40.92044)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_b7k67")
 
 [node name="Scatter_tree_slender_tree_4_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2060559883]
 custom_aabb = AABB(123.24903, -1.4838924, 220.51872, 41.38932, 16.349543, 39.643875)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f5t36")
 
 [node name="Scatter_tree_slender_tree_3_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1827505198]
 custom_aabb = AABB(92.02153, 0.616706, -166.41417, 40.64711, 16.896328, 40.518913)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_abhs0")
 
 [node name="Scatter_tree_slender_tree_-6_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1230478445]
 custom_aabb = AABB(-196.07736, 0.21466064, -100.267555, 41.764496, 16.124838, 40.806053)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xnich")
 
 [node name="Scatter_tree_slender_tree_6_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1218280558]
 custom_aabb = AABB(187.62254, -0.53640294, 89.82027, 40.75061, 17.747309, 40.69124)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_410fx")
 
 [node name="Scatter_tree_slender_tree_-7_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2009143887]
 custom_aabb = AABB(-229.38222, -0.95680296, -164.69748, 40.27922, 16.055534, 41.58069)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hhpcc")
 
 [node name="Scatter_tree_slender_tree_-5_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1010220996]
 custom_aabb = AABB(-164.5759, -1.4960625, -260.14993, 39.418854, 16.49079, 37.733902)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_td7r0")
 
 [node name="Scatter_tree_slender_tree_-1_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1303224872]
 custom_aabb = AABB(-38.241924, -0.09370899, 90.93266, 39.976704, 15.997181, 42.98674)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_m4p0l")
 
 [node name="Scatter_tree_slender_tree_4_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=708831632]
 custom_aabb = AABB(123.22382, 0.5920826, -100.73349, 42.094215, 17.127409, 42.37474)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_cyi30")
 
 [node name="Scatter_tree_slender_tree_3_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2036901625]
 custom_aabb = AABB(91.23476, 1.9620728, 124.68443, 39.641006, 17.116014, 40.355423)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nlwms")
 
 [node name="Scatter_tree_slender_tree_-2_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=355024743]
 custom_aabb = AABB(-69.27449, -0.6635389, -162.66121, 42.729885, 15.792327, 40.359047)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_cqvns")
 
 [node name="Scatter_tree_slender_tree_-8_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1500661282]
 custom_aabb = AABB(-261.08517, -1.5356108, -4.1526275, 44.111862, 16.91829, 40.36102)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_t3eje")
 
 [node name="Scatter_tree_slender_tree_6_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=134905863]
 custom_aabb = AABB(187.83496, -1.3480921, -228.35431, 39.237762, 16.469727, 40.903534)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lico4")
 
 [node name="Scatter_tree_slender_tree_7_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=469249715]
 custom_aabb = AABB(219.75456, -1.5371599, 90.264595, 42.313644, 16.116985, 42.543724)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lsadi")
 
 [node name="Scatter_tree_slender_tree_6_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1896014405]
 custom_aabb = AABB(187.40857, -1.0344596, 59.885567, 41.50383, 18.446636, 42.59124)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5c0wf")
 
 [node name="Scatter_tree_slender_tree_4_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=293624906]
 custom_aabb = AABB(123.356514, -0.55863655, 190.67516, 42.125908, 16.347794, 36.29799)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8dc8a")
 
 [node name="Scatter_tree_slender_tree_-3_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=932161002]
 custom_aabb = AABB(-99.13773, -1.5012743, 188.85385, 39.68722, 16.285994, 41.154175)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gw5ho")
 
 [node name="Scatter_tree_slender_tree_1_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1140355095]
 custom_aabb = AABB(29.434584, 0.40232468, 30.129936, 37.414833, 17.961548, 38.525055)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gtjgu")
 
 [node name="Scatter_tree_slender_tree_2_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=681777024]
 custom_aabb = AABB(56.842632, 0.99083304, -163.02971, 42.961918, 16.53064, 39.50733)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gl67i")
 
 [node name="Scatter_tree_slender_tree_6_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1002435867]
 custom_aabb = AABB(186.43893, -0.9491187, 156.38248, 42.285416, 15.23806, 41.683212)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_07hao")
 
 [node name="Scatter_tree_slender_tree_2_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1912658501]
 custom_aabb = AABB(59.720192, -1.3150669, -259.77365, 40.553032, 16.629978, 37.54225)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0w68a")
 
 [node name="Scatter_tree_slender_tree_-1_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=624104659]
 custom_aabb = AABB(-35.775524, -0.8945435, -100.31652, 38.523884, 16.681902, 41.3023)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2ahnq")
 
 [node name="Scatter_tree_slender_tree_-5_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=167494088]
 custom_aabb = AABB(-163.79344, -0.9068794, -229.88799, 39.972847, 16.35947, 42.283615)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_th225")
 
 [node name="Scatter_tree_slender_tree_6_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1882987022]
 custom_aabb = AABB(188.08643, -0.6198143, -163.84521, 39.79457, 16.246172, 40.955383)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ugiev")
 
 [node name="Scatter_tree_slender_tree_5_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1713616635]
 custom_aabb = AABB(157.85425, 1.4630032, 60.33005, 38.97296, 17.18968, 39.870228)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1luqh")
 
 [node name="Scatter_tree_slender_tree_-3_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=929402253]
 custom_aabb = AABB(-100.99075, -1.2284429, 156.37198, 41.043396, 15.837633, 36.17476)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ggsng")
 
 [node name="Scatter_tree_slender_tree_-2_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=31961608]
 custom_aabb = AABB(-66.70733, -0.959769, -69.00762, 41.478027, 16.499857, 40.145473)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ir1p0")
 
 [node name="Scatter_tree_slender_tree_7_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1684958266]
 custom_aabb = AABB(220.81036, -1.3406165, 123.108055, 38.99344, 15.725396, 41.199623)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vha61")
 
 [node name="Scatter_tree_slender_tree_-7_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=567008814]
 custom_aabb = AABB(-225.88501, -1.1134442, 26.117872, 39.778854, 16.384861, 41.96663)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tnak2")
 
 [node name="Scatter_tree_slender_tree_-5_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=892387913]
 custom_aabb = AABB(-164.96397, 0.14328992, -132.10297, 40.250305, 16.21104, 41.816734)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2624g")
 
 [node name="Scatter_tree_slender_tree_-7_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1061312103]
 custom_aabb = AABB(-228.37296, -1.2840077, 153.86758, 40.685745, 15.954988, 44.49652)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ocpep")
 
 [node name="Scatter_tree_slender_tree_1_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=127916290]
 custom_aabb = AABB(28.89048, 0.32181776, -131.65971, 38.4953, 16.322325, 40.954475)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jhrsr")
 
 [node name="Scatter_tree_slender_tree_6_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1910154624]
 custom_aabb = AABB(189.24805, -0.36230505, 123.63228, 35.581375, 16.458426, 39.814682)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0jnya")
 
 [node name="Scatter_tree_slender_tree_-6_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=302721399]
 custom_aabb = AABB(-196.50598, -1.3901349, 217.66066, 38.539627, 14.408748, 41.32927)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qeafp")
 
 [node name="Scatter_tree_slender_tree_-6_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1741875904]
 custom_aabb = AABB(-196.06265, -0.97652197, 60.652027, 39.500397, 16.212086, 39.214336)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xtp1u")
 
 [node name="Scatter_tree_slender_tree_5_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=333016720]
 custom_aabb = AABB(155.89114, -0.8752539, -226.227, 42.136963, 16.322603, 38.2043)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1mfow")
 
 [node name="Scatter_tree_slender_tree_5_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1269291361]
 custom_aabb = AABB(155.64015, -0.0392133, -66.91713, 37.692764, 17.539375, 38.469467)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_30ocb")
 
 [node name="Scatter_tree_slender_tree_-6_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=574507237]
 custom_aabb = AABB(-196.44952, -0.4877764, -130.43825, 36.643845, 16.322498, 40.713966)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k0q78")
 
 [node name="Scatter_tree_slender_tree_3_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1065130284]
 custom_aabb = AABB(92.846535, 1.4213588, 156.47789, 38.67251, 16.305216, 40.273575)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xkfvq")
 
 [node name="Scatter_tree_slender_tree_2_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=524406432]
 custom_aabb = AABB(58.286026, 0.5848806, -35.77634, 42.712265, 16.084179, 40.85972)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_autvl")
 
 [node name="Scatter_tree_slender_tree_-5_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=96808191]
 custom_aabb = AABB(-162.1753, -0.5102085, -35.694786, 37.144302, 16.233782, 38.281178)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_x26gi")
 
 [node name="Scatter_tree_slender_tree_-3_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=12159974]
 custom_aabb = AABB(-99.15724, -0.86113036, 59.57867, 32.59297, 16.078047, 40.88458)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gplko")
 
 [node name="Scatter_tree_slender_tree_5_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1328205498]
 custom_aabb = AABB(168.18723, -0.46503377, 155.92998, 28.84967, 15.76216, 41.39969)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ponq3")
 
 [node name="Scatter_tree_slender_tree_5_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=202210042]
 custom_aabb = AABB(155.57806, -1.4181216, 220.18086, 42.157654, 15.495454, 37.385513)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lgea4")
 
 [node name="Scatter_tree_slender_tree_6_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1248291464]
 custom_aabb = AABB(190.24142, -0.4648335, -131.49402, 37.531723, 17.200724, 40.415176)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_khai8")
 
 [node name="Scatter_tree_slender_tree_0_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=103630646]
 custom_aabb = AABB(-5.908156, -0.99045336, -38.32517, 41.600227, 16.926805, 42.4278)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_r1fnb")
 
 [node name="Scatter_tree_slender_tree_3_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1135739301]
 custom_aabb = AABB(90.22903, -1.4912394, 218.23181, 42.00332, 15.9699, 42.997406)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rr5pc")
 
 [node name="Scatter_tree_slender_tree_4_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1450153020]
 custom_aabb = AABB(124.02616, -0.1502235, -4.461441, 39.780327, 15.826165, 40.635426)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kdpi4")
 
 [node name="Scatter_tree_slender_tree_-5_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1718815633]
 custom_aabb = AABB(-163.85355, 0.2685778, -98.440994, 40.615288, 15.754177, 40.521523)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jjs8q")
 
 [node name="Scatter_tree_slender_tree_0_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1386373359]
 custom_aabb = AABB(-4.513622, 0.5408751, 62.850616, 41.776794, 16.839933, 36.91542)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_u0df3")
 
 [node name="Scatter_tree_slender_tree_1_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1509089093]
 custom_aabb = AABB(26.070093, -0.21692085, -100.34277, 44.608025, 18.104973, 38.94634)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tdoet")
 
 [node name="Scatter_tree_slender_tree_3_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=754537173]
 custom_aabb = AABB(96.52197, 0.049660444, 192.07544, 34.56859, 16.014584, 35.176773)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_745ao")
 
 [node name="Scatter_tree_slender_tree_-6_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=735031345]
 custom_aabb = AABB(-195.94002, -0.77421415, -166.13142, 41.989243, 16.911726, 41.637245)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7jo7r")
 
 [node name="Scatter_tree_slender_tree_5_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=157392626]
 custom_aabb = AABB(157.5559, 0.6073688, 123.018936, 38.099533, 16.228798, 42.529037)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_j10vs")
 
 [node name="Scatter_tree_slender_tree_-2_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1826127074]
 custom_aabb = AABB(-66.02394, -0.66262364, -4.6719217, 36.713684, 15.746975, 37.27573)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l8w4p")
 
 [node name="Scatter_tree_slender_tree_7_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2078851394]
 custom_aabb = AABB(219.31747, -1.532564, 58.316616, 40.776306, 16.138193, 39.2552)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5wjhx")
 
 [node name="Scatter_tree_slender_tree_-5_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=398633808]
 custom_aabb = AABB(-158.84573, -1.2770332, 93.24838, 35.58898, 15.859665, 40.927505)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_60osf")
 
 [node name="Scatter_tree_slender_tree_-4_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=737896285]
 custom_aabb = AABB(-134.74658, -1.2561023, 91.413795, 41.540382, 16.10855, 40.869514)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vnnpi")
 
 [node name="Scatter_tree_slender_tree_0_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1027944482]
 custom_aabb = AABB(-3.0711331, -0.7407365, 155.4985, 36.832645, 15.521292, 38.86798)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vnarl")
 
 [node name="Scatter_tree_slender_tree_-3_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=292349558]
 custom_aabb = AABB(-99.997406, -1.4762468, 223.05641, 40.734577, 15.409255, 38.206314)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6uouk")
 
 [node name="Scatter_tree_slender_tree_6_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=346212375]
 custom_aabb = AABB(189.17564, -1.5163677, -259.87952, 40.342606, 15.872585, 36.899918)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5p662")
 
 [node name="Scatter_tree_slender_tree_-2_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=993425273]
 custom_aabb = AABB(-66.12975, -0.704357, 58.777172, 34.6367, 16.430696, 41.679226)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_isopt")
 
 [node name="Scatter_tree_slender_tree_-4_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=690876739]
 custom_aabb = AABB(-131.05655, -0.50791776, -197.2747, 38.949753, 16.163927, 40.415726)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_723ki")
 
 [node name="Scatter_tree_slender_tree_5_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=975524597]
 custom_aabb = AABB(157.32658, 0.43540764, -101.81951, 37.589905, 16.689156, 41.078743)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_agdd5")
 
 [node name="Scatter_tree_slender_tree_2_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1814154969]
 custom_aabb = AABB(64.60766, 2.2324166, 124.14464, 34.650116, 14.972485, 35.508087)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_brrhn")
 
 [node name="Scatter_tree_slender_tree_-6_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=725165883]
 custom_aabb = AABB(-197.26796, -0.6217443, -4.3166156, 40.376144, 15.975727, 41.206013)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3mbw3")
 
 [node name="Scatter_tree_slender_tree_0_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1907713454]
 custom_aabb = AABB(-1.4613253, -0.67147815, -163.56696, 32.898006, 16.107399, 37.21263)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kwkvv")
 
 [node name="Scatter_tree_slender_tree_0_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=810422362]
 custom_aabb = AABB(-5.5786695, -0.9879489, -101.44104, 41.12481, 16.400846, 43.33483)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pj8dx")
 
 [node name="Collision_tree" type="StaticBody3D" parent="TreeScatter" unique_id=1015282183]
@@ -24685,1535 +25197,2047 @@ shape = SubResource("CylinderShape3D_kes1p")
 [node name="Scatter_bush_bush_2_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2039523928]
 cast_shadow = 0
 custom_aabb = AABB(63.707565, 3.714469, 95.31339, 32.89615, 3.0121627, 33.177055)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_uhb05")
 
 [node name="Scatter_bush_bush_-4_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=34496617]
 cast_shadow = 0
 custom_aabb = AABB(-128.09598, -0.018619388, 190.91695, 32.76217, 1.5435733, 33.52443)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_aq4ll")
 
 [node name="Scatter_bush_bush_-2_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1114197948]
 cast_shadow = 0
 custom_aabb = AABB(-64.73289, -0.23063189, -256.26224, 33.14322, 1.7657299, 32.613678)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_npvud")
 
 [node name="Scatter_bush_bush_-1_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=298510050]
 cast_shadow = 0
 custom_aabb = AABB(-32.40373, -0.2338084, -256.28384, 33.453056, 1.7887623, 33.275665)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_i0q0j")
 
 [node name="Scatter_bush_bush_-1_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1510672443]
 cast_shadow = 0
 custom_aabb = AABB(-32.792267, 0.014420688, -193.12227, 33.28026, 2.087983, 32.9236)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3i8as")
 
 [node name="Scatter_bush_bush_6_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=372943150]
 cast_shadow = 0
 custom_aabb = AABB(191.13354, 0.13802995, 0.03708756, 33.832397, 2.6876345, 32.47242)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fsoki")
 
 [node name="Scatter_bush_bush_-8_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1110286716]
 cast_shadow = 0
 custom_aabb = AABB(-256.46613, -0.23778656, -128.85555, 33.176697, 2.2948196, 33.060364)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_37cw3")
 
 [node name="Scatter_bush_bush_-2_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1869244815]
 cast_shadow = 0
 custom_aabb = AABB(-63.068462, 0.36846662, -32.912155, 31.770254, 2.1282237, 32.693054)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ghaj3")
 
 [node name="Scatter_bush_bush_3_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1419221510]
 cast_shadow = 0
 custom_aabb = AABB(95.828224, 3.4611664, 64.118835, 33.026817, 2.5498533, 32.843193)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_glktf")
 
 [node name="Scatter_bush_bush_-3_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1719375818]
 cast_shadow = 0
 custom_aabb = AABB(-96.89348, 0.03692516, 162.53409, 34.021717, 1.8606248, 28.878296)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_24acs")
 
 [node name="Scatter_bush_bush_-8_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1540946115]
 cast_shadow = 0
 custom_aabb = AABB(-256.50525, -0.22618726, -63.777824, 33.152725, 3.1307478, 31.909954)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_my7d2")
 
 [node name="Scatter_bush_bush_5_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1118452969]
 cast_shadow = 0
 custom_aabb = AABB(159.2448, 1.1106733, -32.839714, 33.57338, 2.1020608, 34.071957)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tifm5")
 
 [node name="Scatter_bush_bush_-6_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=243914614]
 cast_shadow = 0
 custom_aabb = AABB(-192.61208, 0.35591227, -160.9822, 32.705215, 2.5402398, 33.812943)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xd7mt")
 
 [node name="Scatter_bush_bush_-7_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1198980334]
 cast_shadow = 0
 custom_aabb = AABB(-224.76637, 0.5793072, -128.8069, 33.66925, 2.1755457, 33.117943)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jxu54")
 
 [node name="Scatter_bush_bush_3_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=840826125]
 cast_shadow = 0
 custom_aabb = AABB(95.16736, 1.897213, -64.16902, 33.27208, 2.1806097, 32.761166)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ag6or")
 
 [node name="Scatter_bush_bush_7_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=376307846]
 cast_shadow = 0
 custom_aabb = AABB(222.98087, -0.23355237, -96.38409, 33.507874, 1.8389145, 33.217453)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tuago")
 
 [node name="Scatter_bush_bush_7_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=356904108]
 cast_shadow = 0
 custom_aabb = AABB(223.45523, -0.23742515, -256.62506, 33.825256, 1.4855022, 31.239044)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rfqi6")
 
 [node name="Scatter_bush_bush_-1_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2017909338]
 cast_shadow = 0
 custom_aabb = AABB(-32.53832, 0.22320402, 191.16988, 32.901005, 1.7872525, 33.663177)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_n3o4m")
 
 [node name="Scatter_bush_bush_-5_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=413750896]
 cast_shadow = 0
 custom_aabb = AABB(-159.5843, 0.0005901158, 127.65956, 32.15721, 1.767102, 32.64052)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6xski")
 
 [node name="Scatter_bush_bush_-1_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1382086998]
 cast_shadow = 0
 custom_aabb = AABB(-32.39581, -0.06131404, -160.59027, 33.417, 1.9294817, 32.78743)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yt1mx")
 
 [node name="Scatter_bush_bush_-8_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=249964437]
 cast_shadow = 0
 custom_aabb = AABB(-256.66623, -0.2151038, -32.7535, 30.686127, 2.5950506, 33.836983)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e5koo")
 
 [node name="Scatter_bush_bush_5_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=35162293]
 cast_shadow = 0
 custom_aabb = AABB(159.04807, 2.3309753, 63.63884, 34.09021, 3.6097543, 33.03769)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_uy1w2")
 
 [node name="Scatter_bush_bush_-4_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1690318100]
 cast_shadow = 0
 custom_aabb = AABB(-128.11852, 1.0837573, -127.681854, 33.08323, 2.6184545, 31.75602)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_r8khx")
 
 [node name="Scatter_bush_bush_-4_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=988249556]
 cast_shadow = 0
 custom_aabb = AABB(-128.94073, -0.020166822, 94.986916, 33.749634, 1.800705, 33.96763)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2nldw")
 
 [node name="Scatter_bush_bush_-8_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=808711385]
 cast_shadow = 0
 custom_aabb = AABB(-256.6456, -0.23808861, -191.76743, 33.69478, 1.7393916, 32.587067)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mphni")
 
 [node name="Scatter_bush_bush_-1_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=862027466]
 cast_shadow = 0
 custom_aabb = AABB(-32.651604, 0.4273869, 31.187307, 33.555626, 2.4639666, 33.365868)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_oo0vq")
 
 [node name="Scatter_bush_bush_1_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2113726579]
 cast_shadow = 0
 custom_aabb = AABB(31.69199, -0.23311406, -256.5359, 32.83392, 1.7179055, 33.413223)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bklyv")
 
 [node name="Scatter_bush_bush_-4_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1749065674]
 cast_shadow = 0
 custom_aabb = AABB(-128.50073, 0.06594443, 63.154797, 33.38629, 1.9000711, 33.190563)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rn0bq")
 
 [node name="Scatter_bush_bush_-7_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1956451909]
 cast_shadow = 0
 custom_aabb = AABB(-224.34398, 0.95302135, -96.72684, 33.27417, 2.4904072, 33.31216)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_30u7k")
 
 [node name="Scatter_bush_bush_-4_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2147387147]
 cast_shadow = 0
 custom_aabb = AABB(-128.5111, 0.0024224892, 127.4653, 31.770645, 1.5967811, 32.875885)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bu7t8")
 
 [node name="Scatter_bush_bush_-2_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1119194023]
 cast_shadow = 0
 custom_aabb = AABB(-61.682755, 0.31405392, 63.374252, 29.334503, 2.2758894, 33.57167)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_308gn")
 
 [node name="Scatter_bush_bush_-2_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=846026476]
 cast_shadow = 0
 custom_aabb = AABB(-64.5446, 0.5669167, -95.906845, 32.82108, 2.0232394, 32.10499)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_n02a6")
 
 [node name="Scatter_bush_bush_2_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=134043186]
 cast_shadow = 0
 custom_aabb = AABB(63.018814, 1.3821938, -193.02322, 32.763496, 2.9228694, 32.83304)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ewy2i")
 
 [node name="Scatter_bush_bush_6_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=730638800]
 cast_shadow = 0
 custom_aabb = AABB(190.90555, 0.43108824, -159.30164, 33.7182, 3.492164, 32.059196)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ufxca")
 
 [node name="Scatter_bush_bush_-5_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1588755682]
 cast_shadow = 0
 custom_aabb = AABB(-159.83206, -0.10102273, 159.09306, 33.088364, 2.0289762, 33.800537)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_61yqk")
 
 [node name="Scatter_bush_bush_-1_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1958232097]
 cast_shadow = 0
 custom_aabb = AABB(-32.626663, 0.54392433, -32.841404, 33.14079, 2.126276, 33.18084)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_teype")
 
 [node name="Scatter_bush_bush_-5_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=657101689]
 cast_shadow = 0
 custom_aabb = AABB(-160.1159, -0.034341, 192.52216, 32.689835, 1.5673904, 32.2157)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3ww0n")
 
 [node name="Scatter_bush_bush_-7_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=242588380]
 cast_shadow = 0
 custom_aabb = AABB(-225.10942, 0.8424555, -32.824448, 33.630737, 1.9308022, 31.794256)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l2uti")
 
 [node name="Scatter_bush_bush_-7_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=528546659]
 cast_shadow = 0
 custom_aabb = AABB(-223.09935, -0.08867266, 159.36453, 31.280685, 1.6705987, 32.981277)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_o6p35")
 
 [node name="Scatter_bush_bush_-3_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1733515524]
 cast_shadow = 0
 custom_aabb = AABB(-96.831795, -0.18420015, 191.17566, 33.58152, 1.7358356, 33.779175)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kmmlk")
 
 [node name="Scatter_bush_bush_-2_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=771977563]
 cast_shadow = 0
 custom_aabb = AABB(-64.988144, 0.3009671, 160.08136, 33.091877, 2.0887518, 32.69879)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_623la")
 
 [node name="Scatter_bush_bush_4_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=991253881]
 cast_shadow = 0
 custom_aabb = AABB(127.200615, -0.23193207, 223.3863, 33.811882, 2.2985158, 33.292007)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ndqop")
 
 [node name="Scatter_bush_bush_3_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=534764310]
 cast_shadow = 0
 custom_aabb = AABB(94.82265, 2.3799496, 159.35606, 33.01107, 2.588951, 33.6277)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_krbji")
 
 [node name="Scatter_bush_bush_1_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=553868954]
 cast_shadow = 0
 custom_aabb = AABB(31.264006, 2.43041, 127.31889, 33.72397, 3.6128712, 33.128235)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ul2m4")
 
 [node name="Scatter_bush_bush_-3_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1535220086]
 cast_shadow = 0
 custom_aabb = AABB(-96.3008, 0.24988039, 63.348354, 27.903465, 1.9102935, 33.24258)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xl0sy")
 
 [node name="Scatter_bush_bush_0_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=720596058]
 cast_shadow = 0
 custom_aabb = AABB(-0.96232414, 1.7570467, 64.029175, 33.799683, 2.4988732, 32.344597)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_akuwh")
 
 [node name="Scatter_bush_bush_3_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=854594200]
 cast_shadow = 0
 custom_aabb = AABB(95.23739, 2.131353, -96.30171, 32.54474, 2.735973, 32.83509)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kawyk")
 
 [node name="Scatter_bush_bush_-1_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1797683970]
 cast_shadow = 0
 custom_aabb = AABB(-32.845455, 0.10325484, -223.86597, 33.544834, 1.9423652, 32.399887)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_paoul")
 
 [node name="Scatter_bush_bush_-5_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=868357905]
 cast_shadow = 0
 custom_aabb = AABB(-160.86472, 0.9223573, 32.0448, 33.29444, 2.0335698, 33.18067)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2qjbt")
 
 [node name="Scatter_bush_bush_4_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1533793929]
 cast_shadow = 0
 custom_aabb = AABB(127.24326, 1.6465206, -64.68764, 33.528084, 2.399047, 33.63005)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4jg54")
 
 [node name="Scatter_bush_bush_7_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1926642534]
 cast_shadow = 0
 custom_aabb = AABB(224.49274, -0.2365379, -126.7797, 32.335907, 2.043206, 30.928314)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ej3td")
 
 [node name="Scatter_bush_bush_-6_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=624515184]
 cast_shadow = 0
 custom_aabb = AABB(-192.87259, 0.065296724, 95.3849, 33.20201, 1.6233605, 33.353348)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_65vi8")
 
 [node name="Scatter_bush_bush_-4_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2065163252]
 cast_shadow = 0
 custom_aabb = AABB(-128.7747, 0.54767054, -64.70392, 33.78987, 3.0311363, 33.31795)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_q0pn6")
 
 [node name="Scatter_bush_bush_5_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1219633857]
 cast_shadow = 0
 custom_aabb = AABB(161.62148, 1.9412957, -160.32878, 30.731644, 2.3629951, 31.130493)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_v7lia")
 
 [node name="Scatter_bush_bush_-8_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=519399454]
 cast_shadow = 0
 custom_aabb = AABB(-257.30664, -0.23756468, -257.12177, 33.434845, 1.490312, 33.865753)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ieoi4")
 
 [node name="Scatter_bush_bush_-3_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=249027429]
 cast_shadow = 0
 custom_aabb = AABB(-95.841965, 0.74278265, -128.9026, 32.40332, 2.7005346, 33.53782)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k8p12")
 
 [node name="Scatter_bush_bush_0_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=406954856]
 cast_shadow = 0
 custom_aabb = AABB(-1.0063627, -0.2373512, 223.25673, 33.737774, 2.2782428, 33.498)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_g3p5q")
 
 [node name="Scatter_bush_bush_-4_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=255718638]
 cast_shadow = 0
 custom_aabb = AABB(-128.82884, 0.6840282, -31.305176, 33.332115, 2.2114663, 32.133453)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_15p23")
 
 [node name="Scatter_bush_bush_0_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1641818973]
 cast_shadow = 0
 custom_aabb = AABB(0.27830327, 0.10003782, -225.03326, 32.567825, 2.0919983, 34.18721)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1wout")
 
 [node name="Scatter_bush_bush_-5_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1643717709]
 cast_shadow = 0
 custom_aabb = AABB(-159.81056, -0.23337933, -255.93988, 32.480453, 1.9687686, 32.97075)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xwajm")
 
 [node name="Scatter_bush_bush_5_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1547529707]
 cast_shadow = 0
 custom_aabb = AABB(160.0464, 0.06875641, 191.35873, 32.968536, 3.3494709, 33.29236)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_h4sb8")
 
 [node name="Scatter_bush_bush_-7_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=771037297]
 cast_shadow = 0
 custom_aabb = AABB(-224.99486, -0.23339501, -256.9426, 33.645782, 1.8463172, 33.19258)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mf05r")
 
 [node name="Scatter_bush_bush_3_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1126257556]
 cast_shadow = 0
 custom_aabb = AABB(95.81811, 0.73237085, -221.5536, 32.52944, 2.976965, 30.265518)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_uxenl")
 
 [node name="Scatter_bush_bush_6_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2044697094]
 cast_shadow = 0
 custom_aabb = AABB(191.1336, -0.19286616, -224.94899, 33.481323, 2.20977, 33.016647)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_evi3l")
 
 [node name="Scatter_bush_bush_7_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=267765490]
 cast_shadow = 0
 custom_aabb = AABB(223.18385, -0.23804736, -64.604904, 33.353622, 1.4922282, 33.152134)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_u6sn2")
 
 [node name="Scatter_bush_bush_4_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1094017421]
 cast_shadow = 0
 custom_aabb = AABB(127.3267, 1.733905, 31.912247, 33.221916, 4.523881, 32.481262)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0cvod")
 
 [node name="Scatter_bush_bush_5_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1816974814]
 cast_shadow = 0
 custom_aabb = AABB(159.43735, 0.914982, 31.168316, 32.769577, 4.379509, 33.335217)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3cmem")
 
 [node name="Scatter_bush_bush_-8_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=275108519]
 cast_shadow = 0
 custom_aabb = AABB(-256.35107, -0.23502952, 126.69865, 32.95375, 1.6900828, 34.348198)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4p8y7")
 
 [node name="Scatter_bush_bush_4_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1420148755]
 cast_shadow = 0
 custom_aabb = AABB(126.8756, 1.7373735, -96.69029, 33.831062, 2.8646069, 33.389023)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_c1k6x")
 
 [node name="Scatter_bush_bush_6_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=703085928]
 cast_shadow = 0
 custom_aabb = AABB(191.01701, 0.06383376, -192.80034, 33.644714, 3.0364156, 33.99095)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nk628")
 
 [node name="Scatter_bush_bush_5_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1466313467]
 cast_shadow = 0
 custom_aabb = AABB(159.1731, 0.08976787, -224.73973, 33.675568, 3.5765924, 33.45851)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_g8646")
 
 [node name="Scatter_bush_bush_-1_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1168763631]
 cast_shadow = 0
 custom_aabb = AABB(-32.35884, 1.0667057, 95.476776, 32.779953, 1.9595003, 33.585464)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_dua6k")
 
 [node name="Scatter_bush_bush_0_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=634443394]
 cast_shadow = 0
 custom_aabb = AABB(-1.1306821, 0.24241582, -192.93265, 34.13302, 2.0654306, 33.822678)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1dj46")
 
 [node name="Scatter_bush_bush_2_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1822815900]
 cast_shadow = 0
 custom_aabb = AABB(63.87428, 0.12859769, 190.77792, 33.080853, 3.8502889, 34.199722)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l4nvn")
 
 [node name="Scatter_bush_bush_1_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1148114219]
 cast_shadow = 0
 custom_aabb = AABB(31.278387, 1.3143876, 31.947166, 33.494843, 4.0239754, 32.85205)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ulbdu")
 
 [node name="Scatter_bush_bush_-5_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=951476650]
 cast_shadow = 0
 custom_aabb = AABB(-160.37323, 1.1304137, -128.69987, 32.56704, 2.0352616, 33.56449)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4vsok")
 
 [node name="Scatter_bush_bush_-2_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1011194083]
 cast_shadow = 0
 custom_aabb = AABB(-56.259636, 0.26173913, 31.757906, 25.322624, 1.990889, 31.783182)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_s3d4v")
 
 [node name="Scatter_bush_bush_7_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1323210114]
 cast_shadow = 0
 custom_aabb = AABB(223.83104, -0.23010021, 95.13304, 33.038986, 2.1266713, 32.942688)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6qhyd")
 
 [node name="Scatter_bush_bush_7_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=419400083]
 cast_shadow = 0
 custom_aabb = AABB(224.05283, -0.23581782, 30.826916, 32.687256, 1.5561746, 33.818104)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gkxuq")
 
 [node name="Scatter_bush_bush_-2_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=534390901]
 cast_shadow = 0
 custom_aabb = AABB(-64.911896, -0.20906767, 191.33075, 33.93158, 2.0785358, 33.365784)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6d1yo")
 
 [node name="Scatter_bush_bush_2_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2050103695]
 cast_shadow = 0
 custom_aabb = AABB(65.50194, 4.380076, 64.54355, 29.343102, 2.7724118, 32.22599)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mggxj")
 
 [node name="Scatter_bush_bush_1_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=172918332]
 cast_shadow = 0
 custom_aabb = AABB(31.106462, 0.54592913, -191.70818, 34.057106, 2.9189174, 32.91394)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qfomr")
 
 [node name="Scatter_bush_bush_7_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2081619030]
 cast_shadow = 0
 custom_aabb = AABB(223.9931, -0.23319885, -33.146477, 32.684845, 1.844697, 34.175407)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pfely")
 
 [node name="Scatter_bush_bush_-7_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=649385135]
 cast_shadow = 0
 custom_aabb = AABB(-225.00644, 0.15711632, -193.00702, 33.873016, 1.796822, 33.81375)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qmnqu")
 
 [node name="Scatter_bush_bush_1_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1262515925]
 cast_shadow = 0
 custom_aabb = AABB(31.724583, -0.23564014, 222.89967, 32.543827, 2.2044215, 33.553665)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_un0l1")
 
 [node name="Scatter_bush_bush_-3_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=11110838]
 cast_shadow = 0
 custom_aabb = AABB(-95.34797, 0.12932612, 95.64924, 31.46542, 1.9001081, 31.598923)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_py0sr")
 
 [node name="Scatter_bush_bush_5_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1377904047]
 cast_shadow = 0
 custom_aabb = AABB(159.98602, 1.5806158, -96.8309, 32.92015, 2.7253382, 33.854645)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ymkrs")
 
 [node name="Scatter_bush_bush_6_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=283408150]
 cast_shadow = 0
 custom_aabb = AABB(191.39046, -0.23748925, 223.53192, 31.826614, 1.6458921, 33.58914)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_w5d4k")
 
 [node name="Scatter_bush_bush_-2_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=403034567]
 cast_shadow = 0
 custom_aabb = AABB(-64.205444, 0.41798365, -128.69012, 33.112366, 1.9599513, 33.684196)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7xt6e")
 
 [node name="Scatter_bush_bush_3_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=173978419]
 cast_shadow = 0
 custom_aabb = AABB(95.572426, -0.21563761, -256.29282, 33.32139, 2.382948, 32.884476)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tlfp6")
 
 [node name="Scatter_bush_bush_-4_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2050165792]
 cast_shadow = 0
 custom_aabb = AABB(-128.79059, -0.23028466, 222.89244, 33.99015, 1.7160656, 33.041016)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lfx4i")
 
 [node name="Scatter_bush_bush_3_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1736180046]
 cast_shadow = 0
 custom_aabb = AABB(95.79767, 0.91056967, 192.40016, 33.224106, 3.2676983, 32.19017)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f5hd0")
 
 [node name="Scatter_bush_bush_-5_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1645700212]
 cast_shadow = 0
 custom_aabb = AABB(-160.49399, 0.29949343, -225.02744, 32.91014, 1.9574126, 33.540634)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xj373")
 
 [node name="Scatter_bush_bush_2_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=690637376]
 cast_shadow = 0
 custom_aabb = AABB(63.140182, -0.2381733, 223.37172, 33.512062, 2.1141982, 33.524734)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_o2otl")
 
 [node name="Scatter_bush_bush_-5_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1090312952]
 cast_shadow = 0
 custom_aabb = AABB(-160.94392, 0.712889, -160.5964, 33.91954, 2.364435, 32.136856)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_vvk0j")
 
 [node name="Scatter_bush_bush_-3_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=667834630]
 cast_shadow = 0
 custom_aabb = AABB(-95.89457, 0.91626513, -64.81615, 32.793037, 2.2292705, 32.83943)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_njifi")
 
 [node name="Scatter_bush_bush_4_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1602961599]
 cast_shadow = 0
 custom_aabb = AABB(126.95854, -0.21923564, -256.38937, 32.979553, 2.4647222, 32.25334)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8jjgo")
 
 [node name="Scatter_bush_bush_0_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=738850536]
 cast_shadow = 0
 custom_aabb = AABB(-0.8123658, 1.0941424, 31.14565, 33.586895, 2.2993617, 32.946022)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_mtusp")
 
 [node name="Scatter_bush_bush_3_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1478863906]
 cast_shadow = 0
 custom_aabb = AABB(94.97175, 1.6242833, -32.736904, 33.390343, 2.2370381, 33.484856)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_346x8")
 
 [node name="Scatter_bush_bush_-7_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1965737881]
 cast_shadow = 0
 custom_aabb = AABB(-224.7271, -0.103799134, 63.272507, 33.384293, 1.7784641, 33.41999)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5ln37")
 
 [node name="Scatter_bush_bush_2_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2001754690]
 cast_shadow = 0
 custom_aabb = AABB(63.957867, 1.9694941, -64.18951, 32.1151, 2.4157865, 32.927773)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_msm0x")
 
 [node name="Scatter_bush_bush_-6_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1927924230]
 cast_shadow = 0
 custom_aabb = AABB(-192.86142, -0.23304632, 222.99951, 32.28575, 1.6818995, 33.565796)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_n2xkf")
 
 [node name="Scatter_bush_bush_2_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1115726205]
 cast_shadow = 0
 custom_aabb = AABB(64.200066, 2.9033835, 31.925875, 32.823128, 3.3786714, 32.801308)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pgryl")
 
 [node name="Scatter_bush_bush_0_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=965296848]
 cast_shadow = 0
 custom_aabb = AABB(-0.9108317, -0.08544528, -64.81312, 33.628265, 1.7683481, 33.53543)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fb7d6")
 
 [node name="Scatter_bush_bush_0_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=946646699]
 cast_shadow = 0
 custom_aabb = AABB(1.2580779, 0.44177294, -125.802155, 29.53678, 2.1078024, 30.155289)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qvq6v")
 
 [node name="Scatter_bush_bush_-8_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2145976461]
 cast_shadow = 0
 custom_aabb = AABB(-256.8288, -0.23526493, 223.14488, 33.74951, 1.4621514, 33.233627)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_i1edu")
 
 [node name="Scatter_bush_bush_-8_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2062917001]
 cast_shadow = 0
 custom_aabb = AABB(-257.02704, -0.23411372, -96.6376, 33.88878, 2.4992673, 32.64762)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rwfut")
 
 [node name="Scatter_bush_bush_-7_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=185824657]
 cast_shadow = 0
 custom_aabb = AABB(-225.00453, -0.08719528, -224.48999, 32.572968, 2.045401, 33.21216)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_eqwgd")
 
 [node name="Scatter_bush_bush_-1_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=517716363]
 cast_shadow = 0
 custom_aabb = AABB(-32.81404, 0.33544022, 63.14079, 33.69626, 3.0707176, 33.631725)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kabqu")
 
 [node name="Scatter_bush_bush_4_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1478260424]
 cast_shadow = 0
 custom_aabb = AABB(127.51413, 0.7674946, 191.40535, 33.44644, 3.0299664, 33.376526)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2acvs")
 
 [node name="Scatter_bush_bush_-7_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1328065171]
 cast_shadow = 0
 custom_aabb = AABB(-224.79204, 0.3088505, -160.48051, 33.15483, 1.8986175, 33.398834)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_04ju8")
 
 [node name="Scatter_bush_bush_5_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1125154969]
 cast_shadow = 0
 custom_aabb = AABB(159.70749, 0.6997464, 160.15245, 33.233795, 3.2411282, 32.637817)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_b3ow3")
 
 [node name="Scatter_bush_bush_-2_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1043698591]
 cast_shadow = 0
 custom_aabb = AABB(-64.8554, -0.23758891, 224.05214, 32.931488, 1.5099218, 33.0085)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_shvao")
 
 [node name="Scatter_bush_bush_-6_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=853435700]
 cast_shadow = 0
 custom_aabb = AABB(-192.75954, 0.5834357, -0.114941835, 33.247513, 1.8336124, 32.913834)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_iu6ho")
 
 [node name="Scatter_bush_bush_-8_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=832204477]
 cast_shadow = 0
 custom_aabb = AABB(-256.52832, -0.23712829, 95.35806, 33.352386, 1.5921172, 33.636215)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7w1t1")
 
 [node name="Scatter_bush_bush_-3_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2136616663]
 cast_shadow = 0
 custom_aabb = AABB(-96.74078, 0.51966375, -160.8501, 33.46171, 1.8085012, 30.69992)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2o13l")
 
 [node name="Scatter_bush_bush_-3_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1802525907]
 cast_shadow = 0
 custom_aabb = AABB(-95.993225, 0.9012721, -33.28061, 32.523342, 2.0960763, 34.04535)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7383d")
 
 [node name="Scatter_bush_bush_3_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1020292135]
 cast_shadow = 0
 custom_aabb = AABB(95.49973, 2.8573623, 30.767231, 32.057137, 3.5295796, 34.51161)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f15ou")
 
 [node name="Scatter_bush_bush_-6_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=817269929]
 cast_shadow = 0
 custom_aabb = AABB(-192.29948, 0.58747417, 33.85907, 33.44165, 1.9895315, 29.834274)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4hhdo")
 
 [node name="Scatter_bush_bush_-3_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=440778898]
 cast_shadow = 0
 custom_aabb = AABB(-96.33253, 0.36687595, -192.35612, 33.412468, 1.945729, 33.220154)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_k82vs")
 
 [node name="Scatter_bush_bush_-8_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=618415594]
 cast_shadow = 0
 custom_aabb = AABB(-256.95377, -0.23644406, 158.73831, 33.50067, 1.703001, 33.2294)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_q34xo")
 
 [node name="Scatter_bush_bush_7_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=372233334]
 cast_shadow = 0
 custom_aabb = AABB(223.49588, -0.22605139, 127.05329, 31.911316, 2.2240167, 33.750175)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nu7es")
 
 [node name="Scatter_bush_bush_-2_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=183446147]
 cast_shadow = 0
 custom_aabb = AABB(-65.04477, 0.735914, 95.54815, 32.908627, 1.8653524, 32.5763)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ntesu")
 
 [node name="Scatter_bush_bush_-4_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1424747873]
 cast_shadow = 0
 custom_aabb = AABB(-127.4648, 1.7789724, -96.950676, 32.099434, 2.1477592, 33.577324)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8x3rb")
 
 [node name="Scatter_bush_bush_4_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=739410601]
 cast_shadow = 0
 custom_aabb = AABB(127.43091, 3.6352904, 63.3871, 32.54837, 2.9908478, 32.0325)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_aecaa")
 
 [node name="Scatter_bush_bush_-7_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1579845543]
 cast_shadow = 0
 custom_aabb = AABB(-224.65352, -0.05141308, 94.901985, 31.447937, 1.6519523, 33.625587)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_x3673")
 
 [node name="Scatter_bush_bush_-3_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=608106917]
 cast_shadow = 0
 custom_aabb = AABB(-96.74019, 0.12919739, -0.7410246, 33.52456, 2.3863628, 33.392216)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_anyq2")
 
 [node name="Scatter_bush_bush_-7_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=175004230]
 cast_shadow = 0
 custom_aabb = AABB(-224.01056, 1.0192809, -64.44302, 32.380203, 2.142498, 33.351437)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xocm8")
 
 [node name="Scatter_bush_bush_3_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=895864075]
 cast_shadow = 0
 custom_aabb = AABB(95.33589, 1.7533861, -192.35234, 33.111725, 2.4139805, 32.077164)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4gmti")
 
 [node name="Scatter_bush_bush_-7_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=550935136]
 cast_shadow = 0
 custom_aabb = AABB(-224.68813, -0.20784804, 191.06976, 33.322266, 1.735965, 33.054443)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_md4mb")
 
 [node name="Scatter_bush_bush_6_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=466626269]
 cast_shadow = 0
 custom_aabb = AABB(191.00179, -0.04405929, -32.636795, 33.872894, 2.9109545, 33.773487)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8ycsf")
 
 [node name="Scatter_bush_bush_-5_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1361489950]
 cast_shadow = 0
 custom_aabb = AABB(-160.27843, 0.73015517, -30.09812, 33.202805, 2.0242918, 30.451874)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_m05iq")
 
 [node name="Scatter_bush_bush_5_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1587203804]
 cast_shadow = 0
 custom_aabb = AABB(159.11574, 0.75786555, -0.8549397, 33.47908, 2.296999, 32.77595)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_evxvy")
 
 [node name="Scatter_bush_bush_6_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1560986619]
 cast_shadow = 0
 custom_aabb = AABB(191.35696, 0.46712375, 95.3421, 32.887466, 3.9788635, 32.814346)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0kq4w")
 
 [node name="Scatter_bush_bush_0_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1555092447]
 cast_shadow = 0
 custom_aabb = AABB(-0.5588014, 0.30430883, -160.68399, 33.15444, 1.760581, 30.117798)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4dpj0")
 
 [node name="Scatter_bush_bush_-5_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=823930300]
 cast_shadow = 0
 custom_aabb = AABB(-160.83789, -0.04805605, 96.101265, 33.23593, 1.7703633, 32.658424)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e5bkk")
 
 [node name="Scatter_bush_bush_2_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=220662809]
 cast_shadow = 0
 custom_aabb = AABB(63.28141, 3.2859945, 127.429184, 33.112724, 3.3318887, 33.530228)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_f0sml")
 
 [node name="Scatter_bush_bush_1_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=429643654]
 cast_shadow = 0
 custom_aabb = AABB(32.376743, 0.23904125, 191.5508, 31.217232, 2.7900734, 32.983673)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kqpfk")
 
 [node name="Scatter_bush_bush_-7_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=392208049]
 cast_shadow = 0
 custom_aabb = AABB(-224.56935, -0.059403434, 126.94017, 33.167374, 1.6251776, 34.089935)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_n821n")
 
 [node name="Scatter_bush_bush_5_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=193175029]
 cast_shadow = 0
 custom_aabb = AABB(159.3997, -0.23798564, -256.47974, 32.88759, 1.9448392, 32.957962)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0ebsl")
 
 [node name="Scatter_bush_bush_-1_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=112366790]
 cast_shadow = 0
 custom_aabb = AABB(-31.690517, 0.12343502, -64.59285, 31.886606, 1.7868149, 33.311523)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_eyjjs")
 
 [node name="Scatter_bush_bush_-6_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=33809091]
 cast_shadow = 0
 custom_aabb = AABB(-192.1126, 1.1341953, -64.13368, 32.712265, 1.9687276, 33.23968)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qb8xt")
 
 [node name="Scatter_bush_bush_7_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1976014918]
 cast_shadow = 0
 custom_aabb = AABB(223.44849, -0.23811534, 222.9271, 33.380432, 1.492963, 32.691635)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_dmhse")
 
 [node name="Scatter_bush_bush_-3_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1421403157]
 cast_shadow = 0
 custom_aabb = AABB(-97.316956, 0.08590704, 31.340998, 34.286156, 2.3567338, 33.51317)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xusbi")
 
 [node name="Scatter_bush_bush_0_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1164799794]
 cast_shadow = 0
 custom_aabb = AABB(-0.7490648, 1.421066, 95.901245, 32.523617, 4.0540476, 32.27083)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gs0hi")
 
 [node name="Scatter_bush_bush_2_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1061642145]
 cast_shadow = 0
 custom_aabb = AABB(63.144547, 2.2834349, -128.44572, 33.313324, 2.421486, 32.66503)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_v1uos")
 
 [node name="Scatter_bush_bush_-2_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=822375943]
 cast_shadow = 0
 custom_aabb = AABB(-64.73727, 0.6488679, -0.8314481, 33.491302, 2.0880945, 33.13566)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0xkug")
 
 [node name="Scatter_bush_bush_6_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1615675986]
 cast_shadow = 0
 custom_aabb = AABB(191.80835, 0.66290045, -128.32535, 32.94998, 3.2518265, 33.14057)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ojjx6")
 
 [node name="Scatter_bush_bush_-3_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2052671795]
 cast_shadow = 0
 custom_aabb = AABB(-96.72294, 0.84404767, -96.22956, 32.823353, 2.9930115, 33.04551)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7fm5i")
 
 [node name="Scatter_bush_bush_-6_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1440486524]
 cast_shadow = 0
 custom_aabb = AABB(-192.16075, -0.06414623, 190.94559, 32.829315, 1.5923584, 33.919983)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_utm03")
 
 [node name="Scatter_bush_bush_-2_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=185954020]
 cast_shadow = 0
 custom_aabb = AABB(-63.86447, 0.27748877, -192.645, 32.390186, 1.7438922, 33.360992)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3a0ox")
 
 [node name="Scatter_bush_bush_-3_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=399211965]
 cast_shadow = 0
 custom_aabb = AABB(-95.50039, -0.2376928, 222.88808, 32.49425, 1.4983137, 33.610947)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ld143")
 
 [node name="Scatter_bush_bush_-8_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=501351900]
 cast_shadow = 0
 custom_aabb = AABB(-256.9333, -0.23683926, -224.7696, 33.517685, 1.6800153, 32.989838)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ai42i")
 
 [node name="Scatter_bush_bush_6_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=708129811]
 cast_shadow = 0
 custom_aabb = AABB(191.26607, 0.10682489, 63.07456, 32.89354, 4.4085608, 33.575634)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3tipb")
 
 [node name="Scatter_bush_bush_4_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1934100133]
 cast_shadow = 0
 custom_aabb = AABB(126.909256, 1.1992284, -32.50572, 33.492584, 2.3317785, 32.01891)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_x5c0b")
 
 [node name="Scatter_bush_bush_-1_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=844474728]
 cast_shadow = 0
 custom_aabb = AABB(-32.652126, 0.5133717, 127.14207, 33.37001, 2.5157769, 32.126762)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bdrgb")
 
 [node name="Scatter_bush_bush_1_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2068949065]
 cast_shadow = 0
 custom_aabb = AABB(32.13358, 1.1623617, -129.11082, 33.12363, 3.3621469, 33.611107)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_buvkl")
 
 [node name="Scatter_bush_bush_6_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1323551981]
 cast_shadow = 0
 custom_aabb = AABB(191.96506, -0.006472528, -64.09782, 32.54126, 2.492161, 32.443115)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l6j6j")
 
 [node name="Scatter_bush_bush_0_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=539319334]
 cast_shadow = 0
 custom_aabb = AABB(1.7797916, 0.47144836, 191.09709, 30.566431, 1.8457727, 32.663956)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7m8h6")
 
 [node name="Scatter_bush_bush_3_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1085913007]
 cast_shadow = 0
 custom_aabb = AABB(96.62077, 1.3247191, -0.3843867, 32.047806, 3.6216235, 32.638668)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tdi8i")
 
 [node name="Scatter_bush_bush_0_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1427111857]
 cast_shadow = 0
 custom_aabb = AABB(-0.4118049, 0.20450449, -96.55179, 33.140606, 2.4374142, 33.501633)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_u1qpf")
 
 [node name="Scatter_bush_bush_6_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=841183647]
 cast_shadow = 0
 custom_aabb = AABB(191.18195, -0.23766252, -257.07526, 33.51764, 1.4958615, 33.685516)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7b1sj")
 
 [node name="Scatter_bush_bush_0_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1879604076]
 cast_shadow = 0
 custom_aabb = AABB(-0.29333818, 0.8001974, 6.1588182, 32.413918, 1.9852936, 26.872398)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qw7b7")
 
 [node name="Scatter_bush_bush_7_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=9456834]
 cast_shadow = 0
 custom_aabb = AABB(224.12839, -0.23280069, 63.40449, 32.856506, 1.6356604, 33.87093)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tqfkx")
 
 [node name="Scatter_bush_bush_6_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1487138344]
 cast_shadow = 0
 custom_aabb = AABB(191.57312, 0.19129913, 159.16046, 32.075333, 2.747204, 32.68863)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_t6dhf")
 
 [node name="Scatter_bush_bush_5_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=181172395]
 cast_shadow = 0
 custom_aabb = AABB(159.06932, 1.6175685, 127.19016, 34.027557, 2.389854, 31.868187)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2thbm")
 
 [node name="Scatter_bush_bush_2_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1083261586]
 cast_shadow = 0
 custom_aabb = AABB(63.351856, 2.2462118, 159.01424, 33.66596, 2.905762, 33.661484)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_2jw8m")
 
 [node name="Scatter_bush_bush_-6_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1899262187]
 cast_shadow = 0
 custom_aabb = AABB(-190.77654, 0.07362452, 127.27295, 30.869171, 1.6810488, 32.91278)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_eoy71")
 
 [node name="Scatter_bush_bush_-5_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1988465436]
 cast_shadow = 0
 custom_aabb = AABB(-160.70563, 0.1665465, -192.55818, 33.520584, 2.0796015, 30.709305)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_j65ld")
 
 [node name="Scatter_bush_bush_1_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=814064878]
 cast_shadow = 0
 custom_aabb = AABB(30.78254, 0.53134936, 160.08018, 33.533653, 4.092646, 30.732544)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_phvrx")
 
 [node name="Scatter_bush_bush_-6_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=774988744]
 cast_shadow = 0
 custom_aabb = AABB(-192.4918, 0.05212184, 159.4028, 33.375473, 1.6432701, 32.502518)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_qpt7k")
 
 [node name="Scatter_bush_bush_6_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1277810875]
 cast_shadow = 0
 custom_aabb = AABB(191.60262, -0.18524405, 191.58083, 32.784744, 1.930662, 31.452255)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_aerad")
 
 [node name="Scatter_bush_bush_-5_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1526864636]
 cast_shadow = 0
 custom_aabb = AABB(-160.51624, 0.77515864, -64.071785, 31.738022, 2.3201802, 31.49572)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7t3wc")
 
 [node name="Scatter_bush_bush_7_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1315738998]
 cast_shadow = 0
 custom_aabb = AABB(223.21548, -0.23581469, -192.84781, 33.728027, 1.8284429, 33.569733)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_15qum")
 
 [node name="Scatter_bush_bush_-3_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1193272813]
 cast_shadow = 0
 custom_aabb = AABB(-96.11002, 0.3215092, -223.8297, 32.229572, 2.0758383, 32.519806)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_4inqu")
 
 [node name="Scatter_bush_bush_1_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=577838164]
 cast_shadow = 0
 custom_aabb = AABB(32.425587, 0.71545243, -160.06033, 32.11916, 3.1227176, 32.062973)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7ikeh")
 
 [node name="Scatter_bush_bush_-5_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1562833699]
 cast_shadow = 0
 custom_aabb = AABB(-160.6966, -0.236348, 223.80981, 33.805473, 1.5815747, 33.07019)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_g3g1v")
 
 [node name="Scatter_bush_bush_0_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1432913098]
 cast_shadow = 0
 custom_aabb = AABB(-0.57497454, 0.3950926, 159.77101, 33.26254, 2.8444839, 32.613235)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ditc1")
 
 [node name="Scatter_bush_bush_4_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=98530493]
 cast_shadow = 0
 custom_aabb = AABB(127.67545, 2.7428317, 95.875145, 33.033943, 2.6650305, 32.852882)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_fkgsj")
 
 [node name="Scatter_bush_bush_1_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=155069546]
 cast_shadow = 0
 custom_aabb = AABB(31.300611, 1.3842466, 5.9575176, 33.34114, 3.7940838, 26.61664)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hsfhm")
 
 [node name="Scatter_bush_bush_-6_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1187400099]
 cast_shadow = 0
 custom_aabb = AABB(-191.7326, 1.2615634, -97.16898, 31.110367, 1.8809553, 34.09014)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3bpxf")
 
 [node name="Scatter_bush_bush_0_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=652241935]
 cast_shadow = 0
 custom_aabb = AABB(-0.9264095, 1.2919288, 127.44754, 33.573055, 3.5781245, 33.38086)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kkm4j")
 
 [node name="Scatter_bush_bush_-6_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=207971432]
 cast_shadow = 0
 custom_aabb = AABB(-192.57039, 0.83816665, -128.87898, 33.040146, 2.3045948, 33.274277)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_uvcro")
 
 [node name="Scatter_bush_bush_1_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1828320653]
 cast_shadow = 0
 custom_aabb = AABB(31.260502, 3.3143244, 96.11999, 31.870583, 3.7859626, 32.642067)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_pd3sy")
 
 [node name="Scatter_bush_bush_7_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=956531835]
 cast_shadow = 0
 custom_aabb = AABB(222.77383, -0.23714373, -160.23405, 34.12323, 2.1830542, 32.912712)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ktneh")
 
 [node name="Scatter_bush_bush_0_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1565340283]
 cast_shadow = 0
 custom_aabb = AABB(-0.87608516, 0.044583917, -33.04027, 32.38542, 2.5962205, 32.8802)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1b4a5")
 
 [node name="Scatter_bush_bush_3_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1836484216]
 cast_shadow = 0
 custom_aabb = AABB(95.433235, -0.22939843, 224.53947, 33.47953, 2.4149885, 31.44751)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_par8f")
 
 [node name="Scatter_bush_bush_4_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1398273273]
 cast_shadow = 0
 custom_aabb = AABB(127.3474, 0.77548814, -224.18332, 32.73758, 3.4941795, 32.97795)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_e1wtn")
 
 [node name="Scatter_bush_bush_-3_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=739407241]
 cast_shadow = 0
 custom_aabb = AABB(-97.14686, 0.18480977, 127.158295, 32.855446, 1.670874, 33.953613)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nygk1")
 
 [node name="Scatter_bush_bush_1_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=313750671]
 cast_shadow = 0
 custom_aabb = AABB(31.453266, 0.06003601, -62.090492, 32.912563, 3.1545827, 30.60522)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ni0yw")
 
 [node name="Scatter_bush_bush_-8_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=163926879]
 cast_shadow = 0
 custom_aabb = AABB(-257.0917, -0.2327387, -0.77625185, 33.835938, 2.2791865, 33.390137)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7i2p5")
 
 [node name="Scatter_bush_bush_4_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2002428124]
 cast_shadow = 0
 custom_aabb = AABB(127.80421, 1.4632142, -129.13084, 32.864494, 3.2521212, 32.67672)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_n6ctv")
 
 [node name="Scatter_bush_bush_-6_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1728084544]
 cast_shadow = 0
 custom_aabb = AABB(-192.67401, -0.22970593, -257.04428, 33.44307, 2.0364418, 33.94545)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_h3qxp")
 
 [node name="Scatter_bush_bush_-1_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=645929267]
 cast_shadow = 0
 custom_aabb = AABB(-32.37593, -0.2368342, 223.30467, 32.888454, 1.9309098, 33.514328)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ew6o6")
 
 [node name="Scatter_bush_bush_-8_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2099097422]
 cast_shadow = 0
 custom_aabb = AABB(-256.96533, -0.22638142, 32.266304, 34.044617, 1.8879285, 32.36)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nt8p6")
 
 [node name="Scatter_bush_bush_2_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=684493621]
 cast_shadow = 0
 custom_aabb = AABB(63.960335, -0.19363293, -256.6741, 32.470345, 2.5143561, 32.44449)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hveth")
 
 [node name="Scatter_bush_bush_-2_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=812662564]
 cast_shadow = 0
 custom_aabb = AABB(-64.988335, 0.4945425, 127.169136, 33.499977, 2.0866156, 33.15145)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ei424")
 
 [node name="Scatter_bush_bush_5_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1923740299]
 cast_shadow = 0
 custom_aabb = AABB(159.30978, 1.1492304, -64.24031, 33.435013, 3.4305053, 33.22471)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hgerf")
 
 [node name="Scatter_bush_bush_5_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=238292781]
 cast_shadow = 0
 custom_aabb = AABB(159.69785, 1.4680206, -128.88904, 33.615097, 2.4828734, 33.279068)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_o80px")
 
 [node name="Scatter_bush_bush_-8_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1802423514]
 cast_shadow = 0
 custom_aabb = AABB(-256.09692, -0.23456067, 63.52155, 32.732452, 1.5804904, 32.35535)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yvqru")
 
 [node name="Scatter_bush_bush_3_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1353002408]
 cast_shadow = 0
 custom_aabb = AABB(95.61349, 2.1804473, -127.654854, 33.59011, 2.4074748, 32.9029)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_lkr2x")
 
 [node name="Scatter_bush_bush_-8_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=254612758]
 cast_shadow = 0
 custom_aabb = AABB(-257.09744, -0.23618072, 191.34312, 34.344116, 1.5038731, 32.751144)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_82ir0")
 
 [node name="Scatter_bush_bush_-1_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1869641000]
 cast_shadow = 0
 custom_aabb = AABB(-33.00664, 0.75713, 7.1149025, 33.91271, 1.7619025, 25.936657)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_kegrn")
 
 [node name="Scatter_bush_bush_4_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1318603461]
 cast_shadow = 0
 custom_aabb = AABB(127.26389, 1.7765014, -192.49916, 33.954857, 2.4932768, 32.44203)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_t2h7c")
 
 [node name="Scatter_bush_bush_1_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1766802092]
 cast_shadow = 0
 custom_aabb = AABB(32.011265, 2.42707, 63.10586, 32.251087, 4.411174, 33.475735)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6uiqx")
 
 [node name="Scatter_bush_bush_0_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=838258850]
 cast_shadow = 0
 custom_aabb = AABB(-0.9306936, -0.23030022, -257.20682, 33.292046, 1.7121215, 33.91519)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_m3c43")
 
 [node name="Scatter_bush_bush_-4_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1114986096]
 cast_shadow = 0
 custom_aabb = AABB(-128.02324, -0.113605075, 159.2138, 32.85704, 1.6555369, 33.801483)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jv70e")
 
 [node name="Scatter_bush_bush_4_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=725725032]
 cast_shadow = 0
 custom_aabb = AABB(127.58907, 1.9131536, -160.9888, 33.262276, 2.3286424, 33.77082)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_nwmhf")
 
 [node name="Scatter_bush_bush_3_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1378506201]
 cast_shadow = 0
 custom_aabb = AABB(95.371956, 2.9029353, 127.37722, 32.09687, 3.4360883, 33.571922)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_6v8ai")
 
 [node name="Scatter_bush_bush_-1_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=261141880]
 cast_shadow = 0
 custom_aabb = AABB(-32.313637, 0.21479942, -96.839554, 33.041687, 2.1714802, 33.434128)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ng203")
 
 [node name="Scatter_bush_bush_-4_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1972114459]
 cast_shadow = 0
 custom_aabb = AABB(-128.97559, 0.4355546, -0.9386269, 33.973747, 2.1003177, 33.72718)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_bp641")
 
 [node name="Scatter_bush_bush_2_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1434714544]
 cast_shadow = 0
 custom_aabb = AABB(63.061848, 1.587777, -32.39531, 33.704845, 2.38134, 32.937984)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_a7keg")
 
 [node name="Scatter_bush_bush_-1_-4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2062335375]
 cast_shadow = 0
 custom_aabb = AABB(-32.215336, 0.17940512, -127.441696, 32.90349, 2.1288826, 32.18979)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7c1kk")
 
 [node name="Scatter_bush_bush_-4_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=526933387]
 cast_shadow = 0
 custom_aabb = AABB(-128.17336, 0.53453207, -159.6894, 33.345184, 2.2531796, 32.576096)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_sdjt3")
 
 [node name="Scatter_bush_bush_-4_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=372256210]
 cast_shadow = 0
 custom_aabb = AABB(-128.66069, 0.57706714, -223.98093, 33.66626, 2.1086667, 31.141068)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5j6lr")
 
 [node name="Scatter_bush_bush_-6_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1336901434]
 cast_shadow = 0
 custom_aabb = AABB(-191.95627, 0.286897, 63.508698, 33.06389, 2.021859, 31.662407)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_b2uyw")
 
 [node name="Scatter_bush_bush_-5_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=44265577]
 cast_shadow = 0
 custom_aabb = AABB(-160.78769, 0.89825207, -0.6979641, 33.380615, 1.8011503, 32.203583)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_5j4xv")
 
 [node name="Scatter_bush_bush_-5_2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1991346711]
 cast_shadow = 0
 custom_aabb = AABB(-160.90527, 0.10893737, 63.577488, 32.43376, 2.1732473, 33.258236)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wf5o6")
 
 [node name="Scatter_bush_bush_2_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=312967594]
 cast_shadow = 0
 custom_aabb = AABB(63.10009, 2.124486, -96.19747, 34.034515, 2.667416, 32.06318)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ovope")
 
 [node name="Scatter_bush_bush_-2_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1296475195]
 cast_shadow = 0
 custom_aabb = AABB(-64.912384, 0.24609536, -224.90144, 33.47756, 1.8307729, 33.229782)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_1elqi")
 
 [node name="Scatter_bush_bush_7_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1877874488]
 cast_shadow = 0
 custom_aabb = AABB(223.04706, -0.23720232, 158.82684, 33.363495, 1.9817721, 33.657394)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7l583")
 
 [node name="Scatter_bush_bush_-7_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=852129336]
 cast_shadow = 0
 custom_aabb = AABB(-224.7511, -0.23330405, 223.65388, 33.30243, 1.5425247, 32.782303)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_8xh0i")
 
 [node name="Scatter_bush_bush_-4_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1687195274]
 cast_shadow = 0
 custom_aabb = AABB(-128.547, -0.23510253, -255.99324, 33.129456, 2.1027794, 32.547592)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rqj2d")
 
 [node name="Scatter_bush_bush_7_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=649397065]
 cast_shadow = 0
 custom_aabb = AABB(223.63126, -0.23519519, -224.70035, 33.370026, 1.5856973, 33.781677)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7rch1")
 
 [node name="Scatter_bush_bush_-4_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1001338402]
 cast_shadow = 0
 custom_aabb = AABB(-128.54892, 0.082041785, 31.423931, 32.949036, 2.5393455, 33.450047)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_xdirg")
 
 [node name="Scatter_bush_bush_-7_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1037152555]
 cast_shadow = 0
 custom_aabb = AABB(-224.06218, 0.05242776, 31.541082, 33.31923, 2.0162005, 33.070015)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_0ah2d")
 
 [node name="Scatter_bush_bush_4_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=689331407]
 cast_shadow = 0
 custom_aabb = AABB(127.160194, 0.8736152, -1.2003489, 33.810493, 3.395103, 33.81497)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_3olwk")
 
 [node name="Scatter_bush_bush_-8_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1426268788]
 cast_shadow = 0
 custom_aabb = AABB(-257.19257, -0.23810944, -160.87735, 33.87088, 2.3156202, 33.85296)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ev105")
 
 [node name="Scatter_bush_bush_-3_-8" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1866046002]
 cast_shadow = 0
 custom_aabb = AABB(-96.482506, -0.22679153, -257.05994, 33.115993, 2.064694, 33.81227)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_m4bcr")
 
 [node name="Scatter_bush_bush_5_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=367830041]
 cast_shadow = 0
 custom_aabb = AABB(159.22302, 1.3793089, -192.85284, 33.238556, 2.847267, 33.925903)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7mo21")
 
 [node name="Scatter_bush_bush_2_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1568878102]
 cast_shadow = 0
 custom_aabb = AABB(63.91349, 2.2081327, -1.0372934, 32.849724, 2.5063329, 33.99778)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tly0s")
 
 [node name="Scatter_bush_bush_2_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=521380694]
 cast_shadow = 0
 custom_aabb = AABB(63.536537, 0.62121296, -224.6944, 33.77333, 2.7476985, 32.337906)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ac1bt")
 
 [node name="Scatter_bush_bush_-6_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=200515102]
 cast_shadow = 0
 custom_aabb = AABB(-192.76956, 0.24277867, -225.21541, 32.687164, 1.8721453, 33.889633)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_53tdi")
 
 [node name="Scatter_bush_bush_7_6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1908394504]
 cast_shadow = 0
 custom_aabb = AABB(223.81963, -0.23280987, 192.3637, 33.279587, 1.8996955, 32.759094)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_rlemf")
 
 [node name="Scatter_bush_bush_5_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=551146077]
 cast_shadow = 0
 custom_aabb = AABB(159.42506, 2.595209, 97.5979, 31.616898, 2.70284, 30.377037)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_urfx7")
 
 [node name="Scatter_bush_bush_3_3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=379066876]
 cast_shadow = 0
 custom_aabb = AABB(95.39837, 3.4049003, 96.138, 32.24414, 2.8199809, 32.91014)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_hquh0")
 
 [node name="Scatter_bush_bush_1_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=383169456]
 cast_shadow = 0
 custom_aabb = AABB(31.11866, 0.7907935, -96.18162, 33.619415, 3.7603135, 32.24065)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_d6grw")
 
 [node name="Scatter_bush_bush_6_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1968990267]
 cast_shadow = 0
 custom_aabb = AABB(191.16544, 0.26955685, -96.737076, 33.087845, 3.7473166, 33.504967)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_roeuy")
 
 [node name="Scatter_bush_bush_2_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1965701663]
 cast_shadow = 0
 custom_aabb = AABB(63.519917, 2.242688, -159.71689, 32.629246, 2.0961921, 31.967346)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_jyk3b")
 
 [node name="Scatter_bush_bush_-6_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=348582551]
 cast_shadow = 0
 custom_aabb = AABB(-193.03316, 0.265783, -192.8629, 33.09822, 1.9529238, 33.39763)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tjkrk")
 
 [node name="Scatter_bush_bush_-7_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2075875333]
 cast_shadow = 0
 custom_aabb = AABB(-225.1203, 0.3897222, -1.1102693, 33.5213, 2.062154, 33.613335)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_wt1wr")
 
 [node name="Scatter_bush_bush_4_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=540497767]
 cast_shadow = 0
 custom_aabb = AABB(128.44264, 2.2620807, 159.44331, 32.183243, 3.0604024, 32.18022)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_q6ewd")
 
 [node name="Scatter_bush_bush_-2_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1513391908]
 cast_shadow = 0
 custom_aabb = AABB(-64.74136, 0.3873884, -160.0154, 33.259884, 1.938164, 31.465332)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_itpyn")
 
 [node name="Scatter_bush_bush_-2_-2" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1693665206]
 cast_shadow = 0
 custom_aabb = AABB(-64.70137, 0.20552403, -65.26085, 32.77281, 2.270928, 33.957283)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_73vjm")
 
 [node name="Scatter_bush_bush_-6_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1780308369]
 cast_shadow = 0
 custom_aabb = AABB(-192.468, 0.91274077, -32.675198, 33.784714, 2.1239057, 33.95686)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ta2k5")
 
 [node name="Scatter_bush_bush_5_7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=963706545]
 cast_shadow = 0
 custom_aabb = AABB(159.75996, -0.23293164, 222.99432, 31.52591, 2.0457456, 33.84848)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_tngt4")
 
 [node name="Scatter_bush_bush_3_-5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1692819403]
 cast_shadow = 0
 custom_aabb = AABB(96.24558, 1.8602442, -160.98068, 30.345802, 2.54633, 33.52246)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7wqf4")
 
 [node name="Scatter_bush_bush_6_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=622637209]
 cast_shadow = 0
 custom_aabb = AABB(192.27338, 0.63515675, 127.51794, 31.654388, 2.6428733, 33.17295)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_ak35w")
 
 [node name="Scatter_bush_bush_4_4" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1514843475]
 cast_shadow = 0
 custom_aabb = AABB(127.05659, 2.4856603, 128.56657, 30.814873, 3.2713687, 30.945343)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_glk8l")
 
 [node name="Scatter_bush_bush_-1_5" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=206550865]
 cast_shadow = 0
 custom_aabb = AABB(-32.240818, 0.369528, 162.44365, 30.663658, 1.9251642, 30.209625)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_r8n4a")
 
 [node name="Scatter_bush_bush_7_0" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1365571986]
 cast_shadow = 0
 custom_aabb = AABB(223.3659, -0.23700324, -0.9217899, 32.587097, 1.8000396, 33.417797)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_gcs1l")
 
 [node name="Scatter_bush_bush_6_1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1632794328]
 cast_shadow = 0
 custom_aabb = AABB(191.2988, 0.21434644, 31.28048, 33.788956, 2.5400314, 32.631554)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_7pusw")
 
 [node name="Scatter_bush_bush_1_-7" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=112509531]
 cast_shadow = 0
 custom_aabb = AABB(30.919422, 0.17056043, -223.99551, 33.571476, 2.2001183, 32.709274)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_oj0rs")
 
 [node name="Scatter_bush_bush_-4_-6" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=1236932556]
 cast_shadow = 0
 custom_aabb = AABB(-129.0159, 0.604943, -191.8363, 32.975525, 2.0967932, 32.593704)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_s14gv")
 
 [node name="Scatter_bush_bush_1_-1" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=980417091]
 cast_shadow = 0
 custom_aabb = AABB(31.537361, 0.13527262, -32.53308, 32.97474, 2.8361278, 31.80437)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_l2xbp")
 
 [node name="Scatter_bush_bush_-5_-3" type="MultiMeshInstance3D" parent="TreeScatter" unique_id=2089753606]
 cast_shadow = 0
 custom_aabb = AABB(-161.32607, 1.4785377, -96.85089, 33.72284, 1.7975777, 33.94633)
-visibility_range_end = 72.0
+visibility_range_end = 96.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yrokn")

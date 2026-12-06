@@ -26,6 +26,8 @@ const MAX_ATTEMPTS_PER_INSTANCE := 40
 ## Дальность отрисовки в метрах (0 = без отсечения). Ставь чуть больше
 ## дальности тумана: то, что полностью утонуло в тумане, рисовать незачем.
 @export var view_distance: float = 110.0
+## Плавное появление/исчезновение чанка, метров (0 = резкий поп).
+@export var view_fade_margin: float = 24.0
 
 @export_group("Paths")
 ## Id текстур террейна, которые считаются тропами (вторая текстура = 1).
@@ -302,7 +304,8 @@ func _spawn_chunked(node_name: String, mesh: Mesh, transforms: Array, shadow: bo
 				else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if view_distance > 0.0:
 			mmi.visibility_range_end = view_distance
-			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+			mmi.visibility_range_end_margin = view_fade_margin
+			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 
 		var box: AABB = (list[0] as Transform3D) * mesh.get_aabb()
 		for t in list:

@@ -14,9 +14,9 @@
 [ext_resource type="Material" uid="uid://dm5as0s5uoju2" path="res://addons/cosmo_tree_gen/materials/leaves_03.tres" id="13_vf30v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
-sky_top_color = Color(0.0, 0.001, 0.003, 1)
+sky_top_color = Color(0, 0.001, 0.003, 1)
 sky_horizon_color = Color(0.002, 0.003, 0.006, 1)
-ground_bottom_color = Color(0.0, 0.0, 0.001, 1)
+ground_bottom_color = Color(0, 0, 0.001, 1)
 ground_horizon_color = Color(0.001, 0.002, 0.004, 1)
 
 [sub_resource type="Sky" id="Sky_fj7yv"]
@@ -3374,8 +3374,8 @@ environment = SubResource("Environment_tlwt5")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1297388800]
 transform = Transform3D(0.7, -0.5, 0.5, 0, 0.7, 0.5, -0.7, -0.5, 0.5, 0, 5, 0)
-light_color = Color(0.55, 0.65, 1, 1)
-light_energy = 0.35
+light_color = Color(0.54901963, 0.6509804, 0.7058824, 1)
+light_energy = 0.25
 shadow_enabled = true
 directional_shadow_max_distance = 45.0
 

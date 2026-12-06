@@ -27,5 +27,10 @@ fov = 90.0
 [node name="CameraEffects" type="Node" parent="Head" unique_id=1786367924]
 script = ExtResource("2_camfx")
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Head" unique_id=1852121996]
+light_energy = 5.0
+spot_range = 30.0
+spot_angle = 30.0
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_hud")

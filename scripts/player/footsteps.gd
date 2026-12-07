@@ -39,6 +39,8 @@ extends Node
 @export var prop_meta_key: String = "surface"
 ## Длина луча вниз, м.
 @export var ray_length: float = 0.75
+## Печатать в консоль, какой звук и на какой поверхности играет (отладка).
+@export var debug_log: bool = false
 ## При каком весе overlay-текстуры тропа считается «землёй» (0..1).
 @export_range(0.0, 1.0, 0.05) var overlay_blend_threshold: float = 0.5
 
@@ -133,6 +135,8 @@ func _play(surface: String, extra_db: float = 0.0) -> void:
 	_audio.volume_db = db
 	_audio.play()
 	_last_surface = surface
+	if debug_log:
+		print("[Footsteps] ", surface, " -> ", _audio.stream.resource_path.get_file())
 
 
 ## Что под ногами: "grass" / "dirt" / "wood" / ...

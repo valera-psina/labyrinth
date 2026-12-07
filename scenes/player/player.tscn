@@ -38,3 +38,7 @@ script = ExtResource("3_p47bc")
 
 [node name="Footsteps" type="Node" parent="."]
 script = ExtResource("4_steps")
+terrain_surfaces = {
+0: "dirt",
+1: "grass"
+}

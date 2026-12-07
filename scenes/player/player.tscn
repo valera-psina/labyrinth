@@ -11,9 +11,9 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=825646197]
 script = ExtResource("1_gmlin")
-sprint_multiplier = 1.1
+sprint_multiplier = 5.0
 max_stamina = 10.0
-stamina_drain = 5.0
+stamina_drain = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029882577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

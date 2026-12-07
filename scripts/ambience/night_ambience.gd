@@ -5,6 +5,8 @@ extends Node
 ## - ветер «в ушах игрока»: небанальное (2D) случайное дуновение пореже.
 
 @export_group("Общее")
+## Печатать события в консоль (для отладки).
+@export var debug_log: bool = false
 ## Шина, если её нет — Master.
 @export var bus_name: String = "Ambience"
 ## Пусто = найти игрока в группе "player".
@@ -134,6 +136,11 @@ func _spawn_crickets() -> void:
 	fade_in.tween_property(p, "volume_db", crickets_volume_db, crickets_fade_in)
 
 	var duration := _rng.randf_range(crickets_min_duration, crickets_max_duration)
+	if p.stream.get_length() > 0.0:
+		duration = minf(duration, maxf(p.stream.get_length() - crickets_fade_out - 0.3, 0.5))
+	if debug_log:
+		print("[Ambience] crickets at ", snappedf(p.global_position.distance_to(_player.global_position), 0.1),
+			" m, ", snappedf(duration, 0.1), " s")
 	_finish_crickets(p, duration)
 
 
@@ -232,8 +239,19 @@ func _play_wind() -> void:
 	if _wind_player != null and is_instance_valid(_wind_player) and _wind_player.playing:
 		return
 
+	var duration := _rng.randf_range(wind_min_duration, wind_max_duration)
+
+	# Предпочитаем треки, которых хватит на всю длительность + затухание,
+	# чтобы ветер не обрывался на середине.
+	var candidates: Array = []
+	for s in _wind_streams:
+		if s.get_length() >= duration + wind_fade_out + 0.4:
+			candidates.append(s)
+	if candidates.is_empty():
+		candidates = _wind_streams
+
 	var p := AudioStreamPlayer.new()
-	p.stream = _wind_streams[_rng.randi() % _wind_streams.size()]
+	p.stream = candidates[_rng.randi() % candidates.size()]
 	p.bus = _bus()
 	p.volume_db = -80.0
 	p.pitch_scale = _rng.randf_range(0.95, 1.05)
@@ -241,20 +259,38 @@ func _play_wind() -> void:
 	p.play()
 	_wind_player = p
 
-	var duration := _rng.randf_range(wind_min_duration, wind_max_duration)
 	_run_wind(p, duration)
 
 
 func _run_wind(p: AudioStreamPlayer, duration: float) -> void:
-	var fade_in := create_tween()
-	fade_in.tween_property(p, "volume_db", wind_volume_db, wind_fade_in)
+	# Трек не должен закончиться раньше, чем закончится затухание,
+	# иначе получается резкий обрыв со щелчком.
+	var length := 0.0
+	if p.stream != null:
+		length = p.stream.get_length()
 
-	await get_tree().create_timer(duration).timeout
+	var play_time := duration
+	var fade_out := wind_fade_out
+	if length > 0.0:
+		play_time = minf(duration, length - wind_fade_out - 0.25)
+		if play_time < 1.0:
+			play_time = maxf(length * 0.7, 0.4)
+			fade_out = maxf(length * 0.25, 0.2)
+
+	var fade_in := minf(wind_fade_in, play_time * 0.5)
+
+	if debug_log:
+		print("[Ambience] wind play ", snappedf(play_time, 0.1), " s (len ", snappedf(length, 0.1),
+			", fade out ", snappedf(fade_out, 0.1), ")")
+	var fade_in_tw := create_tween()
+	fade_in_tw.tween_property(p, "volume_db", wind_volume_db, fade_in)
+
+	await get_tree().create_timer(play_time).timeout
 	if not is_instance_valid(p):
 		return
-	var fade_out := create_tween()
-	fade_out.tween_property(p, "volume_db", -80.0, wind_fade_out)
-	await fade_out.finished
+	var fade_out_tw := create_tween()
+	fade_out_tw.tween_property(p, "volume_db", -80.0, fade_out)
+	await fade_out_tw.finished
 	if is_instance_valid(p):
 		p.stop()
 		p.queue_free()

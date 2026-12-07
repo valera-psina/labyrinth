@@ -13,6 +13,10 @@ extends Node3D
 const GENERATED_PREFIX := "Scatter_"
 const COLLISION_PREFIX := "Collision_"
 const MAX_ATTEMPTS_PER_INSTANCE := 40
+const BLOCKER_CELL := 16.0
+
+var _blockers: Array = []
+var _blocker_grid: Dictionary = {}
 
 @export_group("Terrain")
 @export var terrain_path: NodePath = ^"../Terrain3D"
@@ -41,6 +45,14 @@ const MAX_ATTEMPTS_PER_INSTANCE := 40
 @export var bushes_avoid_paths: bool = true
 ## Зазор от края тропы, м: куст не будет нависать над дорожкой.
 @export var path_margin: float = 0.6
+
+@export_group("Препятствия")
+## Не сажать деревья/кусты внутрь существующих коллизий и стен.
+@export var avoid_blockers: bool = true
+## Зазор вокруг препятствия, м.
+@export var blocker_margin: float = 0.6
+## Часть имени узла (меша), которую считаем стеной (без коллизии). Регистр не важен.
+@export var blocker_name_filter: String = "wall"
 
 @export_group("Trees")
 @export var tree_presets: Array[CosmoTreePreset] = []
@@ -87,6 +99,7 @@ func scatter() -> void:
 		return
 
 	clear_generated()
+	_collect_blockers()
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = random_seed
@@ -119,6 +132,131 @@ func _get_terrain() -> Node:
 		if node != null:
 			return node
 	return get_tree().root.find_child("Terrain3D", true, false) if is_inside_tree() else null
+
+
+## --------------------------- Препятствия ---------------------------
+
+## Собирает AABB всех коллизий и мешей-стен, чтобы не сажать лес внутрь них.
+func _collect_blockers() -> void:
+	_blockers.clear()
+	_blocker_grid.clear()
+	if not avoid_blockers:
+		return
+	var root: Node = null
+	if Engine.is_editor_hint():
+		root = get_tree().edited_scene_root
+	if root == null:
+		root = get_tree().current_scene
+	if root == null:
+		root = get_parent()
+	if root == null:
+		return
+	_scan_blockers(root)
+	for i in _blockers.size():
+		_add_blocker_to_grid(i)
+
+
+func _scan_blockers(n: Node) -> void:
+	if n == self:
+		return
+	if String(n.get_class()) == "Terrain3D":
+		return
+	# самого игрока препятствием не считаем
+	if n is CharacterBody3D:
+		return
+	if n is CollisionShape3D:
+		var cs := n as CollisionShape3D
+		if not cs.disabled and cs.shape != null:
+			_add_blocker_aabb(cs.global_transform * _shape_aabb(cs.shape))
+	elif n is MeshInstance3D and _is_wall_mesh(n):
+		var mi := n as MeshInstance3D
+		if mi.mesh != null:
+			_add_blocker_aabb(mi.global_transform * mi.get_aabb())
+	for c in n.get_children():
+		_scan_blockers(c)
+
+
+func _is_wall_mesh(n: Node) -> bool:
+	if blocker_name_filter.is_empty():
+		return false
+	var filter := blocker_name_filter.to_lower()
+	var node: Node = n
+	while node != null:
+		if String(node.name).to_lower().contains(filter):
+			return true
+		if node == get_tree().root:
+			break
+		node = node.get_parent()
+	return false
+
+
+func _add_blocker_aabb(aabb: AABB) -> void:
+	if aabb.size.x < 0.05 and aabb.size.z < 0.05:
+		return
+	_blockers.append({
+		"rect": Rect2(aabb.position.x, aabb.position.z, aabb.size.x, aabb.size.z),
+		"y_min": aabb.position.y,
+		"y_max": aabb.position.y + aabb.size.y,
+	})
+
+
+func _add_blocker_to_grid(index: int) -> void:
+	var b: Dictionary = _blockers[index]
+	var r: Rect2 = b["rect"]
+	var x0 := clampi(floori(r.position.x / BLOCKER_CELL), -128, 127)
+	var x1 := clampi(floori((r.position.x + r.size.x) / BLOCKER_CELL), -128, 127)
+	var z0 := clampi(floori(r.position.y / BLOCKER_CELL), -128, 127)
+	var z1 := clampi(floori((r.position.y + r.size.y) / BLOCKER_CELL), -128, 127)
+	for cx in range(x0, x1 + 1):
+		for cz in range(z0, z1 + 1):
+			var key := Vector2i(cx, cz)
+			if not _blocker_grid.has(key):
+				_blocker_grid[key] = []
+			_blocker_grid[key].append(index)
+
+
+## Точка внутри стены/коллизии (с зазором)?
+func _inside_blocker(x: float, z: float, y: float) -> bool:
+	if _blockers.is_empty():
+		return false
+	var key := Vector2i(floori(x / BLOCKER_CELL), floori(z / BLOCKER_CELL))
+	var bucket: Array = _blocker_grid.get(key, [])
+	for idx in bucket:
+		var b: Dictionary = _blockers[idx]
+		if y + 2.5 < float(b["y_min"]) or y - 1.0 > float(b["y_max"]):
+			continue
+		if (b["rect"] as Rect2).grow(blocker_margin).has_point(Vector2(x, z)):
+			return true
+	return false
+
+
+## AABB примитива коллайдера в локальных координатах.
+func _shape_aabb(shape: Shape3D) -> AABB:
+	if shape is BoxShape3D:
+		var size: Vector3 = (shape as BoxShape3D).size
+		return AABB(-size * 0.5, size)
+	if shape is SphereShape3D:
+		var r: float = (shape as SphereShape3D).radius
+		return AABB(Vector3(-r, -r, -r), Vector3(r * 2.0, r * 2.0, r * 2.0))
+	if shape is CapsuleShape3D:
+		var c := shape as CapsuleShape3D
+		return AABB(Vector3(-c.radius, -c.height * 0.5, -c.radius),
+			Vector3(c.radius * 2.0, c.height, c.radius * 2.0))
+	if shape is CylinderShape3D:
+		var cy := shape as CylinderShape3D
+		return AABB(Vector3(-cy.radius, -cy.height * 0.5, -cy.radius),
+			Vector3(cy.radius * 2.0, cy.height, cy.radius * 2.0))
+	var points := PackedVector3Array()
+	if shape is ConvexPolygonShape3D:
+		points = (shape as ConvexPolygonShape3D).points
+	elif shape is ConcavePolygonShape3D:
+		points = (shape as ConcavePolygonShape3D).get_faces()
+	if points.is_empty():
+		return AABB()
+	var box := AABB(points[0], Vector3.ZERO)
+	for p in points:
+		box = box.expand(p)
+	return box
 
 
 ## Границы карты по загруженным регионам (мировые XZ).
@@ -231,6 +369,12 @@ func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, coun
 		if avoid_paths and _is_path(data, Vector3(x, 0.0, z)):
 			continue
 
+		var height: float = data.get_height(Vector3(x, 0.0, z))
+
+		# Не сажаем внутрь стен и существующих коллизий.
+		if avoid_blockers and _inside_blocker(x, z, height):
+			continue
+
 		var key := Vector2i(floori(x / cell), floori(z / cell))
 		var too_close := false
 		for dx in range(-1, 2):
@@ -247,7 +391,6 @@ func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, coun
 		if too_close:
 			continue
 
-		var height: float = data.get_height(Vector3(x, 0.0, z))
 		var basis := Basis(Vector3.UP, rng.randf() * TAU)
 		basis = basis.scaled(Vector3.ONE * rng.randf_range(scale_min, scale_max))
 		result.append(Transform3D(basis, Vector3(x, height - sink, z)))

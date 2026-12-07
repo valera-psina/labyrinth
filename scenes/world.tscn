@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dw71622bqgkon"]
+[gd_scene format=4 uid="uid://pu07unsr28kh"]
 
 [ext_resource type="Texture2D" uid="uid://cx05wtqgrn3cw" path="res://assets/textures/skybox/willosuna_skies/zombie_gray_day/zombie_gray_day_panorama_psx.png" id="1_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://dy2dmmaacfeqq" path="res://scenes/player/player.tscn" id="1_mlo2h"]
@@ -29089,4 +29089,4 @@ transform = Transform3D(-2.1855692e-05, 0, -0.99999994, 0, 6, 0, 500, 0, -4.3711
 shape = SubResource("BoxShape3D_bn4v6")
 
 [node name="Note" parent="." unique_id=1372169884 instance=ExtResource("13_jhx03")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -249.80219, 1.6293886, -7.5621233)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -249.8201, 1.6293886, -7.5621233)

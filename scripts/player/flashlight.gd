@@ -15,6 +15,14 @@ extends Node3D
 ## Узел света (если пусто — ищется SpotLight3D среди детей).
 @export var light_path: NodePath
 
+@export_group("Звук переключения")
+## Файл щелчка (пусто — без звука).
+@export_file("*.mp3", "*.wav", "*.ogg") var toggle_sound_path: String = "res://assets/audio/sfx/flashlight/flashlight-turn-off_fjvmtq4o.mp3"
+## Громкость щелчка, дБ (отрицательные — тише).
+@export var toggle_sound_db: float = -14.0
+@export var toggle_pitch_min: float = 0.97
+@export var toggle_pitch_max: float = 1.03
+
 @export_group("Sway")
 ## Опережение: доля секунды, на которую фонарик «убегает» при повороте
 ## (0.05 при повороте 1 рад/с даёт ~0.05 рад ≈ 3°).
@@ -34,6 +42,7 @@ extends Node3D
 var _camera: Camera3D
 var _player: CharacterBody3D
 var _light: SpotLight3D
+var _sound: AudioStreamPlayer
 var _base_in_camera := Transform3D.IDENTITY
 var _prev_yaw := 0.0
 var _prev_pitch := 0.0
@@ -62,7 +71,17 @@ func _ready() -> void:
 	_prev_yaw = _camera.global_rotation.y
 	_prev_pitch = _camera.global_rotation.x
 
-	_set_on(starts_on)
+	_sound = AudioStreamPlayer.new()
+	_sound.name = "ToggleSound"
+	if AudioServer.get_bus_index("SFX") >= 0:
+		_sound.bus = "SFX"
+	add_child(_sound)
+	if not toggle_sound_path.is_empty() and ResourceLoader.exists(toggle_sound_path):
+		_sound.stream = load(toggle_sound_path) as AudioStream
+	else:
+		push_warning("Flashlight: звук переключения не найден: " + toggle_sound_path)
+
+	_set_on(starts_on, false)
 	_update_transform(Vector3.ZERO, Basis())
 
 
@@ -142,10 +161,14 @@ func _update_transform(bob: Vector3, sway_basis: Basis) -> void:
 	global_transform = Transform3D(basis, origin)
 
 
-func _set_on(value: bool) -> void:
+func _set_on(value: bool, play_sound: bool = true) -> void:
 	_on = value
 	if _light != null:
 		_light.visible = value
+	if play_sound and _sound != null and _sound.stream != null:
+		_sound.volume_db = toggle_sound_db
+		_sound.pitch_scale = randf_range(toggle_pitch_min, toggle_pitch_max)
+		_sound.play()
 
 
 ## Включён ли фонарик.

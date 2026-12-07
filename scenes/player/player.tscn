@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dy2dmmaacfeqq"]
+
+[ext_resource type="Script" uid="uid://xhbe0of3lqgx" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://scripts/player/camera_effects.gd" id="2_camfx"]
+[ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_hud"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=825646197]
+script = ExtResource("1_script")
+max_stamina = 10.0
+stamina_drain = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029882577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Head" type="Node3D" parent="." unique_id=1072405647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=346320294]
+current = true
+fov = 90.0
+
+[node name="CameraEffects" type="Node" parent="Head" unique_id=1786367924]
+script = ExtResource("2_camfx")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Head" unique_id=1852121996]
+light_energy = 5.0
+spot_range = 30.0
+spot_angle = 30.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
+script = ExtResource("3_hud")

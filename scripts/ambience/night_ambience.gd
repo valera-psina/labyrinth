@@ -41,12 +41,11 @@ extends Node
 @export var wind_folder: String = "res://assets/audio/sfx/Ambient Wind/"
 @export var wind_min_interval: float = 20.0
 @export var wind_max_interval: float = 55.0
-@export var wind_min_duration: float = 6.0
-@export var wind_max_duration: float = 14.0
+
 @export var wind_volume_db: float = -20.0
 @export var wind_fade_in: float = 3.5
 @export var wind_fade_out: float = 4.5
-@export var wind_max_streams: int = 6
+@export var wind_max_streams: int = 32
 
 var _rng := RandomNumberGenerator.new()
 var _player: Node3D
@@ -77,10 +76,10 @@ func _process(delta: float) -> void:
 		_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
 		_spawn_crickets()
 
-	_wind_timer -= delta
-	if _wind_timer <= 0.0:
-		_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
-		_play_wind()
+	if _wind_timer > 0.0:
+		_wind_timer -= delta
+		if _wind_timer <= 0.0:
+			_play_wind()
 
 
 func _find_player() -> Node3D:
@@ -239,19 +238,8 @@ func _play_wind() -> void:
 	if _wind_player != null and is_instance_valid(_wind_player) and _wind_player.playing:
 		return
 
-	var duration := _rng.randf_range(wind_min_duration, wind_max_duration)
-
-	# Предпочитаем треки, которых хватит на всю длительность + затухание,
-	# чтобы ветер не обрывался на середине.
-	var candidates: Array = []
-	for s in _wind_streams:
-		if s.get_length() >= duration + wind_fade_out + 0.4:
-			candidates.append(s)
-	if candidates.is_empty():
-		candidates = _wind_streams
-
 	var p := AudioStreamPlayer.new()
-	p.stream = candidates[_rng.randi() % candidates.size()]
+	p.stream = _wind_streams[_rng.randi() % _wind_streams.size()]
 	p.bus = _bus()
 	p.volume_db = -80.0
 	p.pitch_scale = _rng.randf_range(0.95, 1.05)
@@ -259,34 +247,37 @@ func _play_wind() -> void:
 	p.play()
 	_wind_player = p
 
-	_run_wind(p, duration)
+	# Пока трек играет, таймер следующего ветра на паузе (-1).
+	_wind_timer = -1.0
+	_run_wind(p)
 
 
-func _run_wind(p: AudioStreamPlayer, duration: float) -> void:
-	# Трек не должен закончиться раньше, чем закончится затухание,
-	# иначе получается резкий обрыв со щелчком.
+## Играет трек ЦЕЛИКОМ (сколько он длится, столько и звучит),
+## с плавным входом и плавным затуханием в конце.
+func _run_wind(p: AudioStreamPlayer) -> void:
 	var length := 0.0
 	if p.stream != null:
 		length = p.stream.get_length()
 
-	var play_time := duration
+	# Затухание должно успеть закончиться до конца файла.
 	var fade_out := wind_fade_out
 	if length > 0.0:
-		play_time = minf(duration, length - wind_fade_out - 0.25)
-		if play_time < 1.0:
-			play_time = maxf(length * 0.7, 0.4)
-			fade_out = maxf(length * 0.25, 0.2)
-
-	var fade_in := minf(wind_fade_in, play_time * 0.5)
+		fade_out = minf(wind_fade_out, length * 0.35)
+	var play_time := length
+	if play_time <= 0.0:
+		play_time = 12.0
+	var fade_in := minf(wind_fade_in, play_time * 0.3)
 
 	if debug_log:
-		print("[Ambience] wind play ", snappedf(play_time, 0.1), " s (len ", snappedf(length, 0.1),
-			", fade out ", snappedf(fade_out, 0.1), ")")
+		print("[Ambience] wind full track ", snappedf(play_time, 0.1), " s (fade in ",
+			snappedf(fade_in, 0.1), ", fade out ", snappedf(fade_out, 0.1), ")")
+
 	var fade_in_tw := create_tween()
 	fade_in_tw.tween_property(p, "volume_db", wind_volume_db, fade_in)
 
-	await get_tree().create_timer(play_time).timeout
+	await get_tree().create_timer(maxf(play_time - fade_out, 0.5)).timeout
 	if not is_instance_valid(p):
+		_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
 		return
 	var fade_out_tw := create_tween()
 	fade_out_tw.tween_property(p, "volume_db", -80.0, fade_out)
@@ -296,6 +287,9 @@ func _run_wind(p: AudioStreamPlayer, duration: float) -> void:
 		p.queue_free()
 	if _wind_player == p:
 		_wind_player = null
+
+	# Следующий ветер — только после конца трека + случайная пауза.
+	_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
 
 
 ## ------------------------------- Утилиты -------------------------------

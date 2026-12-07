@@ -6,13 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://bs26758mwt7wy" path="res://assets/textures/terrain/Texture_8_Diffuse.png" id="5_ytgys"]
 [ext_resource type="Texture2D" uid="uid://cacp6hlevs0k5" path="res://assets/textures/terrain/Texture_8_Normal.png" id="6_q2yp1"]
 [ext_resource type="Script" uid="uid://b5o8ba68oeqoi" path="res://scripts/tools/tree_scatter.gd" id="7_cm3vr"]
-[ext_resource type="Script" path="res://scripts/ambience/night_ambience.gd" id="14_amb"]
 [ext_resource type="Script" uid="uid://dlp11kr4f76j3" path="res://addons/cosmo_tree_gen/resources/preset.gd" id="8_r2wmn"]
 [ext_resource type="Resource" uid="uid://djn0qfympmg8q" path="res://assets/presets/slender_tree.tres" id="9_8f46t"]
 [ext_resource type="Resource" uid="uid://cqld5e81q5y3w" path="res://addons/cosmo_tree_gen/presets/bush.tres" id="10_wfx3g"]
 [ext_resource type="Material" uid="uid://b7l8vw0qq0s25" path="res://addons/cosmo_tree_gen/materials/bark.tres" id="11_7utct"]
 [ext_resource type="Material" uid="uid://deodinjmuohgl" path="res://addons/cosmo_tree_gen/materials/leaves_01.tres" id="12_g2siq"]
 [ext_resource type="Material" uid="uid://dm5as0s5uoju2" path="res://addons/cosmo_tree_gen/materials/leaves_03.tres" id="13_vf30v"]
+[ext_resource type="Script" uid="uid://dvxuwicnrmg8a" path="res://scripts/ambience/night_ambience.gd" id="14_amb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0, 0.001, 0.003, 1)
@@ -27243,5 +27243,16 @@ visibility_range_end_margin = 24.0
 visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yrokn")
 
-[node name="NightAmbience" type="Node" parent="."]
+[node name="NightAmbience" type="Node" parent="." unique_id=1799323286]
 script = ExtResource("14_amb")
+crickets_max_streams = 4
+crickets_max_interval = 1.0
+crickets_min_duration = 30.0
+crickets_max_duration = 120.0
+crickets_min_distance = 2.0
+crickets_max_distance = 50.0
+crickets_max_active = 4
+crickets_audible_distance = 60.0
+crickets_despawn_distance = 45.0
+wind_min_interval = 10.0
+wind_max_interval = 30.0

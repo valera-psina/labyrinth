@@ -3773,7 +3773,7 @@ environment = SubResource("Environment_tlwt5")
 transform = Transform3D(-0.3961642, -0.39843154, 0.8272282, 0.11792691, 0.87140256, 0.47618392, -0.9105753, 0.28619942, -0.29823267, -31.96872, 5, 0)
 light_color = Color(0.54901963, 0.6509804, 0.7058824, 1)
 light_energy = 0.1
-shadow_enabled = true
+shadow_enabled = false
 directional_shadow_max_distance = 45.0
 
 [node name="Player" parent="." unique_id=295748189 instance=ExtResource("1_mlo2h")]
@@ -3795,6 +3795,7 @@ chunk_size = 32.0
 view_distance = 96.0
 tree_presets = Array[ExtResource("8_r2wmn")]([ExtResource("9_8f46t")])
 tree_collision_radius = 0.5
+tree_cast_shadows = false
 bush_presets = Array[ExtResource("8_r2wmn")]([ExtResource("10_wfx3g")])
 bush_count = 14000
 
@@ -28126,15 +28127,12 @@ crickets_max_streams = 4
 crickets_max_interval = 1.0
 crickets_min_duration = 30.0
 crickets_max_duration = 120.0
+crickets_volume_db = -20.0
+crickets_near_db = -28.0
+crickets_far_distance = 20.0
 crickets_min_distance = 2.0
 crickets_max_distance = 10.0
 crickets_max_active = 4
-crickets_volume_db = -14.0
-crickets_near_distance = 2.0
-crickets_near_db = -24.0
-crickets_ref_distance = 5.0
-crickets_far_distance = 12.0
-crickets_far_db = -60.0
 crickets_audible_distance = 60.0
 crickets_despawn_distance = 16.0
 wind_min_interval = 10.0

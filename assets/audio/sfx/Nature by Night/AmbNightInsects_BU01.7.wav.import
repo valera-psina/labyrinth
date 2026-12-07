@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1svwy6s3mvdl"
+path="res://.godot/imported/AmbNightInsects_BU01.7.wav-7e67e325edf78c67f3c16b8379814c6a.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Nature by Night/AmbNightInsects_BU01.7.wav"
+dest_files=["res://.godot/imported/AmbNightInsects_BU01.7.wav-7e67e325edf78c67f3c16b8379814c6a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

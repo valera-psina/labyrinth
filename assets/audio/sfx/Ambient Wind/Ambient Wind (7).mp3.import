@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvcrb8hnnlcom"
+path="res://.godot/imported/Ambient Wind (7).mp3-558ff5177d068ac35a4e623f57b7b6a5.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Ambient Wind/Ambient Wind (7).mp3"
+dest_files=["res://.godot/imported/Ambient Wind (7).mp3-558ff5177d068ac35a4e623f57b7b6a5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://xhbe0of3lqgx" path="res://scripts/player/player.gd" id="1_gmlin"]
 [ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://scripts/player/camera_effects.gd" id="2_lvxji"]
 [ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_p47bc"]
-[ext_resource type="Script" path="res://scripts/player/footsteps.gd" id="4_steps"]
+[ext_resource type="Script" uid="uid://d2sfroshtd2eh" path="res://scripts/player/footsteps.gd" id="4_steps"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -11,8 +11,9 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=825646197]
 script = ExtResource("1_gmlin")
+sprint_multiplier = 1.1
 max_stamina = 10.0
-stamina_drain = 2.0
+stamina_drain = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029882577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -36,8 +37,10 @@ spot_angle = 30.0
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_p47bc")
 
-[node name="Footsteps" type="Node" parent="."]
+[node name="Footsteps" type="Node" parent="." unique_id=1127726079]
 script = ExtResource("4_steps")
+volume_db = -12.0
+crouch_volume_db = -20.0
 terrain_surfaces = {
 0: "dirt",
 1: "grass"

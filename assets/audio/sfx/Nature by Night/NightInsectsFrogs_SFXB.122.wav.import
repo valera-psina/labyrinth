@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4l62cnecu1c"
+path="res://.godot/imported/NightInsectsFrogs_SFXB.122.wav-71e2d28012ba10975e4b41c549813f0f.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Nature by Night/NightInsectsFrogs_SFXB.122.wav"
+dest_files=["res://.godot/imported/NightInsectsFrogs_SFXB.122.wav-71e2d28012ba10975e4b41c549813f0f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

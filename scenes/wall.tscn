@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b58gs1spjivfn"]
+
+[ext_resource type="Texture2D" uid="uid://b7yl0xn06lecn" path="res://assets/textures/structures/bricks_clay_01_Base_Color.jpg" id="1_wykyb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bn4v6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4n4y"]
+albedo_texture = ExtResource("1_wykyb")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[node name="Wall" type="Node3D" unique_id=1594484905]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1375624299]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 0.5, 0, 3, 0)
+mesh = SubResource("BoxMesh_bn4v6")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4n4y")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1845644997]
+transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_bn4v6")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4n4y")

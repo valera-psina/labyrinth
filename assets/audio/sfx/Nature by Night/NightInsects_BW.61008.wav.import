@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bp3fvuw3tug1s"
+path="res://.godot/imported/NightInsects_BW.61008.wav-1cbfcc7c6776ac59137226b42da82348.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Nature by Night/NightInsects_BW.61008.wav"
+dest_files=["res://.godot/imported/NightInsects_BW.61008.wav-1cbfcc7c6776ac59137226b42da82348.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

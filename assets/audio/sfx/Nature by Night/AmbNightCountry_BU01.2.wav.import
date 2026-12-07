@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dxempf01yd7eh"
+path="res://.godot/imported/AmbNightCountry_BU01.2.wav-de6e80a00a21d267d48ccc838248452f.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Nature by Night/AmbNightCountry_BU01.2.wav"
+dest_files=["res://.godot/imported/AmbNightCountry_BU01.2.wav-de6e80a00a21d267d48ccc838248452f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

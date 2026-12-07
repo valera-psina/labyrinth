@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxqs2bqqdwj7n"
+path="res://.godot/imported/PondNight_BW.61020.wav-ad04cb977aa9b6b5e2d4a72c8bc35270.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Nature by Night/PondNight_BW.61020.wav"
+dest_files=["res://.godot/imported/PondNight_BW.61020.wav-ad04cb977aa9b6b5e2d4a72c8bc35270.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

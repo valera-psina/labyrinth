@@ -362,7 +362,7 @@ func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, coun
 		var x: float = rng.randf_range(area_min.x, area_max.x)
 		var z: float = rng.randf_range(area_min.y, area_max.y)
 		var normal: Vector3 = data.get_normal(Vector3(x, 0.0, z))
-		if normal.y < slope_cos:
+		if not _finite_vec(normal) or normal.y < slope_cos:
 			continue
 
 		# Тропы нарисованы второй текстурой террейна — на них не сажаем.
@@ -370,6 +370,9 @@ func _sample_transforms(data: Object, bounds: Dictionary, slope_cos: float, coun
 			continue
 
 		var height: float = data.get_height(Vector3(x, 0.0, z))
+		# За пределами загруженных регионов высота бывает NaN — такие точки пропускаем.
+		if not is_finite(height):
+			continue
 
 		# Не сажаем внутрь стен и существующих коллизий.
 		if avoid_blockers and _inside_blocker(x, z, height):
@@ -422,10 +425,23 @@ func _build_mesh(preset: CosmoTreePreset) -> Mesh:
 ## Разбивает инстансы на чанки chunk_size и делает по MultiMeshInstance3D на чанк.
 ## Такой узел целиком отсекается по дистанции (visibility_range_end) — это и есть
 ## та самая экономия на маленькой дальности прорисовки.
+## Все компоненты вектора конечны (нет NaN/Inf).
+func _finite_vec(v: Vector3) -> bool:
+	return is_finite(v.x) and is_finite(v.y) and is_finite(v.z)
+
+
+## Все компоненты трансформа конечны.
+func _finite_xform(t: Transform3D) -> bool:
+	return _finite_vec(t.origin) and _finite_vec(t.basis.x) \
+		and _finite_vec(t.basis.y) and _finite_vec(t.basis.z)
+
+
 func _spawn_chunked(node_name: String, mesh: Mesh, transforms: Array, shadow: bool) -> void:
 	var chunks := {}
 	for t in transforms:
 		var xform := t as Transform3D
+		if not _finite_xform(xform):
+			continue
 		var key := Vector2i(floori(xform.origin.x / chunk_size), floori(xform.origin.z / chunk_size))
 		if not chunks.has(key):
 			chunks[key] = []
@@ -471,6 +487,8 @@ func _spawn_collisions(node_name: String, transforms: Array, mesh_height: float,
 	var shape_cache := {}
 	for t in transforms:
 		var xform := t as Transform3D
+		if not _finite_xform(xform):
+			continue
 		var s: float = xform.basis.get_scale().x
 		var h: float = maxf(mesh_height * height_ratio * s, radius * 2.0)
 		var r: float = maxf(radius * s, 0.05)

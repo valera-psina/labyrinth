@@ -18,8 +18,8 @@ extends Node
 @export var bush_name_filter: String = "bush"
 ## Сколько звуков сверчков держать в памяти (файлы большие).
 @export var crickets_max_streams: int = 2
-@export var crickets_min_interval: float = 12.0
-@export var crickets_max_interval: float = 35.0
+@export var crickets_min_interval: float = 1.0
+@export var crickets_max_interval: float = 2.0
 @export var crickets_min_duration: float = 8.0
 @export var crickets_max_duration: float = 20.0
 @export var crickets_volume_db: float = -12.0
@@ -29,6 +29,11 @@ extends Node
 @export var crickets_max_distance: float = 22.0
 @export var crickets_max_active: int = 2
 @export var crickets_audible_distance: float = 45.0
+## Если игрок отошёл дальше этого расстояния — сверчок затухает и удаляется,
+## освобождая место для новых рядом с игроком.
+@export var crickets_despawn_distance: float = 25.0
+## Затухание при удалении (быстрое, чтобы не щёлкало), сек.
+@export var crickets_despawn_fade: float = 0.8
 
 @export_group("Ветер (в ушах)")
 @export var wind_folder: String = "res://assets/audio/sfx/Ambient Wind/"
@@ -62,6 +67,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# далёких сверчков убираем — они освобождают слоты для новых
+	_update_crickets()
+
 	_cricket_timer -= delta
 	if _cricket_timer <= 0.0:
 		_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
@@ -96,7 +104,7 @@ func _find_scatter() -> Node:
 
 
 func _spawn_crickets() -> void:
-	if _player == null or _crickets.size() >= crickets_max_active:
+	if _player == null or _active_crickets() >= crickets_max_active:
 		return
 
 	if _cricket_streams.is_empty():
@@ -129,17 +137,49 @@ func _spawn_crickets() -> void:
 	_finish_crickets(p, duration)
 
 
+## Сколько сверчков реально занимают слоты (затухающие уже не считаются).
+func _active_crickets() -> int:
+	var count := 0
+	for p in _crickets:
+		if is_instance_valid(p) and not p.has_meta("leaving"):
+			count += 1
+	return count
+
+
 func _finish_crickets(p: AudioStreamPlayer3D, duration: float) -> void:
 	await get_tree().create_timer(duration).timeout
-	if not is_instance_valid(p):
-		_crickets.erase(p)
+	if not is_instance_valid(p) or p.has_meta("leaving"):
 		return
-	var fade_out := create_tween()
-	fade_out.tween_property(p, "volume_db", -80.0, crickets_fade_out)
-	await fade_out.finished
+	_dismiss_cricket(p, crickets_fade_out)
+
+
+## Плавно убрать сверчка и освободить слот (сразу, не дожидаясь затухания).
+func _dismiss_cricket(p: AudioStreamPlayer3D, fade: float) -> void:
+	if not is_instance_valid(p) or p.has_meta("leaving"):
+		return
+	p.set_meta("leaving", true)
 	_crickets.erase(p)
+	var fade_out := create_tween()
+	fade_out.tween_property(p, "volume_db", -80.0, maxf(fade, 0.05))
+	await fade_out.finished
 	if is_instance_valid(p):
+		p.stop()
 		p.queue_free()
+
+
+## Убирает сверчков, от которых игрок ушёл далеко: освобождает место новым.
+func _update_crickets() -> void:
+	if _player == null:
+		return
+	for p in _crickets.duplicate():
+		if not is_instance_valid(p):
+			_crickets.erase(p)
+			continue
+		if p.has_meta("leaving"):
+			continue
+		if p.global_position.distance_to(_player.global_position) > crickets_despawn_distance:
+			_dismiss_cricket(p, crickets_despawn_fade)
+
 
 
 ## Случайный куст в радиусе от игрока (по инстансам MultiMesh кустов).
@@ -272,7 +312,8 @@ func _file_size(path: String) -> int:
 ## Для отладки: сколько живых сверчков и играет ли ветер.
 func get_debug_info() -> Dictionary:
 	return {
-		"crickets": _crickets.size(),
+		"crickets": _active_crickets(),
+		"crickets_children": _crickets.size(),
 		"wind_playing": _wind_player != null and is_instance_valid(_wind_player) and _wind_player.playing,
 		"cricket_streams": _cricket_streams.size(),
 		"wind_streams": _wind_streams.size(),

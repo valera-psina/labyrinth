@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bs26758mwt7wy" path="res://assets/textures/terrain/Texture_8_Diffuse.png" id="5_ytgys"]
 [ext_resource type="Texture2D" uid="uid://cacp6hlevs0k5" path="res://assets/textures/terrain/Texture_8_Normal.png" id="6_q2yp1"]
 [ext_resource type="Script" uid="uid://b5o8ba68oeqoi" path="res://scripts/tools/tree_scatter.gd" id="7_cm3vr"]
+[ext_resource type="Script" path="res://scripts/ambience/night_ambience.gd" id="14_amb"]
 [ext_resource type="Script" uid="uid://dlp11kr4f76j3" path="res://addons/cosmo_tree_gen/resources/preset.gd" id="8_r2wmn"]
 [ext_resource type="Resource" uid="uid://djn0qfympmg8q" path="res://assets/presets/slender_tree.tres" id="9_8f46t"]
 [ext_resource type="Resource" uid="uid://cqld5e81q5y3w" path="res://addons/cosmo_tree_gen/presets/bush.tres" id="10_wfx3g"]
@@ -27241,3 +27242,6 @@ visibility_range_end = 96.0
 visibility_range_end_margin = 24.0
 visibility_range_fade_mode = 1
 multimesh = SubResource("MultiMesh_yrokn")
+
+[node name="NightAmbience" type="Node" parent="."]
+script = ExtResource("14_amb")

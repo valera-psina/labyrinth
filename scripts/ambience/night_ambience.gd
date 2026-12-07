@@ -1,0 +1,279 @@
+extends Node
+## Ночная амбиенция:
+## - сверчки «из кустов»: 3D-звук в случайном кусте рядом с игроком,
+##   плавно появляется, играет некоторое время и плавно затухает;
+## - ветер «в ушах игрока»: небанальное (2D) случайное дуновение пореже.
+
+@export_group("Общее")
+## Шина, если её нет — Master.
+@export var bus_name: String = "Ambience"
+## Пусто = найти игрока в группе "player".
+@export var player_path: NodePath
+## Пусто = найти узел TreeScatter в сцене.
+@export var tree_scatter_path: NodePath
+
+@export_group("Сверчки (из кустов)")
+@export var crickets_folder: String = "res://assets/audio/sfx/Nature by Night/"
+## По какому слову в имени узла искать кусты (Scatter_bush_*).
+@export var bush_name_filter: String = "bush"
+## Сколько звуков сверчков держать в памяти (файлы большие).
+@export var crickets_max_streams: int = 2
+@export var crickets_min_interval: float = 12.0
+@export var crickets_max_interval: float = 35.0
+@export var crickets_min_duration: float = 8.0
+@export var crickets_max_duration: float = 20.0
+@export var crickets_volume_db: float = -12.0
+@export var crickets_fade_in: float = 2.5
+@export var crickets_fade_out: float = 3.5
+@export var crickets_min_distance: float = 4.0
+@export var crickets_max_distance: float = 22.0
+@export var crickets_max_active: int = 2
+@export var crickets_audible_distance: float = 45.0
+
+@export_group("Ветер (в ушах)")
+@export var wind_folder: String = "res://assets/audio/sfx/Ambient Wind/"
+@export var wind_min_interval: float = 20.0
+@export var wind_max_interval: float = 55.0
+@export var wind_min_duration: float = 6.0
+@export var wind_max_duration: float = 14.0
+@export var wind_volume_db: float = -20.0
+@export var wind_fade_in: float = 3.5
+@export var wind_fade_out: float = 4.5
+@export var wind_max_streams: int = 6
+
+var _rng := RandomNumberGenerator.new()
+var _player: Node3D
+var _scatter: Node
+var _cricket_streams: Array = []
+var _wind_streams: Array = []
+var _cricket_timer := 0.0
+var _wind_timer := 0.0
+var _crickets: Array = []
+var _wind_player: AudioStreamPlayer
+
+
+func _ready() -> void:
+	_rng.randomize()
+	_player = _find_player()
+	_scatter = _find_scatter()
+	_wind_streams = _load_pool(wind_folder, wind_max_streams)
+	_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
+	_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
+
+
+func _process(delta: float) -> void:
+	_cricket_timer -= delta
+	if _cricket_timer <= 0.0:
+		_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
+		_spawn_crickets()
+
+	_wind_timer -= delta
+	if _wind_timer <= 0.0:
+		_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
+		_play_wind()
+
+
+func _find_player() -> Node3D:
+	if not player_path.is_empty():
+		var n := get_node_or_null(player_path)
+		if n is Node3D:
+			return n
+	var players := get_tree().get_nodes_in_group("player")
+	if players.is_empty():
+		return null
+	return players[0] as Node3D
+
+
+func _find_scatter() -> Node:
+	if not tree_scatter_path.is_empty():
+		var n := get_node_or_null(tree_scatter_path)
+		if n != null:
+			return n
+	return get_tree().root.find_child("TreeScatter", true, false)
+
+
+## ------------------------------- Сверчки -------------------------------
+
+
+func _spawn_crickets() -> void:
+	if _player == null or _crickets.size() >= crickets_max_active:
+		return
+
+	if _cricket_streams.is_empty():
+		_cricket_streams = _load_pool(crickets_folder, crickets_max_streams)
+	if _cricket_streams.is_empty():
+		return
+
+	var pos = _pick_bush_position()
+	if pos == null:
+		return
+
+	var p := AudioStreamPlayer3D.new()
+	p.stream = _cricket_streams[_rng.randi() % _cricket_streams.size()]
+	p.bus = _bus()
+	p.volume_db = -80.0
+	p.max_distance = crickets_audible_distance
+	p.unit_size = 6.0
+	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+	p.pitch_scale = _rng.randf_range(0.97, 1.03)
+	add_child(p)
+	p.global_position = pos
+	p.play()
+
+	_crickets.append(p)
+
+	var fade_in := create_tween()
+	fade_in.tween_property(p, "volume_db", crickets_volume_db, crickets_fade_in)
+
+	var duration := _rng.randf_range(crickets_min_duration, crickets_max_duration)
+	_finish_crickets(p, duration)
+
+
+func _finish_crickets(p: AudioStreamPlayer3D, duration: float) -> void:
+	await get_tree().create_timer(duration).timeout
+	if not is_instance_valid(p):
+		_crickets.erase(p)
+		return
+	var fade_out := create_tween()
+	fade_out.tween_property(p, "volume_db", -80.0, crickets_fade_out)
+	await fade_out.finished
+	_crickets.erase(p)
+	if is_instance_valid(p):
+		p.queue_free()
+
+
+## Случайный куст в радиусе от игрока (по инстансам MultiMesh кустов).
+func _pick_bush_position() -> Variant:
+	if _scatter == null:
+		return _fallback_position()
+
+	var center := _player.global_position
+	var chunks: Array = []
+	for c in _scatter.get_children():
+		if not (c is MultiMeshInstance3D):
+			continue
+		if not String(c.name).to_lower().contains(bush_name_filter):
+			continue
+		var mm: MultiMesh = (c as MultiMeshInstance3D).multimesh
+		if mm == null or mm.instance_count == 0:
+			continue
+		if (c as MultiMeshInstance3D).custom_aabb.get_center().distance_to(center) > crickets_max_distance + 96.0:
+			continue
+		chunks.append(c)
+
+	if chunks.is_empty():
+		return _fallback_position()
+
+	for attempt in 24:
+		var mmi: MultiMeshInstance3D = chunks[_rng.randi() % chunks.size()]
+		var mm: MultiMesh = mmi.multimesh
+		var pos: Vector3 = mm.get_instance_transform(_rng.randi() % mm.instance_count).origin
+		var d := pos.distance_to(center)
+		if d >= crickets_min_distance and d <= crickets_max_distance:
+			return pos + Vector3.UP * 0.6
+
+	return _fallback_position()
+
+
+func _fallback_position() -> Variant:
+	if _player == null:
+		return null
+	var angle := _rng.randf() * TAU
+	var dist := _rng.randf_range(crickets_min_distance, crickets_max_distance)
+	return _player.global_position + Vector3(cos(angle), 1.0, sin(angle)) * dist
+
+
+## -------------------------------- Ветер --------------------------------
+
+
+func _play_wind() -> void:
+	if _wind_streams.is_empty():
+		return
+	if _wind_player != null and is_instance_valid(_wind_player) and _wind_player.playing:
+		return
+
+	var p := AudioStreamPlayer.new()
+	p.stream = _wind_streams[_rng.randi() % _wind_streams.size()]
+	p.bus = _bus()
+	p.volume_db = -80.0
+	p.pitch_scale = _rng.randf_range(0.95, 1.05)
+	add_child(p)
+	p.play()
+	_wind_player = p
+
+	var duration := _rng.randf_range(wind_min_duration, wind_max_duration)
+	_run_wind(p, duration)
+
+
+func _run_wind(p: AudioStreamPlayer, duration: float) -> void:
+	var fade_in := create_tween()
+	fade_in.tween_property(p, "volume_db", wind_volume_db, wind_fade_in)
+
+	await get_tree().create_timer(duration).timeout
+	if not is_instance_valid(p):
+		return
+	var fade_out := create_tween()
+	fade_out.tween_property(p, "volume_db", -80.0, wind_fade_out)
+	await fade_out.finished
+	if is_instance_valid(p):
+		p.stop()
+		p.queue_free()
+	if _wind_player == p:
+		_wind_player = null
+
+
+## ------------------------------- Утилиты -------------------------------
+
+
+func _bus() -> String:
+	return bus_name if AudioServer.get_bus_index(bus_name) >= 0 else "Master"
+
+
+## Загружает до limit самых лёгких файлов из папки (рекурсивно, 2 уровня).
+func _load_pool(folder: String, limit: int) -> Array:
+	var files := _list_audio(folder)
+	if files.is_empty():
+		push_warning("NightAmbience: нет звуков в " + folder)
+		return []
+	files.sort_custom(func(a: String, b: String) -> bool:
+		return _file_size(a) < _file_size(b))
+	var out: Array = []
+	for i in mini(limit, files.size()):
+		var stream := load(files[i]) as AudioStream
+		if stream != null:
+			out.append(stream)
+	return out
+
+
+func _list_audio(folder: String, depth: int = 2) -> Array:
+	var out: Array = []
+	var dir := DirAccess.open(folder)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		var ext := String(f).get_extension().to_lower()
+		if ext == "wav" or ext == "ogg" or ext == "mp3":
+			out.append(folder.path_join(f))
+	if depth > 0:
+		for sub in dir.get_directories():
+			out.append_array(_list_audio(folder.path_join(sub), depth - 1))
+	return out
+
+
+func _file_size(path: String) -> int:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return 1 << 30
+	var size := f.get_length()
+	f.close()
+	return size
+
+
+## Для отладки: сколько живых сверчков и играет ли ветер.
+func get_debug_info() -> Dictionary:
+	return {
+		"crickets": _crickets.size(),
+		"wind_playing": _wind_player != null and is_instance_valid(_wind_player) and _wind_player.playing,
+		"cricket_streams": _cricket_streams.size(),
+		"wind_streams": _wind_streams.size(),
+	}

@@ -27254,5 +27254,6 @@ crickets_max_distance = 50.0
 crickets_max_active = 4
 crickets_audible_distance = 60.0
 crickets_despawn_distance = 45.0
+wind_volume_db = -40.0
 wind_min_interval = 10.0
 wind_max_interval = 30.0

@@ -269,8 +269,9 @@ func _run_wind(p: AudioStreamPlayer) -> void:
 	var fade_in := minf(wind_fade_in, play_time * 0.3)
 
 	if debug_log:
-		print("[Ambience] wind full track ", snappedf(play_time, 0.1), " s (fade in ",
-			snappedf(fade_in, 0.1), ", fade out ", snappedf(fade_out, 0.1), ")")
+		print("[Ambience] wind full track ", snappedf(play_time, 0.1), " s, target ",
+			snappedf(wind_volume_db, 0.1), " dB (fade in ", snappedf(fade_in, 0.1),
+			", fade out ", snappedf(fade_out, 0.1), ")")
 
 	var fade_in_tw := create_tween()
 	fade_in_tw.tween_property(p, "volume_db", wind_volume_db, fade_in)

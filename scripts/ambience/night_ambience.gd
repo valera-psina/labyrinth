@@ -24,7 +24,15 @@ extends Node
 @export var crickets_max_interval: float = 2.0
 @export var crickets_min_duration: float = 8.0
 @export var crickets_max_duration: float = 20.0
-@export var crickets_volume_db: float = -12.0
+@export var crickets_volume_db: float = -14.0
+## Громкость вплотную к кусту (чтобы не глохнуть), дБ.
+@export var crickets_near_distance: float = 2.0
+@export var crickets_near_db: float = -24.0
+## Дистанция, на которой громкость равна crickets_volume_db.
+@export var crickets_ref_distance: float = 5.0
+## Дистанция, на которой сверчков почти не слышно.
+@export var crickets_far_distance: float = 12.0
+@export var crickets_far_db: float = -60.0
 @export var crickets_fade_in: float = 2.5
 @export var crickets_fade_out: float = 3.5
 @export var crickets_min_distance: float = 4.0
@@ -69,7 +77,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# далёких сверчков убираем — они освобождают слоты для новых
-	_update_crickets()
+	_update_crickets(delta)
 
 	_cricket_timer -= delta
 	if _cricket_timer <= 0.0:
@@ -122,71 +130,90 @@ func _spawn_crickets() -> void:
 	p.bus = _bus()
 	p.volume_db = -80.0
 	p.max_distance = crickets_audible_distance
-	p.unit_size = 6.0
-	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+	# Громкость от расстояния считаем сами по кривой ниже.
+	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
 	p.pitch_scale = _rng.randf_range(0.97, 1.03)
 	add_child(p)
 	p.global_position = pos
 	p.play()
 
-	_crickets.append(p)
-
-	var fade_in := create_tween()
-	fade_in.tween_property(p, "volume_db", crickets_volume_db, crickets_fade_in)
-
 	var duration := _rng.randf_range(crickets_min_duration, crickets_max_duration)
 	if p.stream.get_length() > 0.0:
 		duration = minf(duration, maxf(p.stream.get_length() - crickets_fade_out - 0.3, 0.5))
+
+	p.set_meta("age", 0.0)
+	p.set_meta("fade", 0.0)
+	p.set_meta("duration", duration)
+	p.set_meta("leaving", false)
+	p.set_meta("fade_time", crickets_fade_out)
+	_crickets.append(p)
+
 	if debug_log:
 		print("[Ambience] crickets at ", snappedf(p.global_position.distance_to(_player.global_position), 0.1),
 			" m, ", snappedf(duration, 0.1), " s")
-	_finish_crickets(p, duration)
 
 
 ## Сколько сверчков реально занимают слоты (затухающие уже не считаются).
 func _active_crickets() -> int:
 	var count := 0
 	for p in _crickets:
-		if is_instance_valid(p) and not p.has_meta("leaving"):
+		if is_instance_valid(p) and not bool(p.get_meta("leaving", false)):
 			count += 1
 	return count
 
 
-func _finish_crickets(p: AudioStreamPlayer3D, duration: float) -> void:
-	await get_tree().create_timer(duration).timeout
-	if not is_instance_valid(p) or p.has_meta("leaving"):
-		return
-	_dismiss_cricket(p, crickets_fade_out)
+## Громкость по расстоянию: у куста тише, на 5 м базовая, после 12 м почти тишина.
+func _distance_db(d: float) -> float:
+	if d <= crickets_near_distance:
+		return crickets_near_db
+	if d <= crickets_ref_distance:
+		var t := (d - crickets_near_distance) \
+				/ maxf(crickets_ref_distance - crickets_near_distance, 0.01)
+		return lerpf(crickets_near_db, crickets_volume_db, t)
+	if d <= crickets_far_distance:
+		var t2 := (d - crickets_ref_distance) / maxf(crickets_far_distance - crickets_ref_distance, 0.01)
+		# к краю затухает быстрее, чем линейно
+		return lerpf(crickets_volume_db, crickets_far_db, t2 * t2)
+	return crickets_far_db
 
 
-## Плавно убрать сверчка и освободить слот (сразу, не дожидаясь затухания).
-func _dismiss_cricket(p: AudioStreamPlayer3D, fade: float) -> void:
-	if not is_instance_valid(p) or p.has_meta("leaving"):
-		return
-	p.set_meta("leaving", true)
-	_crickets.erase(p)
-	var fade_out := create_tween()
-	fade_out.tween_property(p, "volume_db", -80.0, maxf(fade, 0.05))
-	await fade_out.finished
-	if is_instance_valid(p):
-		p.stop()
-		p.queue_free()
-
-
-## Убирает сверчков, от которых игрок ушёл далеко: освобождает место новым.
-func _update_crickets() -> void:
+## Ведёт возраст, затухание и громкость каждого сверчка.
+func _update_crickets(delta: float) -> void:
 	if _player == null:
 		return
 	for p in _crickets.duplicate():
 		if not is_instance_valid(p):
 			_crickets.erase(p)
 			continue
-		if p.has_meta("leaving"):
-			continue
-		if p.global_position.distance_to(_player.global_position) > crickets_despawn_distance:
-			_dismiss_cricket(p, crickets_despawn_fade)
 
+		var dist: float = p.global_position.distance_to(_player.global_position)
+		var age: float = float(p.get_meta("age", 0.0)) + delta
+		p.set_meta("age", age)
+		var fade: float = float(p.get_meta("fade", 0.0))
+		var leaving: bool = bool(p.get_meta("leaving", false))
 
+		if not leaving:
+			if age >= float(p.get_meta("duration", 10.0)):
+				leaving = true
+				p.set_meta("fade_time", crickets_fade_out)
+			elif dist > crickets_despawn_distance:
+				leaving = true
+				p.set_meta("fade_time", crickets_despawn_fade)
+			if leaving:
+				p.set_meta("leaving", true)
+
+		if leaving:
+			fade = maxf(fade - delta / maxf(float(p.get_meta("fade_time", 1.0)), 0.05), 0.0)
+			if fade <= 0.0:
+				p.stop()
+				p.queue_free()
+				_crickets.erase(p)
+				continue
+		else:
+			fade = minf(fade + delta / maxf(crickets_fade_in, 0.01), 1.0)
+
+		p.set_meta("fade", fade)
+		p.volume_db = _distance_db(dist) + linear_to_db(maxf(fade, 0.0001))
 
 ## Случайный куст в радиусе от игрока (по инстансам MultiMesh кустов).
 func _pick_bush_position() -> Variant:

@@ -3772,8 +3772,7 @@ environment = SubResource("Environment_tlwt5")
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1297388800]
 transform = Transform3D(-0.3961642, -0.39843154, 0.8272282, 0.11792691, 0.87140256, 0.47618392, -0.9105753, 0.28619942, -0.29823267, -31.96872, 5, 0)
 light_color = Color(0.54901963, 0.6509804, 0.7058824, 1)
-light_energy = 0.1
-shadow_enabled = false
+light_energy = 0.0
 directional_shadow_max_distance = 45.0
 
 [node name="Player" parent="." unique_id=295748189 instance=ExtResource("1_mlo2h")]

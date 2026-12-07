@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dm67tu4odjm55"]
 
 [ext_resource type="PackedScene" uid="uid://bxqlygnrjpbh4" path="res://assets/models/flashlight.fbx" id="1_lkaa1"]
-[ext_resource type="Script" path="res://scripts/player/flashlight.gd" id="2_flash"]
+[ext_resource type="Script" uid="uid://d3mdcfcmaye2p" path="res://scripts/player/flashlight.gd" id="2_flash"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ywi5"]
 albedo_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
@@ -9,12 +9,13 @@ metallic = 0.25
 
 [node name="flashlight" unique_id=1159106463 instance=ExtResource("1_lkaa1")]
 script = ExtResource("2_flash")
+bob_lerp_speed = 6.0
 
 [node name="Cylinder" parent="." index="0" unique_id=1730698858]
 surface_material_override/0 = SubResource("StandardMaterial3D_0ywi5")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." index="1" unique_id=1644527959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25474256)
-light_energy = 2.5
-spot_range = 30.0
-spot_angle = 30.0
+light_energy = 4.0
+spot_range = 40.0
+spot_angle = 25.0

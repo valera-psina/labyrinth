@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xhbe0of3lqgx" path="res://scripts/player/player.gd" id="1_gmlin"]
 [ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://scripts/player/camera_effects.gd" id="2_lvxji"]
 [ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_p47bc"]
+[ext_resource type="Script" path="res://scripts/player/footsteps.gd" id="4_steps"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -34,3 +35,6 @@ spot_angle = 30.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_p47bc")
+
+[node name="Footsteps" type="Node" parent="."]
+script = ExtResource("4_steps")

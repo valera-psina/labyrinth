@@ -93,6 +93,13 @@ func _ready() -> void:
 	_curr_body_pos = global_position
 	stamina_changed.emit(_stamina, max_stamina)
 
+	# Страховка: если узел шагов потерялся из сцены — создаём на лету,
+	# чтобы звук шагов не отваливался.
+	if get_node_or_null("Footsteps") == null:
+		var steps: Node = preload("res://scripts/player/footsteps.gd").new()
+		steps.name = "Footsteps"
+		add_child(steps)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

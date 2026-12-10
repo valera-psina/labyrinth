@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dm67tu4odjm55" path="res://scenes/flashlight.tscn" id="3_75vfm"]
 [ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_p47bc"]
 [ext_resource type="Script" uid="uid://d2sfroshtd2eh" path="res://scripts/player/footsteps.gd" id="4_steps"]
+[ext_resource type="Script" path="res://scripts/ui/note_reader.gd" id="6_note"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -44,3 +45,6 @@ terrain_surfaces = {
 0: "dirt",
 1: "grass"
 }
+
+[node name="NoteReader" type="CanvasLayer" parent="."]
+script = ExtResource("6_note")

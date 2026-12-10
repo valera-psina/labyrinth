@@ -14,6 +14,23 @@ extends Node
 ## Пусто = найти узел TreeScatter в сцене.
 @export var tree_scatter_path: NodePath
 
+@export_group("Сверчки")
+## CONTINUOUS — один непрерывный слой сверчков (без «качелей» при ходьбе),
+## SPATIAL — старый режим: 3D-источники в кустах, появляются и затухают.
+@export_enum("Continuous", "Spatial") var crickets_mode: int = 0
+## Громкость непрерывного слоя, дБ.
+@export var bed_volume_db: float = -22.0
+## Медленное «дыхание» громкости слоя, дБ.
+@export var bed_modulation_db: float = 1.5
+## Скорость дыхания (циклов в секунду).
+@export var bed_modulation_speed: float = 0.11
+## Сколько треков слоя держать в памяти (файлы большие).
+@export var bed_streams: int = 2
+## Кроссфейд между треками слоя, сек.
+@export var bed_crossfade: float = 6.0
+## Плавный вход слоя при старте, сек.
+@export var bed_fade_in: float = 4.0
+
 @export_group("Сверчки (из кустов)")
 @export var crickets_folder: String = "res://assets/audio/sfx/Nature by Night/"
 ## По какому слову в имени узла искать кусты (Scatter_bush_*).
@@ -65,24 +82,38 @@ var _wind_timer := 0.0
 var _crickets: Array = []
 var _wind_player: AudioStreamPlayer
 
+var _bed_players: Array = []
+var _bed_fades: Array = [0.0, 0.0]
+var _bed_active := 0
+var _bed_switching := false
+var _bed_time := 0.0
+var _bed_started := false
+var _bed_last_stream := -1
+
 
 func _ready() -> void:
 	_rng.randomize()
 	_player = _find_player()
 	_scatter = _find_scatter()
 	_wind_streams = _load_pool(wind_folder, wind_max_streams)
-	_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
 	_wind_timer = _rng.randf_range(wind_min_interval, wind_max_interval)
+	if crickets_mode == 0:
+		call_deferred("_start_bed")
+	else:
+		_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
 
 
 func _process(delta: float) -> void:
-	# далёких сверчков убираем — они освобождают слоты для новых
-	_update_crickets(delta)
+	if crickets_mode == 0:
+		_update_bed(delta)
+	else:
+		# далёких сверчков убираем — они освобождают слоты для новых
+		_update_crickets(delta)
 
-	_cricket_timer -= delta
-	if _cricket_timer <= 0.0:
-		_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
-		_spawn_crickets()
+		_cricket_timer -= delta
+		if _cricket_timer <= 0.0:
+			_cricket_timer = _rng.randf_range(crickets_min_interval, crickets_max_interval)
+			_spawn_crickets()
 
 	if _wind_timer > 0.0:
 		_wind_timer -= delta
@@ -107,6 +138,85 @@ func _find_scatter() -> Node:
 		if n != null:
 			return n
 	return get_tree().root.find_child("TreeScatter", true, false)
+
+
+## ------------------- Непрерывный слой сверчков -------------------
+
+## Два плеера, которые по очереди играют длинные треки с кроссфейдом:
+## звук не прерывается и не «качается» при ходьбе.
+func _start_bed() -> void:
+	if _bed_started:
+		return
+	_cricket_streams = _load_pool(crickets_folder, maxi(bed_streams, 2))
+	if _cricket_streams.is_empty():
+		return
+	for i in 2:
+		var p := AudioStreamPlayer.new()
+		p.name = "CricketBed%d" % i
+		p.bus = _bus()
+		p.volume_db = -80.0
+		add_child(p)
+		_bed_players.append(p)
+	_bed_players[0].stream = _next_bed_stream()
+	_bed_players[0].play()
+	_bed_fades[0] = 0.0
+	_bed_active = 0
+	_bed_started = true
+	if debug_log:
+		print("[Ambience] cricket bed started, streams=", _cricket_streams.size())
+
+
+func _next_bed_stream() -> AudioStream:
+	var idx := _rng.randi() % _cricket_streams.size()
+	if _cricket_streams.size() > 1 and idx == _bed_last_stream:
+		idx = (idx + 1) % _cricket_streams.size()
+	_bed_last_stream = idx
+	return _cricket_streams[idx]
+
+
+func _begin_bed_crossfade() -> void:
+	var other := 1 - _bed_active
+	var p: AudioStreamPlayer = _bed_players[other]
+	p.stream = _next_bed_stream()
+	p.volume_db = -80.0
+	_bed_fades[other] = 0.0
+	p.play()
+	_bed_switching = true
+	if debug_log:
+		print("[Ambience] cricket bed crossfade")
+
+
+func _update_bed(delta: float) -> void:
+	if not _bed_started or _bed_players.is_empty():
+		return
+	_bed_time += delta
+
+	# медленное «дыхание» громкости, чтобы слой не был мёртвым
+	var lfo := (sin(_bed_time * TAU * bed_modulation_speed) * 0.6
+		+ sin(_bed_time * TAU * bed_modulation_speed * 2.3 + 1.2) * 0.4) * bed_modulation_db
+
+	var active: AudioStreamPlayer = _bed_players[_bed_active]
+	if not _bed_switching and active.playing and active.stream != null:
+		var length := active.stream.get_length()
+		if length > 0.0 and active.get_playback_position() >= length - bed_crossfade:
+			_begin_bed_crossfade()
+
+	if _bed_switching:
+		var other := 1 - _bed_active
+		var step := delta / maxf(bed_crossfade, 0.1)
+		_bed_fades[_bed_active] = maxf(float(_bed_fades[_bed_active]) - step, 0.0)
+		_bed_fades[other] = minf(float(_bed_fades[other]) + step, 1.0)
+		if float(_bed_fades[_bed_active]) <= 0.0:
+			active.stop()
+			_bed_active = other
+			_bed_switching = false
+	else:
+		var step2 := delta / maxf(bed_fade_in, 0.1)
+		_bed_fades[_bed_active] = minf(float(_bed_fades[_bed_active]) + step2, 1.0)
+
+	for i in _bed_players.size():
+		var p: AudioStreamPlayer = _bed_players[i]
+		p.volume_db = bed_volume_db + lfo + linear_to_db(maxf(float(_bed_fades[i]), 0.0001))
 
 
 ## ------------------------------- Сверчки -------------------------------

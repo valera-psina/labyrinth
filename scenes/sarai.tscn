@@ -101,7 +101,7 @@ size = Vector3(0.99999994, 3.9999998, 0.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_m1n61"]
 size = Vector3(0.99999994, 3.9999998, 0.2)
 
-[node name="Sarai" type="StaticBody3D" unique_id=124022149]
+[node name="Sarai" type="StaticBody3D" groups=["scatter_blocker"] unique_id=124022149]
 metadata/surface = "wood"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2133549922]

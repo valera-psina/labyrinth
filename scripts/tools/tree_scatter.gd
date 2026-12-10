@@ -53,6 +53,9 @@ var _blocker_grid: Dictionary = {}
 @export var blocker_margin: float = 0.6
 ## Часть имени узла (меша), которую считаем стеной (без коллизии). Регистр не важен.
 @export var blocker_name_filter: String = "wall"
+## Группа: любой узел в ней (сарай, дом, забор) целиком исключается из посадки,
+## даже если у него нет коллизий. Повесь группу на корень пропа.
+@export var blocker_group: String = "scatter_blocker"
 
 @export_group("Trees")
 @export var tree_presets: Array[CosmoTreePreset] = []
@@ -164,6 +167,8 @@ func _scan_blockers(n: Node) -> void:
 	# самого игрока препятствием не считаем
 	if n is CharacterBody3D:
 		return
+	if not blocker_group.is_empty() and n.is_in_group(blocker_group):
+		_add_blocker_aabb(_subtree_mesh_aabb(n))
 	if n is CollisionShape3D:
 		var cs := n as CollisionShape3D
 		if not cs.disabled and cs.shape != null:
@@ -174,6 +179,26 @@ func _scan_blockers(n: Node) -> void:
 			_add_blocker_aabb(mi.global_transform * mi.get_aabb())
 	for c in n.get_children():
 		_scan_blockers(c)
+
+
+## Общий AABB всех мешей в поддереве (мировые координаты).
+func _subtree_mesh_aabb(n: Node) -> AABB:
+	var box := AABB()
+	var first := true
+	var stack: Array = [n]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+			var mi := node as MeshInstance3D
+			var b: AABB = mi.global_transform * mi.mesh.get_aabb()
+			if first:
+				box = b
+				first = false
+			else:
+				box = box.merge(b)
+		for c in node.get_children():
+			stack.append(c)
+	return box
 
 
 func _is_wall_mesh(n: Node) -> bool:

@@ -16,12 +16,12 @@ texture_filter = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_note"]
 size = Vector3(0.5, 0.7, 0.05)
 
-[node name="Note" type="StaticBody3D" groups=["note"] unique_id=1372169884]
+[node name="Note" type="StaticBody3D" unique_id=1372169884 groups=["note"]]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1980140002]
 transform = Transform3D(0.5, 0, 0, 0, 0.7, 0, 0, 0, 0.01, 0, 0, 0)
 mesh = SubResource("BoxMesh_bn4v6")
 surface_material_override/0 = SubResource("StandardMaterial3D_n6745")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1541765892]
 shape = SubResource("BoxShape3D_note")

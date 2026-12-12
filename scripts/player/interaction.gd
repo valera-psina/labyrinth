@@ -1,12 +1,15 @@
 extends Node
 ## Взаимодействия игрока:
-## - F: прочитать записку / подобрать предмет / включить-выключить фонарик;
+## - F: прочитать записку / открыть ворота / подобрать предмет / фонарик;
 ## - G: выбросить предмет из рук;
 ## - 1..3: выбор слота инвентаря (1 — пустые руки).
 
 @export var interact_distance: float = 2.0
 @export var note_group: String = "note"
 @export var pickup_group: String = "pickup"
+@export var gate_group: String = "gate"
+@export var key_item_id: String = "gate_key"
+@export var interact_mask: int = 1
 @export var drop_forward: float = 1.1
 @export var drop_ray_length: float = 3.0
 
@@ -38,13 +41,17 @@ func _process(_delta: float) -> void:
 	if _target != null:
 		if _target.is_in_group(note_group):
 			prompt = "F — прочитать записку"
+		elif _target.is_in_group(gate_group):
+			if _has_key():
+				prompt = "F — отпереть ворота"
+			else:
+				prompt = "Нужен ключ от ворот"
 		elif _target.is_in_group(pickup_group):
 			prompt = "F — подобрать"
-	elif _inventory != null:
-		if _inventory.get_selected_item() != null:
-			prompt = "G — выбросить"
-			if _inventory.equipped_has_toggle():
-				prompt = "F — фонарик    " + prompt
+	elif _inventory != null and _inventory.get_selected_item() != null:
+		prompt = "G — выбросить"
+		if _inventory.equipped_has_toggle():
+			prompt = "F — фонарик    " + prompt
 	_set_prompt(prompt)
 
 
@@ -53,7 +60,6 @@ func _input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 
-	# пока открыта записка — только закрытие
 	if _notes != null and bool(_notes.call("is_open")):
 		if key.physical_keycode == KEY_F or key.physical_keycode == KEY_ESCAPE:
 			_notes.call("close")
@@ -72,6 +78,9 @@ func _input(event: InputEvent) -> void:
 			if _notes != null:
 				_notes.call("open")
 			get_viewport().set_input_as_handled()
+		elif _target != null and _target.is_in_group(gate_group):
+			_try_open_gate()
+			get_viewport().set_input_as_handled()
 		elif _target != null and _target.is_in_group(pickup_group):
 			_pickup(_target)
 			get_viewport().set_input_as_handled()
@@ -83,12 +92,30 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _has_key() -> bool:
+	return _inventory != null and bool(_inventory.call("has_item_id", key_item_id))
+
+
+func _try_open_gate() -> void:
+	if not _has_key():
+		return
+	_inventory.call("remove_item_id", key_item_id)
+	var scene := get_tree().current_scene
+	if scene == null:
+		scene = get_tree().root
+	var victory := scene.get_node_or_null("VictoryScreen")
+	if victory == null:
+		victory = get_tree().root.find_child("VictoryScreen", true, false)
+	if victory != null and victory.has_method("show_victory"):
+		victory.call("show_victory")
+
+
 func _set_prompt(text: String) -> void:
 	if _hud != null and _hud.has_method("set_prompt"):
 		_hud.call("set_prompt", text)
 
 
-## Что под прицелом: записка или предмет (приоритет у записки).
+## Что под прицелом: записка, ворота или предмет.
 func _detect() -> Node:
 	if _camera == null or _player == null:
 		return null
@@ -99,7 +126,7 @@ func _detect() -> Node:
 	var from := _camera.global_position
 	var forward := -_camera.global_transform.basis.z
 	var query := PhysicsRayQueryParameters3D.create(
-			from + forward * 0.05, from + forward * interact_distance, _player.collision_mask)
+			from + forward * 0.05, from + forward * interact_distance, interact_mask)
 	query.exclude = [_player.get_rid()]
 	var hit := space.intersect_ray(query)
 	if hit.is_empty():
@@ -111,7 +138,7 @@ func _detect() -> Node:
 
 	var node := collider
 	while node != null:
-		if node.is_in_group(note_group) or node.is_in_group(pickup_group):
+		if node.is_in_group(note_group) or node.is_in_group(pickup_group) or node.is_in_group(gate_group):
 			return node
 		node = node.get_parent()
 	return null

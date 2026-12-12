@@ -4,6 +4,7 @@ extends Node
 
 signal slots_changed
 signal equipped_changed(item)
+signal item_added(item)
 
 ## Всего слотов, включая руки.
 @export var slot_count: int = 3
@@ -33,6 +34,7 @@ func add_item(item: ItemData) -> bool:
 			# если положили в выбранный слот — сразу берём в руки
 			if i == _selected:
 				_refresh_held()
+			item_added.emit(item)
 			slots_changed.emit()
 			return true
 	return false
@@ -77,6 +79,28 @@ func get_slot_item(index: int) -> ItemData:
 	if index < 0 or index >= _slots.size():
 		return null
 	return _slots[index]
+
+
+## Есть ли в инвентаре предмет с таким id.
+func has_item_id(id: String) -> bool:
+	for i in range(1, _slots.size()):
+		var it: ItemData = _slots[i]
+		if it != null and String(it.id) == id:
+			return true
+	return false
+
+
+## Забрать предмет с таким id (для использования ключа и т.п.).
+func remove_item_id(id: String) -> bool:
+	for i in range(1, _slots.size()):
+		var it: ItemData = _slots[i]
+		if it != null and String(it.id) == id:
+			_slots[i] = null
+			if i == _selected:
+				_refresh_held()
+			slots_changed.emit()
+			return true
+	return false
 
 
 func is_full() -> bool:

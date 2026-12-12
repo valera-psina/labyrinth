@@ -10,6 +10,8 @@ signal attacked
 @export var attack_impact_delay: float = 0.45
 @export var attack_cooldown: float = 2.5
 @export var ground_offset: float = 0.0
+## Поправка, если модель смотрит не вперёд (градусы вокруг вертикали).
+@export var face_yaw_offset_degrees: float = 0.0
 
 @export_group("Animations")
 ## Явные имена клипов; если пусто — ищутся по подстроке, затем по индексу.
@@ -74,13 +76,15 @@ func setup(new_mode: String, target: Node3D) -> void:
 	_play("idle")
 
 
+## Поворот только по вертикали (в Godot это ось Y): никакого наклона/крена.
 func _face_player() -> void:
 	if player == null:
 		return
-	var look := Vector3(player.global_position.x, global_position.y + 1.0, player.global_position.z)
-	if global_position.distance_squared_to(look) < 0.0001:
+	var d := Vector3(player.global_position.x - global_position.x, 0.0,
+		player.global_position.z - global_position.z)
+	if d.length_squared() < 0.0001:
 		return
-	look_at(look, Vector3.UP, true)
+	rotation = Vector3(0.0, atan2(d.x, d.z) + deg_to_rad(face_yaw_offset_degrees), 0.0)
 
 
 func _keep_ground() -> void:

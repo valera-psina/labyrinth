@@ -13,6 +13,12 @@ signal attacked
 ## Поправка, если модель смотрит не вперёд (градусы вокруг вертикали).
 @export var face_yaw_offset_degrees: float = 0.0
 
+@export_group("Material fix")
+## Принудительно убрать «зеркальность» материала модели (в glb roughness=0).
+@export var force_matte_surface: bool = true
+@export var surface_roughness: float = 0.72
+@export var surface_specular: float = 0.25
+
 @export_group("Animations")
 ## Явные имена клипов; если пусто — ищутся по подстроке, затем по индексу.
 @export var idle_anim := ""
@@ -36,6 +42,7 @@ func _ready() -> void:
 		_anims = _ap.get_animation_list()
 	player = _find_player()
 	terrain = _find_terrain()
+	_fix_materials()
 	_play("idle")
 
 
@@ -68,6 +75,28 @@ func _process(delta: float) -> void:
 			_start_attack()
 		else:
 			_play("idle")
+
+
+## В glb у материала roughnessFactor = 0 и нулевой clearcoat, из-за чего
+## фонарик рисует белые блики-полоски по граням. Делаем поверхность матовой.
+func _fix_materials() -> void:
+	if not force_matte_surface:
+		return
+	var stack: Array = [self]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+			var mesh: Mesh = (n as MeshInstance3D).mesh
+			for s in mesh.get_surface_count():
+				var mat: Material = mesh.surface_get_material(s)
+				if mat is StandardMaterial3D:
+					var sm := mat as StandardMaterial3D
+					sm.roughness = surface_roughness
+					sm.metallic_specular = surface_specular
+					if "clearcoat_enabled" in sm:
+						sm.set("clearcoat_enabled", false)
+		for c in n.get_children():
+			stack.append(c)
 
 
 func setup(new_mode: String, target: Node3D) -> void:

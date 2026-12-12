@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/items/pickup_item.gd" id="1_pickup"]
+[ext_resource type="Resource" path="res://assets/items/gate_key.tres" id="2_item"]
+[ext_resource type="PackedScene" path="res://scenes/key_model.tscn" id="3_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(0.24, 0.1, 0.32)
+
+[node name="PickupKey" type="StaticBody3D"]
+script = ExtResource("1_pickup")
+item = ExtResource("2_item")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="KeyModel" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)

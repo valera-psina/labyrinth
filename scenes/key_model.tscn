@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+size = Vector3(0.02, 0.012, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.82, 0.66, 0.22, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.06, 0.012, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tooth"]
+size = Vector3(0.03, 0.012, 0.018)
+
+[node name="KeyModel" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
+mesh = SubResource("BoxMesh_shaft")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
+mesh = SubResource("BoxMesh_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")
+
+[node name="Tooth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0, -0.06)
+mesh = SubResource("BoxMesh_tooth")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")
+
+[node name="Tooth2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0, -0.1)
+mesh = SubResource("BoxMesh_tooth")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")

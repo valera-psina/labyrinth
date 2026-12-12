@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dm67tu4odjm55"]
 
 [ext_resource type="PackedScene" uid="uid://bxqlygnrjpbh4" path="res://assets/models/flashlight.fbx" id="1_lkaa1"]
-[ext_resource type="Script" uid="uid://d3mdcfcmaye2p" path="res://scripts/player/flashlight.gd" id="2_flash"]
+[ext_resource type="Script" uid="uid://dlkkngnxb3yyh" path="res://scripts/items/flashlight_item.gd" id="2_flash"]
 [ext_resource type="Texture2D" uid="uid://c6q3r4v467qs8" path="res://assets/textures/flashlight/light_04.png" id="3_bh8a8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ywi5"]
@@ -10,7 +10,6 @@ metallic = 0.25
 
 [node name="flashlight" unique_id=1159106463 instance=ExtResource("1_lkaa1")]
 script = ExtResource("2_flash")
-bob_lerp_speed = 6.0
 
 [node name="Cylinder" parent="." index="0" unique_id=1730698858]
 surface_material_override/0 = SubResource("StandardMaterial3D_0ywi5")

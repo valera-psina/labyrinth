@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://xhbe0of3lqgx" path="res://scripts/player/player.gd" id="1_gmlin"]
 [ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://scripts/player/camera_effects.gd" id="2_lvxji"]
-[ext_resource type="PackedScene" uid="uid://dm67tu4odjm55" path="res://scenes/flashlight.tscn" id="3_75vfm"]
 [ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_p47bc"]
 [ext_resource type="Script" uid="uid://d2sfroshtd2eh" path="res://scripts/player/footsteps.gd" id="4_steps"]
 [ext_resource type="Script" path="res://scripts/ui/note_reader.gd" id="6_note"]
+[ext_resource type="Script" path="res://scripts/player/hand_rig.gd" id="7_hand"]
+[ext_resource type="Script" path="res://scripts/inventory/inventory.gd" id="8_inv"]
+[ext_resource type="Script" path="res://scripts/player/interaction.gd" id="9_inter"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -31,8 +33,8 @@ fov = 90.0
 [node name="CameraEffects" type="Node" parent="Head" unique_id=1786367924]
 script = ExtResource("2_lvxji")
 
-[node name="flashlight" parent="Head" unique_id=1159106463 instance=ExtResource("3_75vfm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26068243, -0.32350814, -0.4890179)
+[node name="HandRig" type="Node3D" parent="Head"]
+script = ExtResource("7_hand")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_p47bc")
@@ -48,3 +50,9 @@ terrain_surfaces = {
 
 [node name="NoteReader" type="CanvasLayer" parent="."]
 script = ExtResource("6_note")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("8_inv")
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("9_inter")

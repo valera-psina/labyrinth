@@ -15,9 +15,12 @@
 [ext_resource type="PackedScene" uid="uid://8ppkou4tdk3w" path="res://scenes/gate.tscn" id="12_q5onr"]
 [ext_resource type="Material" uid="uid://dm5as0s5uoju2" path="res://addons/cosmo_tree_gen/materials/leaves_03.tres" id="13_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://cexgomy0v0dmd" path="res://scenes/note.tscn" id="13_jhx03"]
+[ext_resource type="PackedScene" path="res://scenes/pickup_flashlight.tscn" id="19_pf"]
+[ext_resource type="PackedScene" path="res://scenes/pickup_key.tscn" id="20_pk"]
 [ext_resource type="Script" uid="uid://dvxuwicnrmg8a" path="res://scripts/ambience/night_ambience.gd" id="14_amb"]
 [ext_resource type="PackedScene" uid="uid://b58gs1spjivfn" path="res://scenes/wall.tscn" id="14_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://deuvrcdebwa5f" path="res://scenes/sarai.tscn" id="18_lakw3"]
+[ext_resource type="PackedScene" uid="uid://drimb4eto4w3u" path="res://assets/models/monstrikAnim.glb" id="19_pm21f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0, 0.001, 0.003, 1)
@@ -29381,3 +29384,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -249
 
 [node name="Sarai" parent="." unique_id=124022149 instance=ExtResource("18_lakw3")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 186, 1.3457296, -86)
+
+[node name="monstrikAnim" parent="." unique_id=376692097 instance=ExtResource("19_pm21f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.00381, 0, 3.7778673)
+
+[node name="PickupFlashlight" parent="." instance=ExtResource("19_pf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.02, -2)
+
+[node name="PickupKey" parent="." instance=ExtResource("20_pk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 1.9, -86)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" uid="uid://dibkn3mor3oev" path="res://scripts/inventory/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "gate_key"
+display_name = "Ключ от ворот"
+color = Color(0.82, 0.7, 0.3, 1)
+world_scene_path = "res://scenes/pickup_key.tscn"
+held_scene_path = "res://scenes/key_model.tscn"
+held_offset = Vector3(0, 0, 0)
+held_rotation_degrees = Vector3(0, 0, 0)
+held_scale = 2.0

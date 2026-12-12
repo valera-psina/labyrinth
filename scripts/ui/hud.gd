@@ -1,17 +1,21 @@
 extends CanvasLayer
-## Мини-HUD:
-## - полоска выносливости (появляется, когда стамина не полная);
-## - счётчик FPS/кадров/вызовов по клавише F3 (переключается).
-##
-## Живёт дочерним узлом игрока, данные берёт из группы "player".
+## HUD:
+## - хотбар инвентаря внизу (слот 1 — руки, далее предметы);
+## - подсказка взаимодействия;
+## - полоска выносливости;
+## - счётчик FPS по F3.
 
-## Клавиша переключения счётчика FPS.
 @export var toggle_key: Key = KEY_F3
 
-var _player: Node = null
+var _player: Node
+var _inventory: Node
 var _fps_label: Label
 var _stamina_bar: ProgressBar
 var _fill_style: StyleBoxFlat
+var _prompt: Label
+var _slot_style: StyleBoxFlat
+var _slot_style_selected: StyleBoxFlat
+var _slot_panels: Array = []
 
 
 func _ready() -> void:
@@ -29,7 +33,68 @@ func _build() -> void:
 	_fps_label.visible = false
 	add_child(_fps_label)
 
+	# --- хотбар ---
+	var hotbar := HBoxContainer.new()
+	hotbar.name = "Hotbar"
+	hotbar.alignment = BoxContainer.ALIGNMENT_CENTER
+	hotbar.anchor_left = 0.5
+	hotbar.anchor_right = 0.5
+	hotbar.anchor_top = 1.0
+	hotbar.anchor_bottom = 1.0
+	hotbar.offset_left = -150.0
+	hotbar.offset_right = 150.0
+	hotbar.offset_top = -96.0
+	hotbar.offset_bottom = -24.0
+	hotbar.add_theme_constant_override("separation", 8)
+	add_child(hotbar)
+
+	_slot_style = StyleBoxFlat.new()
+	_slot_style.bg_color = Color(0.05, 0.05, 0.06, 0.66)
+	_slot_style.border_color = Color(0.35, 0.35, 0.38, 0.9)
+	_slot_style.set_border_width_all(2)
+	_slot_style.set_corner_radius_all(4)
+
+	_slot_style_selected = StyleBoxFlat.new()
+	_slot_style_selected.bg_color = Color(0.12, 0.13, 0.16, 0.8)
+	_slot_style_selected.border_color = Color(0.95, 0.9, 0.6, 1.0)
+	_slot_style_selected.set_border_width_all(3)
+	_slot_style_selected.set_corner_radius_all(4)
+
+	for i in 3:
+		var panel := PanelContainer.new()
+		panel.custom_minimum_size = Vector2(92, 64)
+		panel.add_theme_stylebox_override("panel", _slot_style)
+		var label := Label.new()
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.add_theme_color_override("font_color", Color(0.92, 0.92, 0.92))
+		label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
+		label.add_theme_constant_override("outline_size", 4)
+		panel.add_child(label)
+		hotbar.add_child(panel)
+		_slot_panels.append(panel)
+
+	# --- подсказка ---
+	_prompt = Label.new()
+	_prompt.name = "Prompt"
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.anchor_left = 0.5
+	_prompt.anchor_right = 0.5
+	_prompt.anchor_top = 1.0
+	_prompt.anchor_bottom = 1.0
+	_prompt.offset_left = -260.0
+	_prompt.offset_right = 260.0
+	_prompt.offset_top = -146.0
+	_prompt.offset_bottom = -108.0
+	_prompt.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+	_prompt.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.95))
+	_prompt.add_theme_constant_override("outline_size", 5)
+	_prompt.visible = false
+	add_child(_prompt)
+
+	# --- выносливость ---
 	_stamina_bar = ProgressBar.new()
+	_stamina_bar.name = "Stamina"
 	_stamina_bar.show_percentage = false
 	_stamina_bar.max_value = 1.0
 	_stamina_bar.value = 1.0
@@ -39,8 +104,8 @@ func _build() -> void:
 	_stamina_bar.anchor_bottom = 1.0
 	_stamina_bar.offset_left = -120.0
 	_stamina_bar.offset_right = 120.0
-	_stamina_bar.offset_top = -58.0
-	_stamina_bar.offset_bottom = -50.0
+	_stamina_bar.offset_top = -112.0
+	_stamina_bar.offset_bottom = -104.0
 	_stamina_bar.visible = false
 
 	var bg := StyleBoxFlat.new()
@@ -55,13 +120,49 @@ func _build() -> void:
 
 
 func _connect_player() -> void:
-	var players := get_tree().get_nodes_in_group("player")
-	if players.is_empty():
+	_player = get_parent()
+	if _player == null:
 		return
-	_player = players[0]
 	if _player.has_signal("stamina_changed"):
 		_player.stamina_changed.connect(_on_stamina)
 		_on_stamina(_player.get_stamina(), _player.max_stamina)
+
+	_inventory = _player.get_node_or_null("Inventory")
+	if _inventory != null:
+		_inventory.slots_changed.connect(_refresh_hotbar)
+		_inventory.equipped_changed.connect(_on_equipped_changed)
+	_refresh_hotbar()
+
+
+func _on_equipped_changed(_item: Variant) -> void:
+	_refresh_hotbar()
+
+
+func _refresh_hotbar() -> void:
+	var selected := 0
+	if _inventory != null:
+		selected = int(_inventory.get_selected_index())
+	for i in _slot_panels.size():
+		var panel: PanelContainer = _slot_panels[i]
+		var label: Label = panel.get_child(0) as Label
+		var text := "—"
+		if i == 0:
+			text = "Руки"
+		elif _inventory != null:
+			var item = _inventory.get_slot_item(i)
+			if item != null:
+				text = String(item.display_name)
+		label.text = "%d\n%s" % [i + 1, text]
+		panel.add_theme_stylebox_override("panel",
+			_slot_style_selected if i == selected else _slot_style)
+
+
+## Показать подсказку взаимодействия (пустая строка — скрыть).
+func set_prompt(text: String) -> void:
+	if _prompt == null:
+		return
+	_prompt.text = text
+	_prompt.visible = not text.is_empty()
 
 
 func _unhandled_input(event: InputEvent) -> void:

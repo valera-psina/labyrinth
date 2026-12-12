@@ -101,6 +101,20 @@ func _ready() -> void:
 		add_child(steps)
 
 
+## Если окно теряет фокус (alt-tab и т.п.) с зажатым Shift, Godot может
+## не получить событие отпускания — и спринт «залипает». Отпускаем все действия.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_IN \
+			or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		_release_all_actions()
+
+
+func _release_all_actions() -> void:
+	for action in InputMap.get_actions():
+		if InputMap.action_get_events(action).size() > 0:
+			Input.action_release(action)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		# Мышь запоминаем, а не крутим узлы: применяем в _apply_view() каждый кадр,

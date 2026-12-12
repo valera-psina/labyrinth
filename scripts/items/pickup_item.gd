@@ -53,7 +53,9 @@ func _process(delta: float) -> void:
 
 	var pulse := 1.0 + sin(_time * 2.4) * halo_pulse
 	if _halo_material != null:
-		_halo_material.albedo_color.a = clampf(_base_alpha * pulse, 0.0, 1.0)
+		var k := clampf(_base_alpha * pulse, 0.0, 1.0)
+		var tint := _halo_tint()
+		_halo_material.albedo_color = Color(tint.r * k, tint.g * k, tint.b * k, 1.0)
 	if _light != null:
 		_light.light_energy = maxf(light_energy * pulse, 0.0)
 
@@ -70,10 +72,15 @@ func _build_halo() -> void:
 	if not halo_enabled:
 		return
 
+	# Затухание делаем в RGB (а не в альфе): аддитивное смешивание
+	# гарантированно даёт круглый мягкий ореол, без квадрата от квада.
 	var gradient := Gradient.new()
-	gradient.add_point(0.0, Color(1, 1, 1, 1))
-	gradient.add_point(0.35, Color(1, 1, 1, 0.4))
-	gradient.add_point(1.0, Color(1, 1, 1, 0))
+	gradient.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
+	gradient.colors = PackedColorArray([
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.35, 0.35, 0.35, 1.0),
+		Color(0.0, 0.0, 0.0, 1.0),
+	])
 
 	var texture := GradientTexture2D.new()
 	texture.gradient = gradient
@@ -92,7 +99,7 @@ func _build_halo() -> void:
 	_halo_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_halo_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_halo_material.albedo_texture = texture
-	_halo_material.albedo_color = Color(tint.r, tint.g, tint.b, _base_alpha)
+	_halo_material.albedo_color = Color(tint.r * _base_alpha, tint.g * _base_alpha, tint.b * _base_alpha, 1.0)
 	_halo_material.no_depth_test = halo_through_walls
 	_halo_material.disable_receive_shadows = true
 

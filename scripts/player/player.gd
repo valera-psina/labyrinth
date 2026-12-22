@@ -47,6 +47,7 @@ signal stamina_changed(current: float, maximum: float)
 @export var stamina_regen_delay: float = 0.8   # пауза перед восстановлением, сек
 @export var stamina_recover: float = 2.0       # сколько нужно набрать после полного истощения
 @export var min_stamina_to_start: float = 1.0  # порог для старта спринта (анти-спам)
+@export var jump_stamina_cost: float = 1.0     # расход выносливости за один прыжок
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -159,6 +160,7 @@ func _physics_process(delta: float) -> void:
 	# Прыжок (в приседе — тоже можно)
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+		_spend_stamina(jump_stamina_cost)
 
 	# Направление ввода относительно взгляда игрока (yaw берём из мыши,
 	# а не из поворота тела — тело больше не крутится)
@@ -246,6 +248,18 @@ func _update_stamina(delta: float, wants_sprint: bool) -> void:
 	if absf(_stamina - _stamina_sent) > 0.01:
 		_stamina_sent = _stamina
 		stamina_changed.emit(_stamina, max_stamina)
+
+
+## Разовый расход выносливости (прыжок и т.п.): не уходит в минус,
+## откладывает восстановление, при полном истощении включает выдох.
+func _spend_stamina(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	_stamina = maxf(_stamina - amount, 0.0)
+	_stamina_hold = stamina_regen_delay
+	if _stamina <= 0.0:
+		_exhausted = true
+		_sprinting = false
 
 
 ## Текущая выносливость (для UI).

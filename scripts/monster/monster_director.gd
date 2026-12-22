@@ -3,8 +3,7 @@ extends Node
 ## - до подбора ключа: раз в N секунд монстр ненадолго появляется рядом
 ##   с игроком, стоит и смотрит (tease), со случайным звуком;
 ## - после подбора ключа: через chase_delay появляется навсегда в радиусе
-##   chase_spawn_radius от центра карты и преследует игрока;
-## - при атаке телепортирует игрока к сараю.
+##   chase_spawn_radius от центра карты и преследует игрока.
 
 @export var monster_scene_path: String = "res://scenes/monster.tscn"
 @export var sounds_folder: String = "res://assets/audio/sfx/Moster Sounds/"
@@ -23,8 +22,6 @@ extends Node
 @export var key_item_id: String = "gate_key"
 @export var chase_delay: float = 10.0
 @export var chase_spawn_radius: float = 40.0
-## Куда телепортировать игрока после атаки (у сарая).
-@export var respawn_position: Vector3 = Vector3(186.0, 0.0, -82.0)
 
 var _rng := RandomNumberGenerator.new()
 var _player: Node3D
@@ -101,8 +98,6 @@ func _spawn_tease() -> void:
 	_play_sound(pos)
 	if tease_duration > 0.0:
 		_expire_tease(monster, tease_duration)
-	if has_method("print") and false:
-		print("")
 
 
 func _expire_tease(monster: Node3D, seconds: float) -> void:
@@ -129,23 +124,8 @@ func _start_chase() -> void:
 	monster.global_position = pos
 	if monster.has_method("setup"):
 		monster.call("setup", "chase", _player)
-	if monster.has_signal("attacked"):
-		monster.attacked.connect(_on_monster_attacked)
 	_chase_monster = monster
 	_play_sound(pos)
-
-
-func _on_monster_attacked() -> void:
-	if _player == null:
-		return
-	var pos := respawn_position
-	var h := _height_at(pos.x, pos.z)
-	_player.global_position = Vector3(pos.x, h + 0.3, pos.z)
-	if _player is CharacterBody3D:
-		(_player as CharacterBody3D).velocity = Vector3.ZERO
-	# отодвигаем монстра, чтобы не бил сразу снова
-	if _chase_monster != null and is_instance_valid(_chase_monster):
-		_chase_monster.global_position = _random_chase_spawn()
 
 
 func _play_sound(pos: Vector3) -> void:

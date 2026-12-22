@@ -46,6 +46,14 @@ func _ready() -> void:
 	_build_light()
 
 
+## Поставить предмет в мировую точку уже после добавления в сцену
+## (например, при выбрасывании из инвентаря): запоминаем новую высоту,
+## чтобы покачивание считалось от неё, а не от старой позиции.
+func place_at(world_pos: Vector3) -> void:
+	global_position = world_pos
+	_base_y = position.y
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	rotation.y += spin_speed * delta

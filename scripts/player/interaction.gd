@@ -176,13 +176,21 @@ func _drop() -> void:
 	scene.add_child(node)
 
 	var forward := -_camera.global_transform.basis.z
-	var pos := _camera.global_position + forward * drop_forward
+	# Запасная точка — на полу перед игроком (по горизонтальному взгляду),
+	# а не на высоте глаз: предмет не зависнет в воздухе, если луч промахнётся.
+	var flat := Vector3(forward.x, 0.0, forward.z)
+	flat = flat.normalized() if flat.length_squared() > 0.0001 else Vector3.ZERO
+	var pos := _player.global_position + flat * drop_forward + Vector3.UP * 0.05
 	var space: PhysicsDirectSpaceState3D = _player.get_world_3d().direct_space_state
 	if space != null:
 		var query := PhysicsRayQueryParameters3D.create(
-				pos + Vector3.UP * 0.3, pos - Vector3.UP * drop_ray_length, _player.collision_mask)
+				pos + Vector3.UP * 1.5, pos - Vector3.UP * drop_ray_length, interact_mask)
 		query.exclude = [_player.get_rid()]
 		var hit := space.intersect_ray(query)
 		if not hit.is_empty():
 			pos = hit.get("position") + Vector3.UP * 0.05
-	node.global_position = pos
+	# Через place_at, чтобы покачивание отсчитывалось от новой высоты.
+	if node.has_method("place_at"):
+		node.call("place_at", pos)
+	else:
+		node.global_position = pos

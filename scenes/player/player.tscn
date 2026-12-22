@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b42e6yfrwkp7e" path="res://scripts/player/hand_rig.gd" id="7_hand"]
 [ext_resource type="Script" uid="uid://comlw4y5nal0e" path="res://scripts/inventory/inventory.gd" id="8_inv"]
 [ext_resource type="Script" uid="uid://crcmohcfawthv" path="res://scripts/player/interaction.gd" id="9_inter"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="10_pause"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -58,3 +59,6 @@ script = ExtResource("8_inv")
 
 [node name="Interaction" type="Node" parent="." unique_id=371576155]
 script = ExtResource("9_inter")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("10_pause")

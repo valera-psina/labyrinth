@@ -32,6 +32,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _is_pause_menu_open():
+		_set_prompt("")
+		return
 	if _notes != null and bool(_notes.call("is_open")):
 		_set_prompt("")
 		return
@@ -57,6 +60,8 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if _is_pause_menu_open():
 		return
 	var key := event as InputEventKey
 
@@ -90,6 +95,13 @@ func _input(event: InputEvent) -> void:
 	elif key.physical_keycode == KEY_G:
 		_drop()
 		get_viewport().set_input_as_handled()
+
+
+func _is_pause_menu_open() -> bool:
+	for n in get_tree().get_nodes_in_group("pause_menu"):
+		if n.has_method("is_open") and bool(n.call("is_open")):
+			return true
+	return false
 
 
 func _has_key() -> bool:

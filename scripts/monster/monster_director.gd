@@ -3,7 +3,8 @@ extends Node
 ## - до подбора ключа: раз в N секунд монстр ненадолго появляется рядом
 ##   с игроком, стоит и смотрит (tease), со случайным звуком;
 ## - после подбора ключа: через chase_delay появляется навсегда в радиусе
-##   chase_spawn_radius от центра карты и преследует игрока.
+##   chase_spawn_radius от центра карты и преследует игрока;
+## - когда монстр догоняет игрока (<= catch_distance), запускает экран скримера.
 
 @export var monster_scene_path: String = "res://scenes/monster.tscn"
 @export var sounds_folder: String = "res://assets/audio/sfx/Moster Sounds/"
@@ -22,6 +23,8 @@ extends Node
 @export var key_item_id: String = "gate_key"
 @export var chase_delay: float = 10.0
 @export var chase_spawn_radius: float = 40.0
+## Экран скримера, который запускается при поимке игрока.
+@export var jumpscare_screen_path: NodePath = ^"../JumpscareScreen"
 
 var _rng := RandomNumberGenerator.new()
 var _player: Node3D
@@ -35,6 +38,7 @@ var _chase_timer := 0.0
 var _chase_started := false
 var _tease_monster: Node3D
 var _chase_monster: Node3D
+var _caught_triggered := false
 
 
 func _ready() -> void:
@@ -124,8 +128,26 @@ func _start_chase() -> void:
 	monster.global_position = pos
 	if monster.has_method("setup"):
 		monster.call("setup", "chase", _player)
+	if monster.has_signal("caught_player"):
+		monster.caught_player.connect(_on_monster_caught)
 	_chase_monster = monster
 	_play_sound(pos)
+
+
+func _on_monster_caught() -> void:
+	if _caught_triggered:
+		return
+	_caught_triggered = true
+	var screen := get_node_or_null(jumpscare_screen_path)
+	if screen == null:
+		var scene := get_tree().current_scene
+		if scene == null:
+			scene = get_tree().root
+		screen = scene.find_child("JumpscareScreen", true, false)
+	if screen != null and screen.has_method("trigger"):
+		screen.call("trigger")
+	else:
+		push_error("MonsterDirector: не найден JumpscareScreen")
 
 
 func _play_sound(pos: Vector3) -> void:

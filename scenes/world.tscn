@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://4q3g0sk4kb70" path="res://scenes/pickup_key.tscn" id="20_pk"]
 [ext_resource type="Script" uid="uid://bqw20ptofwpxb" path="res://scripts/monster/monster_director.gd" id="21_mon"]
 [ext_resource type="Script" uid="uid://bvipe0tbx6uv6" path="res://scripts/ui/victory_screen.gd" id="22_vic"]
+[ext_resource type="Script" path="res://scripts/ui/jumpscare_screen.gd" id="23_scare"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0, 0.001, 0.003, 1)
@@ -29403,3 +29404,6 @@ tease_duration = 12.0
 
 [node name="VictoryScreen" type="CanvasLayer" parent="." unique_id=1868921184]
 script = ExtResource("22_vic")
+
+[node name="JumpscareScreen" type="CanvasLayer" parent="."]
+script = ExtResource("23_scare")

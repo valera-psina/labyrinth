@@ -1,12 +1,15 @@
 extends Node3D
 ## Монстр. Два режима:
 ##   tease — стоит и смотрит на игрока (idle), потом его убирает директор;
-##   chase — идёт к игроку и останавливается рядом с ним (idle).
-## Атаки и урона здесь нет — только сближение.
+##   chase — идёт к игроку; на дистанции catch_distance хватает его
+##   (сигнал caught_player, дальше решает директор/экран скримера).
+
+## Монстр добрался до игрока (дистанция <= catch_distance).
+signal caught_player
 
 @export var chase_speed: float = 2.6
-## На какой дистанции монстр останавливается рядом с игроком, м (0 — вплотную).
-@export var stop_distance: float = 1.0
+## Дистанция срабатывания атаки (по горизонтали), м.
+@export var catch_distance: float = 0.5
 @export var ground_offset: float = 0.0
 ## Поправка, если модель смотрит не вперёд (градусы вокруг вертикали).
 @export var face_yaw_offset_degrees: float = 0.0
@@ -45,6 +48,7 @@ var terrain: Node
 
 var _ap: AnimationPlayer
 var _anims: Array = []
+var _caught := false
 
 var _foot_sets: Dictionary = {}
 var _foot_players: Array = []
@@ -82,15 +86,18 @@ func _process(delta: float) -> void:
 	var flat := Vector3(target.x - global_position.x, 0.0, target.z - global_position.z)
 	var dist := flat.length()
 
-	if dist > stop_distance:
-		var step := minf(chase_speed * delta, maxf(dist - stop_distance, 0.0))
-		global_position += flat / dist * step
-		_keep_ground()
-		_play("chase")
-		_update_footsteps()
-	else:
+	if dist <= catch_distance:
 		_prev_phase = -1.0
 		_play("idle")
+		if not _caught:
+			_caught = true
+			caught_player.emit()
+		return
+
+	global_position += flat / dist * chase_speed * delta
+	_keep_ground()
+	_play("chase")
+	_update_footsteps()
 
 
 ## В glb у материала roughnessFactor = 0 и нулевой clearcoat, из-за чего

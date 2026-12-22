@@ -477,11 +477,30 @@ func _list_audio(folder: String, depth: int = 2) -> Array:
 
 func _file_size(path: String) -> int:
 	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null:
+	if f != null:
+		var size := f.get_length()
+		f.close()
+		return size
+	# В экспортированной сборке исходного файла в PCK нет — берём размер
+	# импортированного ресурса из .import. Иначе все файлы получали одинаковый
+	# вес и в билд попадали случайные (более громкие и длинные) треки.
+	var imp := FileAccess.open(path + ".import", FileAccess.READ)
+	if imp == null:
 		return 1 << 30
-	var size := f.get_length()
-	f.close()
-	return size
+	var text := imp.get_as_text()
+	imp.close()
+	var re := RegEx.new()
+	re.compile("(?m)^path=\"([^\"]+)\"")
+	var found := re.search(text)
+	if found == null:
+		return 1 << 30
+	var dest_path := found.get_string(1)
+	var dest := FileAccess.open(dest_path, FileAccess.READ)
+	if dest == null:
+		return 1 << 30
+	var imported_size := dest.get_length()
+	dest.close()
+	return imported_size
 
 
 ## Для отладки: сколько живых сверчков и играет ли ветер.

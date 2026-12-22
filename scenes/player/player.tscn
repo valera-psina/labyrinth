@@ -36,6 +36,7 @@ script = ExtResource("2_lvxji")
 
 [node name="HandRig" type="Node3D" parent="Head" unique_id=1421672741]
 script = ExtResource("7_hand")
+bob_frequency_per_meter = 0.35
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
 script = ExtResource("3_p47bc")

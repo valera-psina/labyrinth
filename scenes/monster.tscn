@@ -5,7 +5,7 @@
 
 [node name="Monster" type="Node3D" unique_id=1703242157]
 script = ExtResource("1_script")
-chase_speed = 6.0
+chase_speed = 8.0
 
 [node name="Model" parent="." unique_id=181039791 instance=ExtResource("2_model")]
 transform = Transform3D(1.33, 0, 0, 0, 1.33, 0, 0, 0, 1.33, 0, 0, 0)

@@ -22,13 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://4q3g0sk4kb70" path="res://scenes/pickup_key.tscn" id="20_pk"]
 [ext_resource type="Script" uid="uid://bqw20ptofwpxb" path="res://scripts/monster/monster_director.gd" id="21_mon"]
 [ext_resource type="Script" uid="uid://bvipe0tbx6uv6" path="res://scripts/ui/victory_screen.gd" id="22_vic"]
-[ext_resource type="Script" path="res://scripts/ui/jumpscare_screen.gd" id="23_scare"]
+[ext_resource type="Script" uid="uid://13dj8765xnf8" path="res://scripts/ui/jumpscare_screen.gd" id="23_scare"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0, 0.001, 0.003, 1)
 sky_horizon_color = Color(0.002, 0.003, 0.006, 1)
 sky_cover = ExtResource("1_7t5mc")
-sky_cover_modulate = Color(0.14044756, 0.14044741, 0.14044744, 1)
+sky_cover_modulate = Color(0.1111969, 0.11119684, 0.11119681, 1)
 ground_bottom_color = Color(0, 0, 0.001, 1)
 ground_horizon_color = Color(0.001, 0.002, 0.004, 1)
 sun_angle_max = 10.0
@@ -44,7 +44,7 @@ ambient_light_color = Color(0.1, 0.11, 0.14, 1)
 ambient_light_energy = 0.5
 glow_enabled = true
 fog_enabled = true
-fog_light_color = Color(0.026960079, 0.0350436, 0.044217333, 1)
+fog_light_color = Color(0.03445435, 0.050683215, 0.057684667, 1)
 fog_density = 0.15
 fog_sky_affect = 0.9
 
@@ -3775,7 +3775,7 @@ environment = SubResource("Environment_tlwt5")
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1297388800]
 transform = Transform3D(-0.3961642, -0.39843154, 0.8272282, 0.11792691, 0.87140256, 0.47618392, -0.9105753, 0.28619942, -0.29823267, -31.96872, 5, 0)
 light_color = Color(0.54901963, 0.6509804, 0.7058824, 1)
-light_energy = 0.1
+light_energy = 0.05
 directional_shadow_max_distance = 45.0
 
 [node name="Player" parent="." unique_id=295748189 instance=ExtResource("1_mlo2h")]
@@ -29393,17 +29393,18 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 186.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -248.09224, 0.65954494, -6.8619294)
 
 [node name="PickupKey" parent="." unique_id=192584434 instance=ExtResource("20_pk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.57043, 2.3244224, 5.54274)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.34692, 2.7700143, -86.13237)
 
 [node name="MonsterDirector" type="Node" parent="." unique_id=105844263]
 script = ExtResource("21_mon")
 sound_volume_db = 0.0
-tease_min_interval = 2.0
-tease_max_interval = 5.0
-tease_duration = 12.0
+tease_min_interval = 45.0
+tease_max_interval = 60.0
+tease_vanish_distance = 15.0
 
 [node name="VictoryScreen" type="CanvasLayer" parent="." unique_id=1868921184]
 script = ExtResource("22_vic")
 
-[node name="JumpscareScreen" type="CanvasLayer" parent="."]
+[node name="JumpscareScreen" type="CanvasLayer" parent="." unique_id=625651016]
 script = ExtResource("23_scare")
+show_duration = 0.25

@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://de1yscvicne0d" path="res://scripts/player/camera_effects.gd" id="2_lvxji"]
 [ext_resource type="Script" uid="uid://cvqij7ntqjrv3" path="res://scripts/ui/hud.gd" id="3_p47bc"]
 [ext_resource type="Script" uid="uid://d2sfroshtd2eh" path="res://scripts/player/footsteps.gd" id="4_steps"]
-[ext_resource type="Script" path="res://scripts/ui/note_reader.gd" id="6_note"]
-[ext_resource type="Script" path="res://scripts/player/hand_rig.gd" id="7_hand"]
-[ext_resource type="Script" path="res://scripts/inventory/inventory.gd" id="8_inv"]
-[ext_resource type="Script" path="res://scripts/player/interaction.gd" id="9_inter"]
+[ext_resource type="Script" uid="uid://8cixeyiysgjo" path="res://scripts/ui/note_reader.gd" id="6_note"]
+[ext_resource type="Script" uid="uid://b42e6yfrwkp7e" path="res://scripts/player/hand_rig.gd" id="7_hand"]
+[ext_resource type="Script" uid="uid://comlw4y5nal0e" path="res://scripts/inventory/inventory.gd" id="8_inv"]
+[ext_resource type="Script" uid="uid://crcmohcfawthv" path="res://scripts/player/interaction.gd" id="9_inter"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -16,9 +16,9 @@ height = 1.8
 [node name="Player" type="CharacterBody3D" unique_id=825646197]
 collision_mask = 3
 script = ExtResource("1_gmlin")
-sprint_multiplier = 5.0
+sprint_multiplier = 1.5
 max_stamina = 10.0
-stamina_drain = 0.1
+stamina_drain = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029882577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -34,7 +34,7 @@ fov = 90.0
 [node name="CameraEffects" type="Node" parent="Head" unique_id=1786367924]
 script = ExtResource("2_lvxji")
 
-[node name="HandRig" type="Node3D" parent="Head"]
+[node name="HandRig" type="Node3D" parent="Head" unique_id=1421672741]
 script = ExtResource("7_hand")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1410007298]
@@ -49,11 +49,11 @@ terrain_surfaces = {
 1: "grass"
 }
 
-[node name="NoteReader" type="CanvasLayer" parent="."]
+[node name="NoteReader" type="CanvasLayer" parent="." unique_id=477300467]
 script = ExtResource("6_note")
 
-[node name="Inventory" type="Node" parent="."]
+[node name="Inventory" type="Node" parent="." unique_id=1890229189]
 script = ExtResource("8_inv")
 
-[node name="Interaction" type="Node" parent="."]
+[node name="Interaction" type="Node" parent="." unique_id=371576155]
 script = ExtResource("9_inter")

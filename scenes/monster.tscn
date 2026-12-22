@@ -1,10 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bt1w8kylag5mg"]
 
-[ext_resource type="Script" path="res://scripts/monster/monster.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/models/monstrikAnim.glb" id="2_model"]
+[ext_resource type="Script" uid="uid://db2mf0rc8wwk0" path="res://scripts/monster/monster.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://xa51cqpep6bf" path="res://assets/models/monstrikAnim.glb" id="2_model"]
 
-[node name="Monster" type="Node3D"]
+[node name="Monster" type="Node3D" unique_id=1703242157]
 script = ExtResource("1_script")
+chase_speed = 6.0
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" parent="." unique_id=181039791 instance=ExtResource("2_model")]
+transform = Transform3D(1.33, 0, 0, 0, 1.33, 0, 0, 0, 1.33, 0, 0, 0)

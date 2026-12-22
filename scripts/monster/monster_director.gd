@@ -18,6 +18,9 @@ extends Node
 @export var tease_duration: float = 8.0
 @export var tease_min_distance: float = 12.0
 @export var tease_max_distance: float = 30.0
+## Если игрок подходит к tease-монстру ближе этого расстояния (м),
+## монстр принудительно исчезает, не дожидаясь конца tease_duration.
+@export var tease_vanish_distance: float = 10.0
 
 @export_group("Chase (после ключа)")
 @export var key_item_id: String = "gate_key"
@@ -59,6 +62,15 @@ func _process(delta: float) -> void:
 			return
 
 	if not _key_found:
+		# Первая фаза: близко подошёл — монстр тут же исчезает.
+		if _tease_monster != null and not is_instance_valid(_tease_monster):
+			_tease_monster = null
+		if _tease_monster != null:
+			var d := Vector2(_tease_monster.global_position.x - _player.global_position.x,
+				_tease_monster.global_position.z - _player.global_position.z).length()
+			if d < tease_vanish_distance:
+				_tease_monster.queue_free()
+				_tease_monster = null
 		if tease_enabled and _tease_monster == null:
 			_tease_timer -= delta
 			if _tease_timer <= 0.0:

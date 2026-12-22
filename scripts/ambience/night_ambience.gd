@@ -459,9 +459,16 @@ func _list_audio(folder: String, depth: int = 2) -> Array:
 	if dir == null:
 		return out
 	for f in dir.get_files():
-		var ext := String(f).get_extension().to_lower()
+		# В экспортированной сборке DirAccess отдаёт только *.import-обёртки,
+		# поэтому имя ресурса берём без суффикса и убираем дубли.
+		var file := String(f)
+		if file.ends_with(".import"):
+			file = file.trim_suffix(".import")
+		var ext := file.get_extension().to_lower()
 		if ext == "wav" or ext == "ogg" or ext == "mp3":
-			out.append(folder.path_join(f))
+			var full := folder.path_join(file)
+			if not out.has(full):
+				out.append(full)
 	if depth > 0:
 		for sub in dir.get_directories():
 			out.append_array(_list_audio(folder.path_join(sub), depth - 1))

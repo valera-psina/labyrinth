@@ -255,10 +255,14 @@ func _load_sounds() -> Array:
 	if dir == null:
 		return out
 	for f in dir.get_files():
-		var ext := String(f).get_extension().to_lower()
+		# В экспортированной сборке DirAccess отдаёт только *.import-обёртки.
+		var file := String(f)
+		if file.ends_with(".import"):
+			file = file.trim_suffix(".import")
+		var ext := file.get_extension().to_lower()
 		if ext == "wav" or ext == "ogg" or ext == "mp3":
-			var s := load(sounds_folder.path_join(f)) as AudioStream
-			if s != null:
+			var s := load(sounds_folder.path_join(file)) as AudioStream
+			if s != null and not out.has(s):
 				out.append(s)
 	return out
 

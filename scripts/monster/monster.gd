@@ -230,15 +230,20 @@ func _load_footstep_sets() -> void:
 		var surface := String(sub).get_slice("_", 0).to_lower()
 		var folder := footstep_sfx_root.path_join(sub)
 		for file in DirAccess.get_files_at(folder):
-			var ext := String(file).get_extension().to_lower()
+			# В экспортированной сборке DirAccess отдаёт только *.import-обёртки.
+			var file_name := String(file)
+			if file_name.ends_with(".import"):
+				file_name = file_name.trim_suffix(".import")
+			var ext := file_name.get_extension().to_lower()
 			if ext != "wav" and ext != "ogg" and ext != "mp3":
 				continue
-			var s := load(folder.path_join(file)) as AudioStream
+			var s := load(folder.path_join(file_name)) as AudioStream
 			if s == null:
 				continue
 			if not _foot_sets.has(surface):
 				_foot_sets[surface] = []
-			_foot_sets[surface].append(s)
+			if not _foot_sets[surface].has(s):
+				_foot_sets[surface].append(s)
 
 
 ## Шаги привязаны к фазе клипа ходьбы: steps_per_cycle шагов на цикл.
